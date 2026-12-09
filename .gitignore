@@ -4,4 +4,4 @@ app/build/
 local.properties
 .idea/
 *.iml
-app/src/main/res/font/nunito.ttf
+app/src/main/res/font/*.ttf

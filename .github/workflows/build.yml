@@ -34,7 +34,11 @@ jobs:
       - name: Шрифт Nunito
         run: |
           mkdir -p app/src/main/res/font
-          curl -fsSL --retry 3 -o app/src/main/res/font/nunito.ttf "https://github.com/google/fonts/raw/main/ofl/nunito/Nunito%5Bwght%5D.ttf"
+          curl -fsSL --retry 3 -o /tmp/nunito-var.ttf "https://github.com/google/fonts/raw/main/ofl/nunito/Nunito%5Bwght%5D.ttf"
+          pip install --quiet fonttools
+          for w in 400:regular 600:semibold 700:bold 800:extrabold; do
+            fonttools varLib.instancer /tmp/nunito-var.ttf wght=${w%%:*} -o app/src/main/res/font/nunito_${w##*:}.ttf
+          done
           ls -la app/src/main/res/font
 
       - name: Сборка
