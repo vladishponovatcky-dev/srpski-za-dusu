@@ -22,6 +22,7 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -50,9 +51,11 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // Для облачных скриншотов: adb shell am start ... --es screen course
+        val startScreen = intent?.getStringExtra("screen")
         setContent {
             SrpskiTheme {
-                Box(Modifier.fillMaxSize().background(C.Bg)) { AppNav() }
+                Box(Modifier.fillMaxSize().background(C.Bg)) { AppNav(startScreen) }
             }
         }
     }
@@ -69,8 +72,9 @@ private val tabs = listOf(
 )
 
 @Composable
-private fun AppNav() {
+private fun AppNav(startScreen: String?) {
     val nav = rememberNavController()
+    LaunchedEffect(startScreen) { if (!startScreen.isNullOrBlank()) nav.navigate(startScreen) }
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route
     val showBar = route in tabs.map { it.route }
