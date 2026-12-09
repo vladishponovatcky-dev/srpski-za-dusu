@@ -1,0 +1,3611 @@
+{
+ "units": [
+  {
+   "id": "u1",
+   "title": "Знакомство и small talk",
+   "subtitle": "приветствия, о себе, вежливость",
+   "kind": "base",
+   "icon": "wave",
+   "lessons": [
+    {
+     "id": "u1l1",
+     "title": "Привет и вежливость",
+     "grammarTitle": "Ti и Vi",
+     "grammar": "В сербском, как и в русском, есть «ты» и «Вы».\n**Ti** — друзьям, коллегам, ровесникам. **Vi** — незнакомым, старшим, в учреждениях.\n[[Ka'ko si?]] — Как ты? (по-дружески)\n[[Ka'ko ste?]] — Как Вы? (вежливо)\nНа стройке и в кафе с ровесниками быстро переходят на **ti**. В МУП, банке и у врача — всегда **Vi**.",
+     "refId": "ti-vi",
+     "phrases": [
+      {
+       "sr": "Zdra'vo!",
+       "ru": "Привет! / Здравствуй!",
+       "lit": "",
+       "note": "Универсальное приветствие, подходит почти везде.",
+       "id": "u1l1p01"
+      },
+      {
+       "sr": "Do'bar dan!",
+       "ru": "Добрый день!",
+       "lit": "Хороший день!",
+       "note": "",
+       "id": "u1l1p02"
+      },
+      {
+       "sr": "Do'bro ju'tro!",
+       "ru": "Доброе утро!",
+       "lit": "",
+       "note": "",
+       "id": "u1l1p03"
+      },
+      {
+       "sr": "Do'bro ve'če!",
+       "ru": "Добрый вечер!",
+       "lit": "",
+       "note": "",
+       "id": "u1l1p04"
+      },
+      {
+       "sr": "Ka'ko si?",
+       "ru": "Как ты? / Как дела?",
+       "lit": "Как (ты) есть?",
+       "note": "",
+       "id": "u1l1p05"
+      },
+      {
+       "sr": "Ka'ko ste?",
+       "ru": "Как Вы?",
+       "lit": "Как (Вы) есть?",
+       "note": "",
+       "id": "u1l1p06"
+      },
+      {
+       "sr": "Do'bro sam, hva'la. A ti?",
+       "ru": "Хорошо, спасибо. А ты?",
+       "lit": "Хорошо (я) есть, спасибо.",
+       "note": "",
+       "id": "u1l1p07"
+      },
+      {
+       "sr": "Izvi'nite, mo'lim vas.",
+       "ru": "Извините, пожалуйста.",
+       "lit": "",
+       "note": "",
+       "id": "u1l1p08"
+      },
+      {
+       "sr": "Ne'ma na če'mu.",
+       "ru": "Не за что.",
+       "lit": "Нет на чем.",
+       "note": "",
+       "id": "u1l1p09"
+      },
+      {
+       "sr": "Dovi'đenja!",
+       "ru": "До свидания!",
+       "lit": "",
+       "note": "",
+       "id": "u1l1p10"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Ka'ko ___, gospo'đo?",
+       "options": [
+        "ste",
+        "si"
+       ],
+       "answer": "ste",
+       "ru": "Как Вы, госпожа?",
+       "tag": "Вежливое «Vi»",
+       "why": "С незнакомой женщиной — вежливое «Vi», значит ste."
+      },
+      {
+       "q": "Ka'ko ___, bra'te?",
+       "options": [
+        "si",
+        "ste"
+       ],
+       "answer": "si",
+       "ru": "Как ты, брат?",
+       "tag": "Вежливое «Vi»",
+       "why": "«Brate» — обращение к другу, значит «ti» и si."
+      }
+     ],
+     "reading": null
+    },
+    {
+     "id": "u1l2",
+     "title": "Кто я и откуда",
+     "grammarTitle": "Глагол biti",
+     "grammar": "Глагол **biti** (быть) в сербском всегда произносится — в отличие от русского.\n**ja sam, ti si, on/ona je, mi smo, vi ste, oni su**\n[[Ja sam Vlad.]] — Я Влад.\nКраткие формы (sam, si, je…) не стоят первыми в предложении: не «Sam Vlad», а «Ja sam Vlad» или «Zo'vem se Vlad».\nОтрицание: **nisam, nisi, nije, nismo, niste, nisu**.",
+     "refId": "biti",
+     "phrases": [
+      {
+       "sr": "Zo'vem se Vlad.",
+       "ru": "Меня зовут Влад.",
+       "lit": "Зову себя Влад.",
+       "note": "",
+       "id": "u1l2p01"
+      },
+      {
+       "sr": "Ka'ko se zo'veš?",
+       "ru": "Как тебя зовут?",
+       "lit": "Как себя зовёшь?",
+       "note": "",
+       "id": "u1l2p02"
+      },
+      {
+       "sr": "Dra'go mi je.",
+       "ru": "Очень приятно.",
+       "lit": "Мило мне есть.",
+       "note": "",
+       "id": "u1l2p03"
+      },
+      {
+       "sr": "Ja sam iz Ru'sije.",
+       "ru": "Я из России.",
+       "lit": "",
+       "note": "",
+       "id": "u1l2p04"
+      },
+      {
+       "sr": "O'dakle ste?",
+       "ru": "Откуда Вы?",
+       "lit": "",
+       "note": "",
+       "id": "u1l2p05"
+      },
+      {
+       "sr": "Ži'vim u Be'ogradu.",
+       "ru": "Я живу в Белграде.",
+       "lit": "",
+       "note": "",
+       "id": "u1l2p06"
+      },
+      {
+       "sr": "Ni'sam o'vde du'go.",
+       "ru": "Я здесь недолго.",
+       "lit": "Не есть-я здесь долго.",
+       "note": "",
+       "id": "u1l2p07"
+      },
+      {
+       "sr": "Ko'liko du'go ži'viš u Sr'biji?",
+       "ru": "Сколько ты живёшь в Сербии?",
+       "lit": "",
+       "note": "",
+       "id": "u1l2p08"
+      },
+      {
+       "sr": "Ko'liko i'maš go'dina?",
+       "ru": "Сколько тебе лет?",
+       "lit": "Сколько имеешь лет?",
+       "note": "",
+       "id": "u1l2p09"
+      },
+      {
+       "sr": "I'mam tri'deset go'dina.",
+       "ru": "Мне тридцать лет.",
+       "lit": "Имею тридцать лет.",
+       "note": "",
+       "id": "u1l2p10"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Ja ___ iz Ru'sije.",
+       "options": [
+        "sam",
+        "si",
+        "je"
+       ],
+       "answer": "sam",
+       "ru": "Я из России.",
+       "tag": "Глагол biti (быть)",
+       "why": "Я — sam, ты — si, он/она — je."
+      },
+      {
+       "q": "Mi ___ ko'lege.",
+       "options": [
+        "smo",
+        "ste",
+        "su"
+       ],
+       "answer": "smo",
+       "ru": "Мы коллеги.",
+       "tag": "Глагол biti (быть)",
+       "why": "Мы — smo."
+      },
+      {
+       "q": "On ___ o'vde.",
+       "options": [
+        "nije",
+        "ni'sam",
+        "nisu"
+       ],
+       "answer": "nije",
+       "ru": "Его здесь нет.",
+       "tag": "Глагол biti (быть)",
+       "why": "Он — je, отрицание — nije."
+      }
+     ],
+     "reading": null
+    },
+    {
+     "id": "u1l3",
+     "title": "Работа и жизнь",
+     "grammarTitle": "Настоящее время",
+     "grammar": "У сербских глаголов три типа окончаний в настоящем времени — смотри на форму «я»:\n**-am**: imati (иметь) → imam, imaš, ima, imamo, imate, imaju\n**-im**: raditi (работать) → radim, radiš, radi, radimo, radite, rade\n**-em**: razumeti (понимать) → razumem, razumeš, razume, razumemo, razumete, razumeju\n[[Ra'dim na gra'đevini.]] — Я работаю на стройке.\nМестоимение часто опускают: «Radim» = «я работаю».",
+     "refId": "present",
+     "phrases": [
+      {
+       "sr": "Ra'dim na građe'vini.",
+       "ru": "Я работаю на стройке.",
+       "lit": "",
+       "note": "",
+       "id": "u1l3p01"
+      },
+      {
+       "sr": "Šta ra'diš?",
+       "ru": "Чем занимаешься? / Что делаешь?",
+       "lit": "Что делаешь?",
+       "note": "",
+       "id": "u1l3p02"
+      },
+      {
+       "sr": "Go'vorim ma'lo sr'pski.",
+       "ru": "Я немного говорю по-сербски.",
+       "lit": "",
+       "note": "",
+       "id": "u1l3p03"
+      },
+      {
+       "sr": "Razu'mem vi'še ne'go što go'vorim.",
+       "ru": "Я понимаю больше, чем говорю.",
+       "lit": "",
+       "note": "",
+       "id": "u1l3p04"
+      },
+      {
+       "sr": "Mo'žete li pono'viti?",
+       "ru": "Можете повторить?",
+       "lit": "",
+       "note": "",
+       "id": "u1l3p05"
+      },
+      {
+       "sr": "Po'lako, mo'lim vas.",
+       "ru": "Медленнее, пожалуйста.",
+       "lit": "Медленно, прошу Вас.",
+       "note": "",
+       "id": "u1l3p06"
+      },
+      {
+       "sr": "I'mam že'nu i de'te.",
+       "ru": "У меня жена и ребёнок.",
+       "lit": "Имею жену и ребёнка.",
+       "note": "",
+       "id": "u1l3p07"
+      },
+      {
+       "sr": "U'čim sr'pski sva'ki dan.",
+       "ru": "Я учу сербский каждый день.",
+       "lit": "",
+       "note": "",
+       "id": "u1l3p08"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Ja ___ na građe'vini.",
+       "options": [
+        "ra'dim",
+        "ra'diš",
+        "ra'de"
+       ],
+       "answer": "ra'dim",
+       "ru": "Я работаю на стройке.",
+       "tag": "Настоящее время",
+       "why": "Я — -m: radim."
+      },
+      {
+       "q": "Da li ti ___ sr'pski?",
+       "options": [
+        "razu'meš",
+        "razu'mem",
+        "razu'meju"
+       ],
+       "answer": "razu'meš",
+       "ru": "Ты понимаешь по-сербски?",
+       "tag": "Настоящее время",
+       "why": "Ты — -š: razumeš."
+      },
+      {
+       "q": "O'ni ___ de'cu.",
+       "options": [
+        "i'maju",
+        "i'mamo",
+        "i'ma"
+       ],
+       "answer": "i'maju",
+       "ru": "У них есть дети.",
+       "tag": "Настоящее время",
+       "why": "Они — -ju/-e: imaju."
+      }
+     ],
+     "reading": null
+    },
+    {
+     "id": "u1l4",
+     "title": "Погода и выходные",
+     "grammarTitle": "Вопросы с «da li» и «li»",
+     "grammar": "Общий вопрос (да/нет) строится двумя способами:\n**Da li** + обычное предложение: [[Da li ra'diš su'tra?]] — Ты работаешь завтра?\nГлагол + **li**: [[Ra'diš li su'tra?]] — то же самое.\nВ живой речи часто просто интонация: «Radiš sutra?»",
+     "refId": "questions",
+     "phrases": [
+      {
+       "sr": "Da'nas je baš le'po.",
+       "ru": "Сегодня очень хорошо (погода).",
+       "lit": "Сегодня есть прям красиво.",
+       "note": "",
+       "id": "u1l4p01"
+      },
+      {
+       "sr": "Hla'dno je, a ju'če je bi'lo to'plo.",
+       "ru": "Холодно, а вчера было тепло.",
+       "lit": "",
+       "note": "",
+       "id": "u1l4p02"
+      },
+      {
+       "sr": "Pa'da ki'ša ce'o dan.",
+       "ru": "Весь день идёт дождь.",
+       "lit": "Падает дождь целый день.",
+       "note": "",
+       "id": "u1l4p03"
+      },
+      {
+       "sr": "Šta ra'diš za vi'kend?",
+       "ru": "Что делаешь на выходных?",
+       "lit": "",
+       "note": "",
+       "id": "u1l4p04"
+      },
+      {
+       "sr": "Da li ra'diš su'tra?",
+       "ru": "Ты завтра работаешь?",
+       "lit": "",
+       "note": "",
+       "id": "u1l4p05"
+      },
+      {
+       "sr": "I'demo na Ka'lemegdan u ne'delju.",
+       "ru": "В воскресенье идём на Калемегдан.",
+       "lit": "",
+       "note": "",
+       "id": "u1l4p06"
+      },
+      {
+       "sr": "Le'po je bi'lo pri'čati s to'bom.",
+       "ru": "Было приятно поговорить с тобой.",
+       "lit": "",
+       "note": "Pričati — разговаривать, болтать.",
+       "id": "u1l4p07"
+      },
+      {
+       "sr": "Vi'dimo se!",
+       "ru": "Увидимся!",
+       "lit": "",
+       "note": "",
+       "id": "u1l4p08"
+      },
+      {
+       "sr": "Ka'kvo je vre'me da'nas?",
+       "ru": "Какая сегодня погода?",
+       "lit": "",
+       "note": "",
+       "id": "u1l4p09"
+      }
+     ],
+     "drills": [
+      {
+       "q": "___ ra'diš su'tra?",
+       "options": [
+        "Da li",
+        "Li",
+        "Šta li"
+       ],
+       "answer": "Da li",
+       "ru": "Ты работаешь завтра?",
+       "tag": "Вопросы",
+       "why": "Da li ставится в начало вопроса да/нет."
+      },
+      {
+       "q": "Ju'če ___ hla'dno.",
+       "options": [
+        "je bi'lo",
+        "je",
+        "će bi'ti"
+       ],
+       "answer": "je bi'lo",
+       "ru": "Вчера было холодно.",
+       "tag": "Прошедшее время",
+       "why": "Вчера — прошедшее: je bilo."
+      }
+     ],
+     "reading": {
+      "title": "Novi komšija",
+      "sr": "Zdra'vo! Ja sam Vlad, ži'vim u o'voj zgra'di. Ra'dim na građe'vini, a u'veče u'čim sr'pski. Ni'sam o'vde du'go, a'li mi se Sr'bija mno'go do'pada.",
+      "ru": "Привет! Я Влад, живу в этом доме. Работаю на стройке, а вечером учу сербский. Я здесь недолго, но мне очень нравится Сербия.",
+      "questions": [
+       {
+        "q": "Где работает Влад?",
+        "options": [
+         "В кафе",
+         "На стройке",
+         "В банке"
+        ],
+        "answer": 1
+       },
+       {
+        "q": "Когда он учит сербский?",
+        "options": [
+         "Утром",
+         "Вечером",
+         "На выходных"
+        ],
+        "answer": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Кафе и ресторан",
+   "subtitle": "заказ, счёт, винительный падеж",
+   "kind": "base",
+   "icon": "cafe",
+   "lessons": [
+    {
+     "id": "u2l1",
+     "title": "Заказ у бара",
+     "grammarTitle": "Род существительных",
+     "grammar": "Род почти всегда видно по окончанию:\n**мужской** — на согласный: sok, čaj, hleb\n**женский** — на -a: kafa, voda, supa\n**средний** — на -o/-e: pivo, mleko, jaje\nПоэтому «один кофе» по-сербски женского рода: [[je'dna ka'fa]], а «одно пиво» — [[je'dno pi'vo]].",
+     "refId": "gender",
+     "phrases": [
+      {
+       "sr": "Mo'že je'dna ka'fa, mo'lim vas?",
+       "ru": "Можно один кофе, пожалуйста?",
+       "lit": "Может одна кофе, прошу Вас?",
+       "note": "Kafa женского рода, поэтому jedna.",
+       "id": "u2l1p01"
+      },
+      {
+       "sr": "Do'maća i'li e'spreso?",
+       "ru": "Турецкий (домашний) или эспрессо?",
+       "lit": "Домашняя или эспрессо?",
+       "note": "Domaća kafa — кофе по-турецки, сваренный в джезве.",
+       "id": "u2l1p02"
+      },
+      {
+       "sr": "Sa mle'kom, bez še'ćera.",
+       "ru": "С молоком, без сахара.",
+       "lit": "",
+       "note": "",
+       "id": "u2l1p03"
+      },
+      {
+       "sr": "Je'dno pi'vo i je'dan sok.",
+       "ru": "Одно пиво и один сок.",
+       "lit": "",
+       "note": "",
+       "id": "u2l1p04"
+      },
+      {
+       "sr": "Ča'ša vo'de, mo'lim.",
+       "ru": "Стакан воды, пожалуйста.",
+       "lit": "",
+       "note": "",
+       "id": "u2l1p05"
+      },
+      {
+       "sr": "I'zvolite.",
+       "ru": "Пожалуйста. / Слушаю Вас. / Вот, держите.",
+       "lit": "",
+       "note": "Говорят, когда что-то подают или спрашивают, что Вы хотите.",
+       "id": "u2l1p06"
+      },
+      {
+       "sr": "Šta že'lite?",
+       "ru": "Что желаете?",
+       "lit": "",
+       "note": "",
+       "id": "u2l1p07"
+      },
+      {
+       "sr": "Ja ću i'sto.",
+       "ru": "Мне то же самое.",
+       "lit": "Я буду то же.",
+       "note": "",
+       "id": "u2l1p08"
+      },
+      {
+       "sr": "Hva'la, to je sve.",
+       "ru": "Спасибо, это всё.",
+       "lit": "",
+       "note": "",
+       "id": "u2l1p09"
+      },
+      {
+       "sr": "Gde je to'alet?",
+       "ru": "Где туалет?",
+       "lit": "",
+       "note": "",
+       "id": "u2l1p10"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Mo'že ___ ka'fa?",
+       "options": [
+        "je'dna",
+        "je'dan",
+        "je'dno"
+       ],
+       "answer": "je'dna",
+       "ru": "Можно один кофе?",
+       "tag": "Род существительных",
+       "why": "Kafa на -a, женский род — jedna."
+      },
+      {
+       "q": "Mo'že ___ pi'vo?",
+       "options": [
+        "je'dno",
+        "je'dna",
+        "je'dan"
+       ],
+       "answer": "je'dno",
+       "ru": "Можно одно пиво?",
+       "tag": "Род существительных",
+       "why": "Pivo на -o, средний род — jedno."
+      }
+     ],
+     "reading": null
+    },
+    {
+     "id": "u2l2",
+     "title": "Обед в ресторане",
+     "grammarTitle": "Акузатив: хочу что?",
+     "grammar": "После «хочу», «беру», «закажу» нужен **акузатив** (винительный):\nженский род: **-a → -u**: kafa → [[Ho'ću je'dnu ka'fu.]]\nмужской неодушевлённый — без изменений: [[Ho'ću sok.]]\nсредний — без изменений: [[Ho'ću pi'vo.]]\nНо после «može» — именительный: [[Mo'že je'dna ka'fa?]] (кофе здесь подлежащее).",
+     "refId": "akuzativ",
+     "phrases": [
+      {
+       "sr": "Mo'že je'lovnik, mo'lim vas?",
+       "ru": "Можно меню, пожалуйста?",
+       "lit": "",
+       "note": "",
+       "id": "u2l2p01"
+      },
+      {
+       "sr": "Da li je o'vaj sto slo'bodan?",
+       "ru": "Этот стол свободен?",
+       "lit": "",
+       "note": "",
+       "id": "u2l2p02"
+      },
+      {
+       "sr": "Ho'ću ćeva'pe i sala'tu.",
+       "ru": "Я хочу чевапчичи и салат.",
+       "lit": "",
+       "note": "",
+       "id": "u2l2p03"
+      },
+      {
+       "sr": "U'zeću plje'skavicu.",
+       "ru": "Я возьму плескавицу.",
+       "lit": "",
+       "note": "",
+       "id": "u2l2p04"
+      },
+      {
+       "sr": "Šta prepo'ručujete?",
+       "ru": "Что посоветуете?",
+       "lit": "",
+       "note": "",
+       "id": "u2l2p05"
+      },
+      {
+       "sr": "Da li i'mate ne'što bez me'sa?",
+       "ru": "У вас есть что-нибудь без мяса?",
+       "lit": "",
+       "note": "",
+       "id": "u2l2p06"
+      },
+      {
+       "sr": "Do'bar tek!",
+       "ru": "Приятного аппетита!",
+       "lit": "Хороший аппетит!",
+       "note": "",
+       "id": "u2l2p07"
+      },
+      {
+       "sr": "Baš je u'kusno.",
+       "ru": "Очень вкусно.",
+       "lit": "",
+       "note": "",
+       "id": "u2l2p08"
+      },
+      {
+       "sr": "Mo'žemo li do'biti još hle'ba?",
+       "ru": "Можно нам ещё хлеба?",
+       "lit": "",
+       "note": "",
+       "id": "u2l2p09"
+      },
+      {
+       "sr": "Je'dnu su'pu za po'četak.",
+       "ru": "Один суп для начала.",
+       "lit": "",
+       "note": "",
+       "id": "u2l2p10"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Ho'ću je'dnu ___.",
+       "options": [
+        "ka'fu",
+        "ka'fa",
+        "ka'fe"
+       ],
+       "answer": "ka'fu",
+       "ru": "Хочу один кофе.",
+       "tag": "Акузатив (винительный)",
+       "why": "После «hoću» женский род -a → -u."
+      },
+      {
+       "q": "U'zeću ___.",
+       "options": [
+        "sala'tu",
+        "sala'ta",
+        "sala'te"
+       ],
+       "answer": "sala'tu",
+       "ru": "Я возьму салат.",
+       "tag": "Акузатив (винительный)",
+       "why": "Беру что? — акузатив: salata → salatu."
+      },
+      {
+       "q": "Mo'že je'dna ___?",
+       "options": [
+        "ka'fa",
+        "ka'fu",
+        "ka'fom"
+       ],
+       "answer": "ka'fa",
+       "ru": "Можно один кофе?",
+       "tag": "Акузатив (винительный)",
+       "why": "После «može» — именительный: kafa."
+      }
+     ],
+     "reading": null
+    },
+    {
+     "id": "u2l3",
+     "title": "Счёт и чаевые",
+     "grammarTitle": "Вежливые просьбы",
+     "grammar": "Просьбу смягчают словами **molim vas** (пожалуйста, Вам) и **molim te** (тебе).\nОфициантов обычно зовут: [[Izvi'nite!]]\nСчёт просят так: [[Ra'čun, mo'lim vas.]] или [[Mo'žete li da na'platite?]]",
+     "refId": "ti-vi",
+     "phrases": [
+      {
+       "sr": "Ra'čun, mo'lim vas.",
+       "ru": "Счёт, пожалуйста.",
+       "lit": "",
+       "note": "",
+       "id": "u2l3p01"
+      },
+      {
+       "sr": "Mo'žete li da napla'tite?",
+       "ru": "Можете рассчитать?",
+       "lit": "Можете ли взять оплату?",
+       "note": "",
+       "id": "u2l3p02"
+      },
+      {
+       "sr": "Da li mo'gu da pla'tim ka'rticom?",
+       "ru": "Можно оплатить картой?",
+       "lit": "",
+       "note": "",
+       "id": "u2l3p03"
+      },
+      {
+       "sr": "Pla'ćamo odvo'jeno.",
+       "ru": "Мы платим раздельно.",
+       "lit": "",
+       "note": "",
+       "id": "u2l3p04"
+      },
+      {
+       "sr": "Ja ča'stim!",
+       "ru": "Я угощаю!",
+       "lit": "",
+       "note": "Častiti — угощать. Очень сербская фраза.",
+       "id": "u2l3p05"
+      },
+      {
+       "sr": "Zadr'žite ku'sur.",
+       "ru": "Сдачи не надо.",
+       "lit": "Оставьте сдачу.",
+       "note": "",
+       "id": "u2l3p06"
+      },
+      {
+       "sr": "U re'du je, hva'la.",
+       "ru": "Всё в порядке, спасибо.",
+       "lit": "В порядке есть.",
+       "note": "",
+       "id": "u2l3p07"
+      },
+      {
+       "sr": "Bi'lo je o'dlično.",
+       "ru": "Было отлично.",
+       "lit": "",
+       "note": "",
+       "id": "u2l3p08"
+      },
+      {
+       "sr": "Vi'dimo se o'pet!",
+       "ru": "Ещё увидимся!",
+       "lit": "",
+       "note": "",
+       "id": "u2l3p09"
+      },
+      {
+       "sr": "Rezervi'sao bih sto za če'tvoro.",
+       "ru": "Я бы хотел зарезервировать стол на четверых.",
+       "lit": "",
+       "note": "",
+       "id": "u2l3p10"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Da li mo'gu da pla'tim ___?",
+       "options": [
+        "ka'rticom",
+        "ka'rtica",
+        "ka'rticu"
+       ],
+       "answer": "ka'rticom",
+       "ru": "Можно оплатить картой?",
+       "tag": "Творительный падеж",
+       "why": "Чем? — инструментал: kartica → karticom."
+      },
+      {
+       "q": "Ra'čun, mo'lim ___.",
+       "options": [
+        "vas",
+        "vi",
+        "ste"
+       ],
+       "answer": "vas",
+       "ru": "Счёт, пожалуйста.",
+       "tag": "Вежливое «Vi»",
+       "why": "Molim vas — вежливо, molim te — на «ты»."
+      }
+     ],
+     "reading": {
+      "title": "U ka'fani",
+      "sr": "Ko'nobar: Do'bar dan, i'zvolite. Vlad: Do'bar dan. Je'dnu do'maću ka'fu i ča'šu vo'de, mo'lim vas. Ko'nobar: Sa še'ćerom? Vlad: Ne, bez še'ćera. I ra'čun, mo'lim, žu'rim na po'sao.",
+      "ru": "Официант: Добрый день, слушаю Вас. Влад: Добрый день. Один кофе по-турецки и стакан воды, пожалуйста. Официант: С сахаром? Влад: Нет, без сахара. И счёт, пожалуйста, я спешу на работу.",
+      "questions": [
+       {
+        "q": "Какой кофе заказал Влад?",
+        "options": [
+         "Эспрессо",
+         "По-турецки (domaća)",
+         "С молоком"
+        ],
+        "answer": 1
+       },
+       {
+        "q": "Почему он просит счёт сразу?",
+        "options": [
+         "Спешит на работу",
+         "Нет денег",
+         "Не понравилось"
+        ],
+        "answer": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "title": "Магазин и рынок",
+   "subtitle": "цены, количество, родительный падеж",
+   "kind": "base",
+   "icon": "shop",
+   "lessons": [
+    {
+     "id": "u3l1",
+     "title": "В магазине",
+     "grammarTitle": "Сколько стоит?",
+     "grammar": "Цены звучат так: [[Ko'liko ko'šta?]] — Сколько стоит?\n[[Ko'liko ko'štaju?]] — Сколько стоят? (много предметов)\nДинары: **jedan dinar, dva dinara, pet dinara**. Сто — **sto**, тысяча — **hiljada**.",
+     "refId": "numbers",
+     "phrases": [
+      {
+       "sr": "Ko'liko ko'šta o'vo?",
+       "ru": "Сколько это стоит?",
+       "lit": "",
+       "note": "",
+       "id": "u3l1p01"
+      },
+      {
+       "sr": "To je sku'po.",
+       "ru": "Это дорого.",
+       "lit": "",
+       "note": "",
+       "id": "u3l1p02"
+      },
+      {
+       "sr": "I'mate li ne'što je'ftinije?",
+       "ru": "У вас есть что-нибудь подешевле?",
+       "lit": "",
+       "note": "",
+       "id": "u3l1p03"
+      },
+      {
+       "sr": "Tra'žim mle'ko i ja'ja.",
+       "ru": "Я ищу молоко и яйца.",
+       "lit": "",
+       "note": "",
+       "id": "u3l1p04"
+      },
+      {
+       "sr": "Gde se na'lazi hleb?",
+       "ru": "Где находится хлеб?",
+       "lit": "",
+       "note": "",
+       "id": "u3l1p05"
+      },
+      {
+       "sr": "Tre'ba li vam ke'sa?",
+       "ru": "Вам нужен пакет?",
+       "lit": "Нужен ли Вам пакет?",
+       "note": "",
+       "id": "u3l1p06"
+      },
+      {
+       "sr": "Ne tre'ba, i'mam svo'ju.",
+       "ru": "Не нужно, у меня свой.",
+       "lit": "",
+       "note": "",
+       "id": "u3l1p07"
+      },
+      {
+       "sr": "Mo'gu li da pla'tim ke'šom?",
+       "ru": "Можно заплатить наличными?",
+       "lit": "",
+       "note": "Keš — разговорное «наличные», официально gotovina.",
+       "id": "u3l1p08"
+      },
+      {
+       "sr": "Ka'sa je ta'mo.",
+       "ru": "Касса вон там.",
+       "lit": "",
+       "note": "",
+       "id": "u3l1p09"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Ko'liko ___ o'vo?",
+       "options": [
+        "ko'šta",
+        "ko'štaju",
+        "ko'štam"
+       ],
+       "answer": "ko'šta",
+       "ru": "Сколько это стоит?",
+       "tag": "Настоящее время",
+       "why": "Одна вещь — košta, много — koštaju."
+      },
+      {
+       "q": "Ko'liko ___ ja'buke?",
+       "options": [
+        "ko'štaju",
+        "ko'šta",
+        "ko'štaš"
+       ],
+       "answer": "ko'štaju",
+       "ru": "Сколько стоят яблоки?",
+       "tag": "Настоящее время",
+       "why": "Яблоки — много, значит koštaju."
+      }
+     ],
+     "reading": null
+    },
+    {
+     "id": "u3l2",
+     "title": "На рынке",
+     "grammarTitle": "Генитив после количества",
+     "grammar": "После слов количества (kilo, malo, mnogo, koliko, pet, šest…) нужен **генитив** (родительный):\nženski: **-a → -e**: kafa → [[ki'lo ka'fe]]\nmuški: **+a**: krompir → [[ki'lo kro'mpira]]\nМножественное число после 5+: [[pet ja'buka]] — пять яблок.\nПосле 2, 3, 4 — особая форма: [[dve ja'buke]], [[tri kro'mpira]].",
+     "refId": "genitiv",
+     "phrases": [
+      {
+       "sr": "Da'jte mi ki'lo kro'mpira.",
+       "ru": "Дайте мне кило картошки.",
+       "lit": "",
+       "note": "",
+       "id": "u3l2p01"
+      },
+      {
+       "sr": "Po'la ki'la si'ra, mo'lim.",
+       "ru": "Полкило сыра, пожалуйста.",
+       "lit": "",
+       "note": "",
+       "id": "u3l2p02"
+      },
+      {
+       "sr": "Ko'liko ko'štaju ja'buke?",
+       "ru": "Сколько стоят яблоки?",
+       "lit": "",
+       "note": "",
+       "id": "u3l2p03"
+      },
+      {
+       "sr": "Da li je o'vo do'maće?",
+       "ru": "Это домашнее (местное)?",
+       "lit": "",
+       "note": "",
+       "id": "u3l2p04"
+      },
+      {
+       "sr": "Mo'žete li da mi da'te ma'lo vi'še?",
+       "ru": "Можете дать мне немного больше?",
+       "lit": "",
+       "note": "",
+       "id": "u3l2p05"
+      },
+      {
+       "sr": "To je previ'še, ma'nje mo'lim.",
+       "ru": "Это слишком много, меньше, пожалуйста.",
+       "lit": "",
+       "note": "",
+       "id": "u3l2p06"
+      },
+      {
+       "sr": "Ko'liko je to u'kupno?",
+       "ru": "Сколько это всего?",
+       "lit": "",
+       "note": "",
+       "id": "u3l2p07"
+      },
+      {
+       "sr": "Ne'ma pro'blema.",
+       "ru": "Нет проблем.",
+       "lit": "",
+       "note": "",
+       "id": "u3l2p08"
+      },
+      {
+       "sr": "Pri'jatno!",
+       "ru": "Всего доброго! / Приятного дня!",
+       "lit": "",
+       "note": "Говорят при прощании в магазине и кафе.",
+       "id": "u3l2p09"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Ki'lo ___, mo'lim.",
+       "options": [
+        "kro'mpira",
+        "kro'mpir",
+        "kro'mpirom"
+       ],
+       "answer": "kro'mpira",
+       "ru": "Кило картошки, пожалуйста.",
+       "tag": "Генитив (родительный)",
+       "why": "После kilo — генитив: krompir → krompira."
+      },
+      {
+       "q": "Ma'lo ___ i hle'ba.",
+       "options": [
+        "si'ra",
+        "sir",
+        "si'ru"
+       ],
+       "answer": "si'ra",
+       "ru": "Немного сыра и хлеба.",
+       "tag": "Генитив (родительный)",
+       "why": "После malo — генитив: sir → sira."
+      },
+      {
+       "q": "Pet ___.",
+       "options": [
+        "ja'buka",
+        "ja'buke",
+        "ja'buku"
+       ],
+       "answer": "ja'buka",
+       "ru": "Пять яблок.",
+       "tag": "Генитив (родительный)",
+       "why": "После 5 и больше — генитив множественного: jabuka."
+      }
+     ],
+     "reading": null
+    },
+    {
+     "id": "u3l3",
+     "title": "Покупки для дома",
+     "grammarTitle": "Нужно: treba mi",
+     "grammar": "«Мне нужно» по-сербски: [[Tre'ba mi ...]] — буквально «нужно мне».\n[[Tre'ba mi kre'vet.]] — Мне нужна кровать.\n[[Tre'ba nam ne'što za ku'hinju.]] — Нам нужно что-то для кухни.\nmi — мне, ti — тебе, mu — ему, joj — ей, nam — нам, vam — вам, im — им.",
+     "refId": "dativ",
+     "phrases": [
+      {
+       "sr": "Tre'ba mi ša'mpon i sa'pun.",
+       "ru": "Мне нужны шампунь и мыло.",
+       "lit": "",
+       "note": "",
+       "id": "u3l3p01"
+      },
+      {
+       "sr": "Gde mo'gu da ku'pim si'jalicu?",
+       "ru": "Где можно купить лампочку?",
+       "lit": "",
+       "note": "",
+       "id": "u3l3p02"
+      },
+      {
+       "sr": "Da li i'mate ve'ću ve'ličinu?",
+       "ru": "У вас есть размер побольше?",
+       "lit": "",
+       "note": "",
+       "id": "u3l3p03"
+      },
+      {
+       "sr": "Mo'gu li da pro'bam?",
+       "ru": "Можно примерить?",
+       "lit": "",
+       "note": "",
+       "id": "u3l3p04"
+      },
+      {
+       "sr": "Ho'ću da vra'tim o'vo.",
+       "ru": "Я хочу вернуть это.",
+       "lit": "",
+       "note": "",
+       "id": "u3l3p05"
+      },
+      {
+       "sr": "Ra'di do ko'liko sa'ti?",
+       "ru": "До которого часа работает?",
+       "lit": "Работает до скольки часов?",
+       "note": "",
+       "id": "u3l3p06"
+      },
+      {
+       "sr": "Ra'dimo od o'sam do de'vet.",
+       "ru": "Мы работаем с восьми до девяти.",
+       "lit": "",
+       "note": "",
+       "id": "u3l3p07"
+      },
+      {
+       "sr": "Ne'deljom je za'tvoreno.",
+       "ru": "По воскресеньям закрыто.",
+       "lit": "",
+       "note": "",
+       "id": "u3l3p08"
+      },
+      {
+       "sr": "I'mate li do'stavu?",
+       "ru": "У вас есть доставка?",
+       "lit": "",
+       "note": "",
+       "id": "u3l3p09"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Tre'ba ___ sa'pun.",
+       "options": [
+        "mi",
+        "ja",
+        "me"
+       ],
+       "answer": "mi",
+       "ru": "Мне нужно мыло.",
+       "tag": "Датив (кому? чему?)",
+       "why": "Мне — mi (кому?)."
+      },
+      {
+       "q": "Tre'ba ___ ve'ći stan.",
+       "options": [
+        "nam",
+        "mi smo",
+        "nas"
+       ],
+       "answer": "nam",
+       "ru": "Нам нужна квартира побольше.",
+       "tag": "Датив (кому? чему?)",
+       "why": "Нам — nam."
+      }
+     ],
+     "reading": {
+      "title": "Na pi'jaci",
+      "sr": "Su'botom i'dem na pi'jacu. Ta'mo je sve sve'že i do'maće. Ku'pim ki'lo para'dajza, ma'lo si'ra i ja'ja. Prodava'čica me već zna i u'vek ka'že: Pri'jatno, mo'mče!",
+      "ru": "По субботам я хожу на рынок. Там всё свежее и домашнее. Покупаю кило помидоров, немного сыра и яйца. Продавщица меня уже знает и всегда говорит: «Всего доброго, парень!»",
+      "questions": [
+       {
+        "q": "Когда он ходит на рынок?",
+        "options": [
+         "По субботам",
+         "По воскресеньям",
+         "Каждый день"
+        ],
+        "answer": 0
+       },
+       {
+        "q": "Что говорит продавщица?",
+        "options": [
+         "Hvala",
+         "Prijatno",
+         "Izvolite"
+        ],
+        "answer": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "title": "Город и транспорт",
+   "subtitle": "дорога, автобус, где? и куда?",
+   "kind": "base",
+   "icon": "bus",
+   "lessons": [
+    {
+     "id": "u4l1",
+     "title": "Как пройти?",
+     "grammarTitle": "Где? — локатив",
+     "grammar": "«Где?» — предлог **u** или **na** + **локатив**:\nженский: **-a → -i**: pošta → [[u po'šti]]\nмужской и средний: **+u**: grad → [[u gra'du]], centar → [[u ce'ntru]]\n**u** — внутри (u banci, u gradu), **na** — на поверхности или мероприятии (na stanici, na poslu).",
+     "refId": "lokativ",
+     "phrases": [
+      {
+       "sr": "Izvi'nite, gde je po'šta?",
+       "ru": "Извините, где почта?",
+       "lit": "",
+       "note": "",
+       "id": "u4l1p01"
+      },
+      {
+       "sr": "I'dite pra'vo pa le'vo.",
+       "ru": "Идите прямо, потом налево.",
+       "lit": "",
+       "note": "",
+       "id": "u4l1p02"
+      },
+      {
+       "sr": "Dru'ga u'lica de'sno.",
+       "ru": "Вторая улица направо.",
+       "lit": "",
+       "note": "",
+       "id": "u4l1p03"
+      },
+      {
+       "sr": "Da li je da'leko?",
+       "ru": "Это далеко?",
+       "lit": "",
+       "note": "",
+       "id": "u4l1p04"
+      },
+      {
+       "sr": "Ne, bli'zu je, pet mi'nuta pe'ške.",
+       "ru": "Нет, близко, пять минут пешком.",
+       "lit": "",
+       "note": "",
+       "id": "u4l1p05"
+      },
+      {
+       "sr": "Ni'sam o'davde.",
+       "ru": "Я не местный.",
+       "lit": "Не есть-я отсюда.",
+       "note": "",
+       "id": "u4l1p06"
+      },
+      {
+       "sr": "Bi'o sam u ce'ntru ju'če.",
+       "ru": "Я был в центре вчера.",
+       "lit": "",
+       "note": "",
+       "id": "u4l1p07"
+      },
+      {
+       "sr": "Če'kam te na sta'nici.",
+       "ru": "Жду тебя на остановке.",
+       "lit": "",
+       "note": "",
+       "id": "u4l1p08"
+      },
+      {
+       "sr": "Izgu'bio sam se.",
+       "ru": "Я заблудился.",
+       "lit": "",
+       "note": "",
+       "id": "u4l1p09"
+      },
+      {
+       "sr": "Mo'žete li da mi poka'žete na ma'pi?",
+       "ru": "Можете показать мне на карте?",
+       "lit": "",
+       "note": "",
+       "id": "u4l1p10"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Ra'dim u ___.",
+       "options": [
+        "ba'nci",
+        "ba'nka",
+        "ba'nku"
+       ],
+       "answer": "ba'nci",
+       "ru": "Я работаю в банке.",
+       "tag": "Локатив и направление",
+       "why": "Где? — локатив: banka → banci (к → ц)."
+      },
+      {
+       "q": "Če'kam te na ___.",
+       "options": [
+        "sta'nici",
+        "sta'nicu",
+        "sta'nica"
+       ],
+       "answer": "sta'nici",
+       "ru": "Жду тебя на остановке.",
+       "tag": "Локатив и направление",
+       "why": "Где? — na + локатив: stanica → stanici."
+      },
+      {
+       "q": "Ži'vim u ___.",
+       "options": [
+        "ce'ntru",
+        "ce'ntar",
+        "ce'ntra"
+       ],
+       "answer": "ce'ntru",
+       "ru": "Я живу в центре.",
+       "tag": "Локатив и направление",
+       "why": "Мужской род: centar → centru."
+      }
+     ],
+     "reading": null
+    },
+    {
+     "id": "u4l2",
+     "title": "Автобус и такси",
+     "grammarTitle": "Куда? — акузатив",
+     "grammar": "«Куда?» — **u/na + акузатив**: [[I'dem u grad.]] — Еду в город. [[I'dem na po'sao.]] — Иду на работу.\n«Где?» — локатив: [[Ra'dim na po'slu.]] — Я на работе.\nПредлог **do** + генитив — «до»: [[do ce'ntra]], [[do ae'rodroma]].",
+     "refId": "lokativ",
+     "phrases": [
+      {
+       "sr": "Ko'ji au'tobus i'de do ce'ntra?",
+       "ru": "Какой автобус идёт до центра?",
+       "lit": "",
+       "note": "",
+       "id": "u4l2p01"
+      },
+      {
+       "sr": "Gde se ku'puje ka'rta?",
+       "ru": "Где покупают билет?",
+       "lit": "",
+       "note": "",
+       "id": "u4l2p02"
+      },
+      {
+       "sr": "Pla'ća se u au'tobusu i'li pre'ko aplika'cije.",
+       "ru": "Платят в автобусе или через приложение.",
+       "lit": "",
+       "note": "",
+       "id": "u4l2p03"
+      },
+      {
+       "sr": "Da li o'vaj au'tobus sta'je kod pi'jace?",
+       "ru": "Этот автобус останавливается у рынка?",
+       "lit": "",
+       "note": "",
+       "id": "u4l2p04"
+      },
+      {
+       "sr": "Si'lazim na sle'dećoj.",
+       "ru": "Я выхожу на следующей.",
+       "lit": "",
+       "note": "",
+       "id": "u4l2p05"
+      },
+      {
+       "sr": "Do ae'rodroma, mo'lim vas.",
+       "ru": "До аэропорта, пожалуйста.",
+       "lit": "",
+       "note": "",
+       "id": "u4l2p06"
+      },
+      {
+       "sr": "Ko'liko će ko'štati vo'žnja?",
+       "ru": "Сколько будет стоить поездка?",
+       "lit": "",
+       "note": "",
+       "id": "u4l2p07"
+      },
+      {
+       "sr": "Sta'nite o'vde, mo'lim vas.",
+       "ru": "Остановите здесь, пожалуйста.",
+       "lit": "",
+       "note": "",
+       "id": "u4l2p08"
+      },
+      {
+       "sr": "I'dem na po'sao au'tobusom.",
+       "ru": "Я езжу на работу на автобусе.",
+       "lit": "Иду на работу автобусом.",
+       "note": "",
+       "id": "u4l2p09"
+      }
+     ],
+     "drills": [
+      {
+       "q": "I'dem ___ po'sao.",
+       "options": [
+        "na",
+        "u",
+        "do"
+       ],
+       "answer": "na",
+       "ru": "Иду на работу.",
+       "tag": "Локатив и направление",
+       "why": "Posao — na posao (куда?), na poslu (где?)."
+      },
+      {
+       "q": "Ko'ji au'tobus i'de do ___?",
+       "options": [
+        "ce'ntra",
+        "ce'ntar",
+        "ce'ntru"
+       ],
+       "answer": "ce'ntra",
+       "ru": "Какой автобус идёт до центра?",
+       "tag": "Генитив (родительный)",
+       "why": "Do + генитив: centar → centra."
+      }
+     ],
+     "reading": null
+    },
+    {
+     "id": "u4l3",
+     "title": "Квартира и соседи",
+     "grammarTitle": "Где и куда вместе",
+     "grammar": "Сравни пары:\n[[I'dem u stan.]] — Иду в квартиру. / [[Ja sam u sta'nu.]] — Я в квартире.\n[[I'dem na po'sao.]] — Иду на работу. / [[Ja sam na po'slu.]] — Я на работе.\nКуда — акузатив, где — локатив.",
+     "refId": "lokativ",
+     "phrases": [
+      {
+       "sr": "Tra'žim stan za iznajmlji'vanje.",
+       "ru": "Я ищу квартиру в аренду.",
+       "lit": "",
+       "note": "",
+       "id": "u4l3p01"
+      },
+      {
+       "sr": "Ko'liko je ki'rija?",
+       "ru": "Какая аренда (плата)?",
+       "lit": "",
+       "note": "Kirija — плата за аренду жилья.",
+       "id": "u4l3p02"
+      },
+      {
+       "sr": "Da li su ra'čuni u'ključeni?",
+       "ru": "Коммунальные платежи включены?",
+       "lit": "Счета включены?",
+       "note": "",
+       "id": "u4l3p03"
+      },
+      {
+       "sr": "Ne ra'di gre'janje.",
+       "ru": "Не работает отопление.",
+       "lit": "",
+       "note": "",
+       "id": "u4l3p04"
+      },
+      {
+       "sr": "Cu'ri vo'da u ku'patilu.",
+       "ru": "В ванной течёт вода.",
+       "lit": "",
+       "note": "",
+       "id": "u4l3p05"
+      },
+      {
+       "sr": "Ka'da mo'žete da do'đete?",
+       "ru": "Когда Вы можете прийти?",
+       "lit": "",
+       "note": "",
+       "id": "u4l3p06"
+      },
+      {
+       "sr": "Ja sam no'vi ko'mšija.",
+       "ru": "Я новый сосед.",
+       "lit": "",
+       "note": "",
+       "id": "u4l3p07"
+      },
+      {
+       "sr": "Izvi'nite zbog bu'ke.",
+       "ru": "Извините за шум.",
+       "lit": "",
+       "note": "",
+       "id": "u4l3p08"
+      },
+      {
+       "sr": "Ključ je kod upra'vnika zgra'de.",
+       "ru": "Ключ у управляющего домом.",
+       "lit": "",
+       "note": "",
+       "id": "u4l3p09"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Cu'ri vo'da u ___.",
+       "options": [
+        "ku'patilu",
+        "ku'patilo",
+        "ku'patila"
+       ],
+       "answer": "ku'patilu",
+       "ru": "В ванной течёт вода.",
+       "tag": "Локатив и направление",
+       "why": "Где? — kupatilo → kupatilu."
+      },
+      {
+       "q": "Sad sam u ___.",
+       "options": [
+        "sta'nu",
+        "stan",
+        "sta'na"
+       ],
+       "answer": "sta'nu",
+       "ru": "Сейчас я в квартире.",
+       "tag": "Локатив и направление",
+       "why": "Где? — stan → stanu."
+      }
+     ],
+     "reading": {
+      "title": "Pro'blem u sta'nu",
+      "sr": "Vlad zo've stano'davca: Do'bar dan, gospo'dine Pe'troviću. U ku'patilu cu'ri vo'da, a gre'janje ne ra'di od ju'če. Mo'žete li da do'đete da'nas po'sle pet? Ja sam kod ku'će od pet.",
+      "ru": "Влад звонит арендодателю: Добрый день, господин Петрович. В ванной течёт вода, а отопление не работает со вчерашнего дня. Можете прийти сегодня после пяти? Я дома с пяти.",
+      "questions": [
+       {
+        "q": "Что не работает?",
+        "options": [
+         "Свет",
+         "Отопление",
+         "Интернет"
+        ],
+        "answer": 1
+       },
+       {
+        "q": "Когда Влад дома?",
+        "options": [
+         "С пяти",
+         "С утра",
+         "Весь день"
+        ],
+        "answer": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "u5",
+   "title": "Время и планы",
+   "subtitle": "часы, дни, прошлое и будущее",
+   "kind": "base",
+   "icon": "clock",
+   "lessons": [
+    {
+     "id": "u5l1",
+     "title": "Который час?",
+     "grammarTitle": "Время и дни недели",
+     "grammar": "[[Ko'liko je sa'ti?]] — Который час?\n[[Sad je tri sa'ta.]] — Сейчас три часа. [[Pet sa'ti.]] — Пять часов.\nДни: **ponedeljak, utorak, sreda, četvrtak, pe'tak, subota, nedelja**.\n«В понедельник» — [[u pone'deljak]], «по понедельникам» — [[pone'deljkom]].",
+     "refId": "time",
+     "phrases": [
+      {
+       "sr": "Ko'liko je sa'ti?",
+       "ru": "Который час?",
+       "lit": "Сколько есть часов?",
+       "note": "",
+       "id": "u5l1p01"
+      },
+      {
+       "sr": "Sad je po'la de'vet.",
+       "ru": "Сейчас половина девятого.",
+       "lit": "Сейчас половина девять.",
+       "note": "Pola devet = 8:30, как в русском «половина девятого».",
+       "id": "u5l1p02"
+      },
+      {
+       "sr": "U ko'liko sa'ti po'činje?",
+       "ru": "Во сколько начинается?",
+       "lit": "",
+       "note": "",
+       "id": "u5l1p03"
+      },
+      {
+       "sr": "Ka'snim pet mi'nuta.",
+       "ru": "Я опаздываю на пять минут.",
+       "lit": "",
+       "note": "",
+       "id": "u5l1p04"
+      },
+      {
+       "sr": "Ra'dim od pone'deljka do pe'tka.",
+       "ru": "Я работаю с понедельника по пятницу.",
+       "lit": "",
+       "note": "",
+       "id": "u5l1p05"
+      },
+      {
+       "sr": "Su'botom sam slo'bodan.",
+       "ru": "По субботам я свободен.",
+       "lit": "",
+       "note": "",
+       "id": "u5l1p06"
+      },
+      {
+       "sr": "Ka'da ti o'dgovara?",
+       "ru": "Когда тебе удобно?",
+       "lit": "Когда тебе подходит?",
+       "note": "",
+       "id": "u5l1p07"
+      },
+      {
+       "sr": "Mo'že u če'tvrtak po'sle po'sla.",
+       "ru": "Можно в четверг после работы.",
+       "lit": "",
+       "note": "",
+       "id": "u5l1p08"
+      },
+      {
+       "sr": "Dogo'voreno!",
+       "ru": "Договорились!",
+       "lit": "",
+       "note": "",
+       "id": "u5l1p09"
+      },
+      {
+       "sr": "Ka'snije ću ti re'ći.",
+       "ru": "Позже тебе скажу.",
+       "lit": "",
+       "note": "",
+       "id": "u5l1p10"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Vi'dimo se ___ pe'tak.",
+       "options": [
+        "u",
+        "na",
+        "do"
+       ],
+       "answer": "u",
+       "ru": "Увидимся в пятницу.",
+       "tag": "Время",
+       "why": "«В пятницу» — u pe'tak."
+      },
+      {
+       "q": "Ra'dim od pone'deljka do ___.",
+       "options": [
+        "pe'tka",
+        "pe'tak",
+        "pe'tku"
+       ],
+       "answer": "pe'tka",
+       "ru": "Работаю с понедельника по пятницу.",
+       "tag": "Генитив (родительный)",
+       "why": "Do + генитив: pe'tak → pe'tka."
+      }
+     ],
+     "reading": null
+    },
+    {
+     "id": "u5l2",
+     "title": "Что было вчера",
+     "grammarTitle": "Прошедшее время",
+     "grammar": "Прошедшее время = **biti** (краткая форма) + форма на **-o / -la / -lo / -li**:\n[[Ra'dio sam.]] — Я работал. [[Ra'dila sam.]] — Я работала.\n[[Bi'li smo u gra'du.]] — Мы были в городе.\nВ вопросе: [[Da li si ve'čerao?]] — Ты ужинал?\nГлагол biti всегда нужен, как в настоящем времени.",
+     "refId": "perfekat",
+     "phrases": [
+      {
+       "sr": "Ju'če sam ra'dio do ka'sno.",
+       "ru": "Вчера я работал допоздна.",
+       "lit": "",
+       "note": "",
+       "id": "u5l2p01"
+      },
+      {
+       "sr": "Bi'o sam u ka'fani sa ko'legama.",
+       "ru": "Я был в кафане с коллегами.",
+       "lit": "",
+       "note": "",
+       "id": "u5l2p02"
+      },
+      {
+       "sr": "Gle'dali smo u'takmicu.",
+       "ru": "Мы смотрели матч.",
+       "lit": "",
+       "note": "",
+       "id": "u5l2p03"
+      },
+      {
+       "sr": "Šta si ra'dio za vi'kend?",
+       "ru": "Что ты делал на выходных?",
+       "lit": "",
+       "note": "",
+       "id": "u5l2p04"
+      },
+      {
+       "sr": "Ni'sam sti'gao, izvi'ni.",
+       "ru": "Я не успел, извини.",
+       "lit": "",
+       "note": "",
+       "id": "u5l2p05"
+      },
+      {
+       "sr": "Zabo'ravio sam klju'čeve.",
+       "ru": "Я забыл ключи.",
+       "lit": "",
+       "note": "",
+       "id": "u5l2p06"
+      },
+      {
+       "sr": "Do'šao sam u Sr'biju pre go'dinu da'na.",
+       "ru": "Я приехал в Сербию год назад.",
+       "lit": "",
+       "note": "",
+       "id": "u5l2p07"
+      },
+      {
+       "sr": "Ka'da si po'čeo da u'čiš sr'pski?",
+       "ru": "Когда ты начал учить сербский?",
+       "lit": "",
+       "note": "",
+       "id": "u5l2p08"
+      },
+      {
+       "sr": "Ni'smo se du'go vi'deli!",
+       "ru": "Мы давно не виделись!",
+       "lit": "",
+       "note": "",
+       "id": "u5l2p09"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Ju'če ___ ra'dio.",
+       "options": [
+        "sam",
+        "ću",
+        "je'sam li"
+       ],
+       "answer": "sam",
+       "ru": "Вчера я работал.",
+       "tag": "Прошедшее время",
+       "why": "Прошедшее: sam + radio."
+      },
+      {
+       "q": "Mi smo ___ u gra'du.",
+       "options": [
+        "bi'li",
+        "bi'o",
+        "bi'la"
+       ],
+       "answer": "bi'li",
+       "ru": "Мы были в городе.",
+       "tag": "Прошедшее время",
+       "why": "Мы — множественное: bili."
+      },
+      {
+       "q": "O'na je ___ ra'no.",
+       "options": [
+        "do'šla",
+        "do'šao",
+        "do'šli"
+       ],
+       "answer": "do'šla",
+       "ru": "Она пришла рано.",
+       "tag": "Прошедшее время",
+       "why": "Она — женский род: došla."
+      }
+     ],
+     "reading": null
+    },
+    {
+     "id": "u5l3",
+     "title": "Планы на будущее",
+     "grammarTitle": "Будущее время",
+     "grammar": "Будущее = **ću, ćeš, će, ćemo, ćete, će** + инфинитив:\n[[Ja ću do'ći su'tra.]] — Я приду завтра.\nЕсли инфинитив стоит первым, он сливается: **raditi + ću = radiću**: [[Ra'diću su'tra.]]\nОтрицание: **neću, nećeš, neće…**: [[Ne'ću do'ći.]] — Я не приду.",
+     "refId": "futur",
+     "phrases": [
+      {
+       "sr": "Su'tra ću ra'diti ce'o dan.",
+       "ru": "Завтра я буду работать весь день.",
+       "lit": "",
+       "note": "",
+       "id": "u5l3p01"
+      },
+      {
+       "sr": "Zva'ću te ve'čeras.",
+       "ru": "Я позвоню тебе вечером.",
+       "lit": "",
+       "note": "",
+       "id": "u5l3p02"
+      },
+      {
+       "sr": "Do'ći ću za de'set mi'nuta.",
+       "ru": "Я приду через десять минут.",
+       "lit": "",
+       "note": "",
+       "id": "u5l3p03"
+      },
+      {
+       "sr": "Šta ćeš ra'diti za pra'znike?",
+       "ru": "Что будешь делать на праздники?",
+       "lit": "",
+       "note": "",
+       "id": "u5l3p04"
+      },
+      {
+       "sr": "Ne'ću mo'ći da do'đem.",
+       "ru": "Я не смогу прийти.",
+       "lit": "",
+       "note": "",
+       "id": "u5l3p05"
+      },
+      {
+       "sr": "I'dućeg me'seca se se'lim.",
+       "ru": "В следующем месяце я переезжаю.",
+       "lit": "",
+       "note": "",
+       "id": "u5l3p06"
+      },
+      {
+       "sr": "Vi'dećemo.",
+       "ru": "Посмотрим.",
+       "lit": "Увидим.",
+       "note": "",
+       "id": "u5l3p07"
+      },
+      {
+       "sr": "Ja'viću ti.",
+       "ru": "Я тебе сообщу / дам знать.",
+       "lit": "",
+       "note": "",
+       "id": "u5l3p08"
+      },
+      {
+       "sr": "Bi'će sve u re'du.",
+       "ru": "Всё будет в порядке.",
+       "lit": "",
+       "note": "",
+       "id": "u5l3p09"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Su'tra ___ do'ći.",
+       "options": [
+        "ću",
+        "sam",
+        "bih"
+       ],
+       "answer": "ću",
+       "ru": "Завтра я приду.",
+       "tag": "Будущее время",
+       "why": "Будущее: ću + инфинитив."
+      },
+      {
+       "q": "Ve'čeras ___ ra'diti.",
+       "options": [
+        "ne'ću",
+        "ni'sam",
+        "ne'ma"
+       ],
+       "answer": "ne'ću",
+       "ru": "Сегодня вечером я не буду работать.",
+       "tag": "Будущее время",
+       "why": "Отрицание будущего — neću."
+      }
+     ],
+     "reading": {
+      "title": "Plan za vi'kend",
+      "sr": "U su'botu ću ra'diti do po'dne, a po'sle ću i'ći na pi'jacu. U ne'delju i'demo sa ko'legama na ro'štilj. Ju'če smo se do'govorili da sva'ko do'nese ne'što.",
+      "ru": "В субботу я буду работать до полудня, а потом пойду на рынок. В воскресенье идём с коллегами на шашлыки. Вчера мы договорились, что каждый что-то принесёт.",
+      "questions": [
+       {
+        "q": "Что он будет делать в субботу после обеда?",
+        "options": [
+         "Пойдёт на рынок",
+         "Будет работать",
+         "Будет спать"
+        ],
+        "answer": 0
+       },
+       {
+        "q": "Куда они идут в воскресенье?",
+        "options": [
+         "В кино",
+         "На шашлыки",
+         "На футбол"
+        ],
+        "answer": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "u6",
+   "title": "Здоровье и услуги",
+   "subtitle": "врач, аптека, банк, почта",
+   "kind": "base",
+   "icon": "health",
+   "lessons": [
+    {
+     "id": "u6l1",
+     "title": "У врача",
+     "grammarTitle": "Болит: boli me",
+     "grammar": "«У меня болит» — [[Bo'li me gla'va.]] — буквально «болит меня голова».\nme — меня, te — тебя, ga — его, je — её.\n«Мне плохо» — [[Lo'še mi je.]] (датив: mi).\n«Мне холодно» — [[Hla'dno mi je.]]",
+     "refId": "dativ",
+     "phrases": [
+      {
+       "sr": "Bo'li me gla'va.",
+       "ru": "У меня болит голова.",
+       "lit": "Болит меня голова.",
+       "note": "",
+       "id": "u6l1p01"
+      },
+      {
+       "sr": "I'mam tempera'turu od ju'če.",
+       "ru": "У меня температура со вчерашнего дня.",
+       "lit": "",
+       "note": "",
+       "id": "u6l1p02"
+      },
+      {
+       "sr": "Bo'li me sto'mak.",
+       "ru": "У меня болит живот.",
+       "lit": "",
+       "note": "",
+       "id": "u6l1p03"
+      },
+      {
+       "sr": "Lo'še mi je.",
+       "ru": "Мне плохо.",
+       "lit": "",
+       "note": "",
+       "id": "u6l1p04"
+      },
+      {
+       "sr": "Že'lim da za'kažem pre'gled.",
+       "ru": "Я хочу записаться на приём (осмотр).",
+       "lit": "",
+       "note": "",
+       "id": "u6l1p05"
+      },
+      {
+       "sr": "I'mam zdra'vstveno osigu'ranje.",
+       "ru": "У меня есть медицинская страховка.",
+       "lit": "",
+       "note": "",
+       "id": "u6l1p06"
+      },
+      {
+       "sr": "Da li mi tre'ba re'cept?",
+       "ru": "Мне нужен рецепт?",
+       "lit": "",
+       "note": "",
+       "id": "u6l1p07"
+      },
+      {
+       "sr": "Ko'liko pu'ta dne'vno?",
+       "ru": "Сколько раз в день?",
+       "lit": "",
+       "note": "",
+       "id": "u6l1p08"
+      },
+      {
+       "sr": "Po'zovite hi'tnu po'moć!",
+       "ru": "Вызовите скорую помощь!",
+       "lit": "",
+       "note": "Номер скорой в Сербии — 194.",
+       "id": "u6l1p09"
+      },
+      {
+       "sr": "Ale'rgičan sam na pe'nicilin.",
+       "ru": "У меня аллергия на пенициллин.",
+       "lit": "Аллергичен я на пенициллин.",
+       "note": "",
+       "id": "u6l1p10"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Bo'li ___ gla'va.",
+       "options": [
+        "me",
+        "mi",
+        "ja"
+       ],
+       "answer": "me",
+       "ru": "У меня болит голова.",
+       "tag": "Датив (кому? чему?)",
+       "why": "Boli + кого? — me (меня)."
+      },
+      {
+       "q": "Lo'še ___ je.",
+       "options": [
+        "mi",
+        "me",
+        "ja"
+       ],
+       "answer": "mi",
+       "ru": "Мне плохо.",
+       "tag": "Датив (кому? чему?)",
+       "why": "Кому? — mi (мне)."
+      }
+     ],
+     "reading": null
+    },
+    {
+     "id": "u6l2",
+     "title": "Аптека",
+     "grammarTitle": "Можно ли…? — mogu li",
+     "grammar": "«Могу» — **mogu**, «можешь» — **možeš**, «можете» — **možete**.\nПосле них — **da** + настоящее время или инфинитив:\n[[Mo'gu li da do'bijem ne'što za gr'lo?]] — Могу я получить что-нибудь для горла?\nВ Сербии чаще говорят «da + глагол», чем инфинитив.",
+     "refId": "modal",
+     "phrases": [
+      {
+       "sr": "I'mate li ne'što za gr'lo?",
+       "ru": "У вас есть что-нибудь для горла?",
+       "lit": "",
+       "note": "",
+       "id": "u6l2p01"
+      },
+      {
+       "sr": "Pre'hlađen sam.",
+       "ru": "Я простудился.",
+       "lit": "Простужен я.",
+       "note": "",
+       "id": "u6l2p02"
+      },
+      {
+       "sr": "Tre'ba mi ne'što pro'tiv bo'lova.",
+       "ru": "Мне нужно что-нибудь от боли.",
+       "lit": "",
+       "note": "",
+       "id": "u6l2p03"
+      },
+      {
+       "sr": "Da li se o'vo pro'daje bez re'cepta?",
+       "ru": "Это продаётся без рецепта?",
+       "lit": "",
+       "note": "",
+       "id": "u6l2p04"
+      },
+      {
+       "sr": "Ka'ko se pi'je o'vaj lek?",
+       "ru": "Как принимать это лекарство?",
+       "lit": "Как пьётся это лекарство?",
+       "note": "",
+       "id": "u6l2p05"
+      },
+      {
+       "sr": "Po'sle je'la, tri pu'ta dne'vno.",
+       "ru": "После еды, три раза в день.",
+       "lit": "",
+       "note": "",
+       "id": "u6l2p06"
+      },
+      {
+       "sr": "Mo'gu li da do'bijem ke'su?",
+       "ru": "Можно пакет?",
+       "lit": "",
+       "note": "",
+       "id": "u6l2p07"
+      },
+      {
+       "sr": "Gde je na'jbliža de'žurna apo'teka?",
+       "ru": "Где ближайшая дежурная аптека?",
+       "lit": "",
+       "note": "",
+       "id": "u6l2p08"
+      },
+      {
+       "sr": "Ozdra'vi br'zo!",
+       "ru": "Выздоравливай скорее!",
+       "lit": "",
+       "note": "",
+       "id": "u6l2p09"
+      },
+      {
+       "sr": "Ču'vaj se.",
+       "ru": "Береги себя.",
+       "lit": "",
+       "note": "",
+       "id": "u6l2p10"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Mo'gu li da ___ ke'su?",
+       "options": [
+        "do'bijem",
+        "do'biti",
+        "do'bija"
+       ],
+       "answer": "do'bijem",
+       "ru": "Можно (мне) пакет?",
+       "tag": "Настоящее время",
+       "why": "Mogu li da + форма «я»: dobijem."
+      },
+      {
+       "q": "Tre'ba mi ne'što pro'tiv ___.",
+       "options": [
+        "bo'lova",
+        "bo'lovi",
+        "bo'love"
+       ],
+       "answer": "bo'lova",
+       "ru": "Мне нужно что-нибудь от боли.",
+       "tag": "Генитив (родительный)",
+       "why": "Protiv + генитив: bolovi → bolova."
+      }
+     ],
+     "reading": null
+    },
+    {
+     "id": "u6l3",
+     "title": "Банк, почта, телефон",
+     "grammarTitle": "Хочу + da",
+     "grammar": "«Я хочу сделать что-то» — [[Že'lim da o'tvorim ra'čun.]] или [[Ho'ću da po'šaljem pa'ket.]]\nПосле **da** — настоящее время в той же форме лица: **želim da otvorim**, **želiš da otvoriš**.",
+     "refId": "modal",
+     "phrases": [
+      {
+       "sr": "Že'lim da o'tvorim ra'čun u ba'nci.",
+       "ru": "Я хочу открыть счёт в банке.",
+       "lit": "",
+       "note": "",
+       "id": "u6l3p01"
+      },
+      {
+       "sr": "Gde je na'jbliži banko'mat?",
+       "ru": "Где ближайший банкомат?",
+       "lit": "",
+       "note": "",
+       "id": "u6l3p02"
+      },
+      {
+       "sr": "Banko'mat mi je zadr'žao ka'rticu.",
+       "ru": "Банкомат задержал мою карту.",
+       "lit": "",
+       "note": "",
+       "id": "u6l3p03"
+      },
+      {
+       "sr": "Ho'ću da po'šaljem o'vaj pa'ket u Ru'siju.",
+       "ru": "Я хочу отправить эту посылку в Россию.",
+       "lit": "",
+       "note": "",
+       "id": "u6l3p04"
+      },
+      {
+       "sr": "Ko'liko tra'je do'stava?",
+       "ru": "Сколько идёт доставка?",
+       "lit": "",
+       "note": "",
+       "id": "u6l3p05"
+      },
+      {
+       "sr": "Tre'ba mi do'puna za te'lefon.",
+       "ru": "Мне нужно пополнить телефон.",
+       "lit": "Нужно мне пополнение для телефона.",
+       "note": "",
+       "id": "u6l3p06"
+      },
+      {
+       "sr": "Ko'ji je vaš broj te'lefona?",
+       "ru": "Какой Ваш номер телефона?",
+       "lit": "",
+       "note": "",
+       "id": "u6l3p07"
+      },
+      {
+       "sr": "Mo'žete li da mi po'šaljete po'ruku?",
+       "ru": "Можете прислать мне сообщение?",
+       "lit": "",
+       "note": "",
+       "id": "u6l3p08"
+      },
+      {
+       "sr": "Ne'mam si'gnal o'vde.",
+       "ru": "У меня здесь нет связи.",
+       "lit": "",
+       "note": "",
+       "id": "u6l3p09"
+      },
+      {
+       "sr": "Po'zvaću vas ka'snije.",
+       "ru": "Я перезвоню Вам позже.",
+       "lit": "",
+       "note": "",
+       "id": "u6l3p10"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Že'lim da ___ ra'čun.",
+       "options": [
+        "o'tvorim",
+        "o'tvoriti",
+        "o'tvoriš"
+       ],
+       "answer": "o'tvorim",
+       "ru": "Я хочу открыть счёт.",
+       "tag": "Настоящее время",
+       "why": "Želim da + форма «я»: otvorim."
+      },
+      {
+       "q": "Ho'ću da ___ pa'ket.",
+       "options": [
+        "po'šaljem",
+        "po'slati",
+        "po'šalje"
+       ],
+       "answer": "po'šaljem",
+       "ru": "Я хочу отправить посылку.",
+       "tag": "Настоящее время",
+       "why": "Hoću da + форма «я»: pošaljem."
+      }
+     ],
+     "reading": {
+      "title": "Kod le'kara",
+      "sr": "Le'kar: Šta vas mu'či? Vlad: Bo'li me gr'lo i i'mam tempera'turu od ju'če. Le'kar: Pre'hlađeni ste. Pi'jte mno'go te'čnosti i u'zimajte o'vaj lek tri pu'ta dne'vno po'sle je'la.",
+      "ru": "Врач: Что Вас беспокоит? Влад: У меня болит горло и температура со вчерашнего дня. Врач: Вы простудились. Пейте много жидкости и принимайте это лекарство три раза в день после еды.",
+      "questions": [
+       {
+        "q": "Что болит у Влада?",
+        "options": [
+         "Голова",
+         "Горло",
+         "Живот"
+        ],
+        "answer": 1
+       },
+       {
+        "q": "Как принимать лекарство?",
+        "options": [
+         "Утром",
+         "Три раза в день после еды",
+         "Перед сном"
+        ],
+        "answer": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "t1",
+   "title": "Работа: стройка",
+   "subtitle": "объект, команды, инструменты, зарплата",
+   "kind": "track",
+   "icon": "helmet",
+   "lessons": [
+    {
+     "id": "t1l1",
+     "title": "Первый день на объекте",
+     "grammarTitle": "Что мне делать? — da + глагол",
+     "grammar": "Когда спрашиваешь, что делать, в сербском используют **da + глагол** в форме «я»:\n[[Šta da ra'dim?]] — Что мне делать?\n[[Gde da sta'vim o'vo?]] — Куда это поставить?\n[[Ka'da da do'đem?]] — Когда мне прийти?",
+     "refId": "modal",
+     "phrases": [
+      {
+       "sr": "Ja sam no'vi ra'dnik.",
+       "ru": "Я новый работник.",
+       "lit": "",
+       "note": "",
+       "id": "t1l1p01"
+      },
+      {
+       "sr": "Ko je šef o'vde?",
+       "ru": "Кто здесь начальник?",
+       "lit": "",
+       "note": "",
+       "id": "t1l1p02"
+      },
+      {
+       "sr": "U ko'liko sa'ti po'činjemo?",
+       "ru": "Во сколько начинаем?",
+       "lit": "",
+       "note": "",
+       "id": "t1l1p03"
+      },
+      {
+       "sr": "Po'činjemo u se'dam, završa'vamo u tri.",
+       "ru": "Начинаем в семь, заканчиваем в три.",
+       "lit": "",
+       "note": "",
+       "id": "t1l1p04"
+      },
+      {
+       "sr": "Ka'da je pa'uza za do'ručak?",
+       "ru": "Когда перерыв на завтрак?",
+       "lit": "",
+       "note": "На стройках в Сербии обычно есть утренний перерыв — doručak.",
+       "id": "t1l1p05"
+      },
+      {
+       "sr": "Gde da o'stavim stva'ri?",
+       "ru": "Где оставить вещи?",
+       "lit": "",
+       "note": "",
+       "id": "t1l1p06"
+      },
+      {
+       "sr": "Tre'ba mi ka'ciga i ru'kavice.",
+       "ru": "Мне нужны каска и перчатки.",
+       "lit": "",
+       "note": "",
+       "id": "t1l1p07"
+      },
+      {
+       "sr": "Šta da ra'dim sad?",
+       "ru": "Что мне делать сейчас?",
+       "lit": "",
+       "note": "",
+       "id": "t1l1p08"
+      },
+      {
+       "sr": "Ra'dio sam već na građe'vini.",
+       "ru": "Я уже работал на стройке.",
+       "lit": "",
+       "note": "",
+       "id": "t1l1p09"
+      },
+      {
+       "sr": "Ne'ma pro'blema, na'učiću br'zo.",
+       "ru": "Нет проблем, я быстро научусь.",
+       "lit": "",
+       "note": "",
+       "id": "t1l1p10"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Gde da ___ o'vo?",
+       "options": [
+        "sta'vim",
+        "sta'viti",
+        "sta'vi"
+       ],
+       "answer": "sta'vim",
+       "ru": "Куда мне это поставить?",
+       "tag": "Настоящее время",
+       "why": "Da + форма «я»: stavim."
+      },
+      {
+       "q": "Šta da ___ sad?",
+       "options": [
+        "ra'dim",
+        "ra'diti",
+        "ra'de"
+       ],
+       "answer": "ra'dim",
+       "ru": "Что мне делать сейчас?",
+       "tag": "Настоящее время",
+       "why": "Da + форма «я»: radim."
+      }
+     ],
+     "reading": null
+    },
+    {
+     "id": "t1l2",
+     "title": "Команды и безопасность",
+     "grammarTitle": "Повелительное наклонение",
+     "grammar": "Команды образуются от основы настоящего времени:\n**-am → -aj**: čekam → [[Če'kaj!]] (Жди!)\n**-im / -em → -i**: držim → [[Dr'ži!]], donesem → [[Do'nesi!]]\nВежливо или нескольким людям — **+te**: [[Če'kajte!]], [[Dr'žite!]]\nНа стройке почти всегда «ты»: Dodaj mi, Drži, Pazi.",
+     "refId": "imperativ",
+     "phrases": [
+      {
+       "sr": "Pa'zi!",
+       "ru": "Осторожно!",
+       "lit": "Смотри (береги)!",
+       "note": "",
+       "id": "t1l2p01"
+      },
+      {
+       "sr": "Po'lako, po'lako!",
+       "ru": "Медленно, медленно! / Аккуратно!",
+       "lit": "",
+       "note": "",
+       "id": "t1l2p02"
+      },
+      {
+       "sr": "Do'daj mi če'kić.",
+       "ru": "Подай мне молоток.",
+       "lit": "",
+       "note": "",
+       "id": "t1l2p03"
+      },
+      {
+       "sr": "Dr'ži o'vo, mo'lim te.",
+       "ru": "Подержи это, пожалуйста.",
+       "lit": "",
+       "note": "",
+       "id": "t1l2p04"
+      },
+      {
+       "sr": "Do'đi o'vamo!",
+       "ru": "Иди сюда!",
+       "lit": "",
+       "note": "",
+       "id": "t1l2p05"
+      },
+      {
+       "sr": "Če'kaj ma'lo!",
+       "ru": "Подожди немного!",
+       "lit": "",
+       "note": "",
+       "id": "t1l2p06"
+      },
+      {
+       "sr": "Po'digni ma'lo vi'še.",
+       "ru": "Подними чуть выше.",
+       "lit": "",
+       "note": "",
+       "id": "t1l2p07"
+      },
+      {
+       "sr": "Spu'sti po'lako.",
+       "ru": "Опускай медленно.",
+       "lit": "",
+       "note": "",
+       "id": "t1l2p08"
+      },
+      {
+       "sr": "Ne di'raj to, i'ma stru'je!",
+       "ru": "Не трогай, там ток!",
+       "lit": "Не трогай это, есть ток!",
+       "note": "",
+       "id": "t1l2p09"
+      },
+      {
+       "sr": "Sta'vi ka'cigu!",
+       "ru": "Надень каску!",
+       "lit": "Поставь каску!",
+       "note": "Каску и перчатки «ставят»: staviti kacigu, staviti rukavice.",
+       "id": "t1l2p10"
+      }
+     ],
+     "drills": [
+      {
+       "q": "___ mi če'kić.",
+       "options": [
+        "Do'daj",
+        "Do'dati",
+        "Do'daješ"
+       ],
+       "answer": "Do'daj",
+       "ru": "Подай мне молоток.",
+       "tag": "Повелительное наклонение",
+       "why": "dodajem → dodaj."
+      },
+      {
+       "q": "___ o'vo, mo'lim te.",
+       "options": [
+        "Dr'ži",
+        "Dr'žim",
+        "Dr'žati"
+       ],
+       "answer": "Dr'ži",
+       "ru": "Подержи это, пожалуйста.",
+       "tag": "Повелительное наклонение",
+       "why": "držim → drži."
+      },
+      {
+       "q": "___, gospo'dine!",
+       "options": [
+        "Sa'čekajte",
+        "Sa'čekaj",
+        "Sa'čekam"
+       ],
+       "answer": "Sa'čekajte",
+       "ru": "Подождите, господин!",
+       "tag": "Повелительное наклонение",
+       "why": "Вежливо — с окончанием -te."
+      }
+     ],
+     "reading": null
+    },
+    {
+     "id": "t1l3",
+     "title": "Инструменты и материалы",
+     "grammarTitle": "Чем? — инструментал",
+     "grammar": "«Чем?» и «с кем?» — **инструментал**:\nженский: **-a → -om**: bušilica → [[bu'šilicom]]\nмужской и средний: **-om / -em**: čekić → [[če'kićem]], metar → [[me'trom]]\n«С» — предлог **sa**: [[sa ko'legom]], [[sa pe'skom]]. Для инструмента предлог не нужен: [[Za'kucaj če'kićem.]]",
+     "refId": "instrumental",
+     "phrases": [
+      {
+       "sr": "Gde je bu'šilica?",
+       "ru": "Где дрель?",
+       "lit": "",
+       "note": "",
+       "id": "t1l3p01"
+      },
+      {
+       "sr": "Tre'ba nam još ce'menta i pe'ska.",
+       "ru": "Нам нужно ещё цемента и песка.",
+       "lit": "",
+       "note": "",
+       "id": "t1l3p02"
+      },
+      {
+       "sr": "Do'nesi me'rdevine.",
+       "ru": "Принеси лестницу (стремянку).",
+       "lit": "",
+       "note": "",
+       "id": "t1l3p03"
+      },
+      {
+       "sr": "Ko'liko ci'gala da do'nesem?",
+       "ru": "Сколько кирпичей принести?",
+       "lit": "",
+       "note": "",
+       "id": "t1l3p04"
+      },
+      {
+       "sr": "I'seci o'vu da'sku.",
+       "ru": "Отрежь эту доску.",
+       "lit": "",
+       "note": "",
+       "id": "t1l3p05"
+      },
+      {
+       "sr": "Za'kucaj e'ksere če'kićem.",
+       "ru": "Забей гвозди молотком.",
+       "lit": "",
+       "note": "",
+       "id": "t1l3p06"
+      },
+      {
+       "sr": "Me'ri me'trom dva pu'ta.",
+       "ru": "Измерь рулеткой два раза.",
+       "lit": "",
+       "note": "",
+       "id": "t1l3p07"
+      },
+      {
+       "sr": "Do'vezi ko'lica sa pe'skom.",
+       "ru": "Привези тачку с песком.",
+       "lit": "",
+       "note": "",
+       "id": "t1l3p08"
+      },
+      {
+       "sr": "O'va da'ska je prekra'tka.",
+       "ru": "Эта доска слишком короткая.",
+       "lit": "",
+       "note": "",
+       "id": "t1l3p09"
+      },
+      {
+       "sr": "Ba'terija je pra'zna, tre'ba je na'puniti.",
+       "ru": "Аккумулятор сел, надо зарядить.",
+       "lit": "Батарея пустая, нужно её наполнить.",
+       "note": "",
+       "id": "t1l3p10"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Za'kucaj e'kser ___.",
+       "options": [
+        "če'kićem",
+        "če'kić",
+        "če'kića"
+       ],
+       "answer": "če'kićem",
+       "ru": "Забей гвоздь молотком.",
+       "tag": "Инструментал (чем? с кем?)",
+       "why": "Чем? — čekić → čekićem."
+      },
+      {
+       "q": "Bu'ši ___.",
+       "options": [
+        "bu'šilicom",
+        "bu'šilica",
+        "bu'šilicu"
+       ],
+       "answer": "bu'šilicom",
+       "ru": "Сверли дрелью.",
+       "tag": "Инструментал (чем? с кем?)",
+       "why": "Чем? — bušilica → bušilicom."
+      },
+      {
+       "q": "Tre'ba nam još ___.",
+       "options": [
+        "ce'menta",
+        "ce'ment",
+        "ce'mentom"
+       ],
+       "answer": "ce'menta",
+       "ru": "Нам нужно ещё цемента.",
+       "tag": "Генитив (родительный)",
+       "why": "Još (ещё) + генитив: cementa."
+      }
+     ],
+     "reading": null
+    },
+    {
+     "id": "t1l4",
+     "title": "Зарплата и условия",
+     "grammarTitle": "Вежливо с начальником",
+     "grammar": "С бригадиром на объекте обычно на «ты», а с владельцем фирмы или в офисе — на **Vi**.\nВежливая просьба: [[Mo'gu li da u'zmem slo'bodan dan?]]\nЕщё мягче — с **bih** (бы): [[Hte'o bih da pi'tam za pla'tu.]] — Я хотел бы спросить о зарплате.",
+     "refId": "ti-vi",
+     "phrases": [
+      {
+       "sr": "Ka'da je i'splata pla'te?",
+       "ru": "Когда выплата зарплаты?",
+       "lit": "",
+       "note": "",
+       "id": "t1l4p01"
+      },
+      {
+       "sr": "Da li se prekovre'meni rad pla'ća?",
+       "ru": "Сверхурочные оплачиваются?",
+       "lit": "",
+       "note": "",
+       "id": "t1l4p02"
+      },
+      {
+       "sr": "Ra'dimo li u su'botu?",
+       "ru": "Мы работаем в субботу?",
+       "lit": "",
+       "note": "",
+       "id": "t1l4p03"
+      },
+      {
+       "sr": "Mo'gu li da u'zmem slo'bodan dan u pe'tak?",
+       "ru": "Могу я взять выходной в пятницу?",
+       "lit": "",
+       "note": "",
+       "id": "t1l4p04"
+      },
+      {
+       "sr": "Bo'lestan sam, ne'ću do'ći da'nas.",
+       "ru": "Я заболел, сегодня не приду.",
+       "lit": "",
+       "note": "",
+       "id": "t1l4p05"
+      },
+      {
+       "sr": "Ka'da potpi'sujemo u'govor?",
+       "ru": "Когда подписываем договор?",
+       "lit": "",
+       "note": "",
+       "id": "t1l4p06"
+      },
+      {
+       "sr": "Ko'liko je sa'tnica?",
+       "ru": "Сколько платят в час?",
+       "lit": "Сколько есть почасовая (ставка)?",
+       "note": "",
+       "id": "t1l4p07"
+      },
+      {
+       "sr": "Hte'o bih da pi'tam za pla'tu.",
+       "ru": "Я хотел бы спросить о зарплате.",
+       "lit": "",
+       "note": "",
+       "id": "t1l4p08"
+      },
+      {
+       "sr": "Zavr'šili smo za da'nas.",
+       "ru": "На сегодня закончили.",
+       "lit": "",
+       "note": "",
+       "id": "t1l4p09"
+      },
+      {
+       "sr": "Hva'la, še'fe, vi'dimo se su'tra.",
+       "ru": "Спасибо, шеф, увидимся завтра.",
+       "lit": "",
+       "note": "",
+       "id": "t1l4p10"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Hte'o ___ da pi'tam ne'što.",
+       "options": [
+        "bih",
+        "sam",
+        "ću"
+       ],
+       "answer": "bih",
+       "ru": "Я хотел бы кое-что спросить.",
+       "tag": "Вежливое «bih» (хотел бы)",
+       "why": "Hteo bih — хотел бы."
+      },
+      {
+       "q": "Ju'če smo ___ do pet.",
+       "options": [
+        "ra'dili",
+        "ra'dimo",
+        "ra'diti"
+       ],
+       "answer": "ra'dili",
+       "ru": "Вчера мы работали до пяти.",
+       "tag": "Прошедшее время",
+       "why": "Прошедшее: smo + radili."
+      }
+     ],
+     "reading": {
+      "title": "Dan na građe'vini",
+      "sr": "Po'činjemo u se'dam. Pr'vo do'nosimo ci'gle i ce'ment, a za'tim zi'damo zid. U de'vet je pa'uza za do'ručak. Šef ka'že da su'tra ra'dimo ra'nije jer će bi'ti vru'će.",
+      "ru": "Начинаем в семь. Сначала носим кирпичи и цемент, а потом кладём стену. В девять перерыв на завтрак. Начальник говорит, что завтра работаем раньше, потому что будет жарко.",
+      "questions": [
+       {
+        "q": "Когда перерыв?",
+        "options": [
+         "В девять",
+         "В двенадцать",
+         "В три"
+        ],
+        "answer": 0
+       },
+       {
+        "q": "Почему завтра начинают раньше?",
+        "options": [
+         "Будет дождь",
+         "Будет жарко",
+         "Много работы"
+        ],
+        "answer": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "title": "МУП, полиция, ВНЖ",
+   "subtitle": "документы, белый картон, боравак",
+   "kind": "track",
+   "icon": "docs",
+   "lessons": [
+    {
+     "id": "t2l1",
+     "title": "Документы и очередь",
+     "grammarTitle": "Vi в учреждениях",
+     "grammar": "В МУП, полиции и любом окошке говорят только на **Vi**:\n[[Mo'žete li da pono'vite?]] — Можете повторить?\n[[I'zvolite.]] — чиновник так приглашает подойти или протягивает документ.\nК мужчине: **gospodine**, к женщине: **gospođo** (звательный падеж).",
+     "refId": "ti-vi",
+     "phrases": [
+      {
+       "sr": "Do'bar dan, gde se po'dnosi za'htev za bo'ravak?",
+       "ru": "Добрый день, где подают заявление на ВНЖ (боравак)?",
+       "lit": "",
+       "note": "",
+       "id": "t2l1p01"
+      },
+      {
+       "sr": "Ko je po'slednji u re'du?",
+       "ru": "Кто последний в очереди?",
+       "lit": "",
+       "note": "",
+       "id": "t2l1p02"
+      },
+      {
+       "sr": "Ko'ji ša'lter?",
+       "ru": "Какое окошко?",
+       "lit": "",
+       "note": "",
+       "id": "t2l1p03"
+      },
+      {
+       "sr": "Ko'ja doku'menta su po'trebna?",
+       "ru": "Какие документы нужны?",
+       "lit": "",
+       "note": "",
+       "id": "t2l1p04"
+      },
+      {
+       "sr": "O'vo je moj pa'soš i u'govor o ra'du.",
+       "ru": "Вот мой паспорт и трудовой договор.",
+       "lit": "Это есть мой паспорт и договор о работе.",
+       "note": "",
+       "id": "t2l1p05"
+      },
+      {
+       "sr": "Da li tre'ba o'veren pre'vod?",
+       "ru": "Нужен заверенный перевод?",
+       "lit": "",
+       "note": "",
+       "id": "t2l1p06"
+      },
+      {
+       "sr": "Gde mo'gu da o'verim pre'vod?",
+       "ru": "Где я могу заверить перевод?",
+       "lit": "",
+       "note": "",
+       "id": "t2l1p07"
+      },
+      {
+       "sr": "Tre'ba li mi fotogra'fija?",
+       "ru": "Мне нужна фотография?",
+       "lit": "",
+       "note": "",
+       "id": "t2l1p08"
+      },
+      {
+       "sr": "Ne razu'mem, mo'žete li da napi'šete?",
+       "ru": "Не понимаю, можете написать?",
+       "lit": "",
+       "note": "",
+       "id": "t2l1p09"
+      },
+      {
+       "sr": "Izvi'nite, ne go'vorim do'bro sr'pski.",
+       "ru": "Извините, я плохо говорю по-сербски.",
+       "lit": "",
+       "note": "",
+       "id": "t2l1p10"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Mo'žete li da ___?",
+       "options": [
+        "pono'vite",
+        "pono'vim",
+        "pono'viš"
+       ],
+       "answer": "pono'vite",
+       "ru": "Можете повторить?",
+       "tag": "Вежливое «Vi»",
+       "why": "Вы — форма на -te: ponovite."
+      },
+      {
+       "q": "Hva'la, ___!",
+       "options": [
+        "gospo'dine",
+        "gospo'din",
+        "gospo'dina"
+       ],
+       "answer": "gospo'dine",
+       "ru": "Спасибо, господин!",
+       "tag": "Звательный падеж",
+       "why": "При обращении — gospodine."
+      }
+     ],
+     "reading": null
+    },
+    {
+     "id": "t2l2",
+     "title": "Временный вид на жительство",
+     "grammarTitle": "Došao sam da… — цель",
+     "grammar": "Цель прихода: **došao sam da** + глагол в форме «я»:\n[[Do'šao sam da pre'dam za'htev.]] — Я пришёл подать заявление.\nЖенщина говорит **došla sam**. Так же: [[O'vde sam da pre'uzmem ka'rticu.]] — Я здесь, чтобы забрать карточку.",
+     "refId": "modal",
+     "phrases": [
+      {
+       "sr": "Do'šao sam da pre'dam za'htev za pri'vremeni bo'ravak.",
+       "ru": "Я пришёл подать заявление на временное проживание.",
+       "lit": "",
+       "note": "",
+       "id": "t2l2p01"
+      },
+      {
+       "sr": "O'snov bo'ravka je zapo'slenje.",
+       "ru": "Основание проживания — работа.",
+       "lit": "Основа пребывания есть трудоустройство.",
+       "note": "",
+       "id": "t2l2p02"
+      },
+      {
+       "sr": "I'mam ra'dnu do'zvolu.",
+       "ru": "У меня есть разрешение на работу.",
+       "lit": "",
+       "note": "",
+       "id": "t2l2p03"
+      },
+      {
+       "sr": "Ko'liko va'ži do'zvola?",
+       "ru": "Сколько действует разрешение?",
+       "lit": "",
+       "note": "",
+       "id": "t2l2p04"
+      },
+      {
+       "sr": "Ko'liko se če'ka reše'nje?",
+       "ru": "Сколько ждать решения?",
+       "lit": "",
+       "note": "",
+       "id": "t2l2p05"
+      },
+      {
+       "sr": "Gde se pla'ća administrati'vna ta'ksa?",
+       "ru": "Где оплачивается госпошлина?",
+       "lit": "",
+       "note": "",
+       "id": "t2l2p06"
+      },
+      {
+       "sr": "Mo'žete li mi da'ti u'platnicu?",
+       "ru": "Можете дать мне квитанцию для оплаты?",
+       "lit": "",
+       "note": "Uplatnica — бланк для оплаты пошлины в банке или на почте.",
+       "id": "t2l2p07"
+      },
+      {
+       "sr": "Ka'da mo'gu da pre'uzmem ka'rticu?",
+       "ru": "Когда я могу забрать карточку?",
+       "lit": "",
+       "note": "",
+       "id": "t2l2p08"
+      },
+      {
+       "sr": "Tre'ba da do'đete li'čno.",
+       "ru": "Вам нужно прийти лично.",
+       "lit": "",
+       "note": "",
+       "id": "t2l2p09"
+      },
+      {
+       "sr": "Do'neću o'stala doku'menta su'tra.",
+       "ru": "Остальные документы принесу завтра.",
+       "lit": "",
+       "note": "",
+       "id": "t2l2p10"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Do'šao sam da ___ za'htev.",
+       "options": [
+        "pre'dam",
+        "pre'dati",
+        "pre'daš"
+       ],
+       "answer": "pre'dam",
+       "ru": "Я пришёл подать заявление.",
+       "tag": "Настоящее время",
+       "why": "Da + форма «я»: predam."
+      },
+      {
+       "q": "Do'šla ___ da pre'uzmem ka'rticu.",
+       "options": [
+        "sam",
+        "je",
+        "ću"
+       ],
+       "answer": "sam",
+       "ru": "Я пришла забрать карточку.",
+       "tag": "Прошедшее время",
+       "why": "Я — sam (došla sam)."
+      }
+     ],
+     "reading": null
+    },
+    {
+     "id": "t2l3",
+     "title": "Регистрация адреса (beli karton)",
+     "grammarTitle": "Должен: moram da",
+     "grammar": "«Я должен» — **moram da** + глагол:\n[[Mo'ram da pri'javim a'dresu.]] — Я должен зарегистрировать адрес.\n«Нужно» безлично — **treba da**: [[Tre'ba da do'đete sa stano'davcem.]] — Вам нужно прийти с арендодателем.",
+     "refId": "modal",
+     "phrases": [
+      {
+       "sr": "Mo'ram da pri'javim a'dresu.",
+       "ru": "Мне нужно зарегистрировать адрес.",
+       "lit": "",
+       "note": "",
+       "id": "t2l3p01"
+      },
+      {
+       "sr": "Stano'davac tre'ba da do'đe sa mnom.",
+       "ru": "Арендодатель должен прийти со мной.",
+       "lit": "",
+       "note": "",
+       "id": "t2l3p02"
+      },
+      {
+       "sr": "O'vo je u'govor o za'kupu sta'na.",
+       "ru": "Это договор аренды квартиры.",
+       "lit": "",
+       "note": "",
+       "id": "t2l3p03"
+      },
+      {
+       "sr": "Ko'liko ko'šta be'li ka'rton?",
+       "ru": "Сколько стоит белый картон?",
+       "lit": "",
+       "note": "Beli karton — регистрация иностранца по месту проживания.",
+       "id": "t2l3p04"
+      },
+      {
+       "sr": "Be'li ka'rton se do'bija u poli'ciji.",
+       "ru": "Белый картон получают в полиции.",
+       "lit": "",
+       "note": "",
+       "id": "t2l3p05"
+      },
+      {
+       "sr": "Se'lio sam se, ho'ću da pro'menim a'dresu.",
+       "ru": "Я переехал, хочу сменить адрес.",
+       "lit": "",
+       "note": "",
+       "id": "t2l3p06"
+      },
+      {
+       "sr": "Za ko'liko da'na mo'ram da se pri'javim?",
+       "ru": "За сколько дней я должен зарегистрироваться?",
+       "lit": "",
+       "note": "",
+       "id": "t2l3p07"
+      },
+      {
+       "sr": "Da li mo'že ne'ko dru'gi da pre'da u'mesto me'ne?",
+       "ru": "Может кто-то другой подать вместо меня?",
+       "lit": "",
+       "note": "",
+       "id": "t2l3p08"
+      },
+      {
+       "sr": "Propu'stio sam rok, šta da ra'dim?",
+       "ru": "Я пропустил срок, что делать?",
+       "lit": "",
+       "note": "",
+       "id": "t2l3p09"
+      },
+      {
+       "sr": "Ho'ću da do'bijem po'tvrdu o pre'bivalištu.",
+       "ru": "Я хочу получить справку о месте жительства.",
+       "lit": "",
+       "note": "",
+       "id": "t2l3p10"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Mo'ram da ___ a'dresu.",
+       "options": [
+        "pri'javim",
+        "pri'javiti",
+        "pri'javi"
+       ],
+       "answer": "pri'javim",
+       "ru": "Мне нужно зарегистрировать адрес.",
+       "tag": "Настоящее время",
+       "why": "Moram da + форма «я»."
+      },
+      {
+       "q": "Be'li ka'rton se do'bija u ___.",
+       "options": [
+        "poli'ciji",
+        "poli'cija",
+        "poli'ciju"
+       ],
+       "answer": "poli'ciji",
+       "ru": "Белый картон получают в полиции.",
+       "tag": "Локатив и направление",
+       "why": "Где? — policija → policiji."
+      }
+     ],
+     "reading": null
+    },
+    {
+     "id": "t2l4",
+     "title": "В полиции",
+     "grammarTitle": "Рассказ о случившемся",
+     "grammar": "Когда объясняешь, что случилось, нужно прошедшее время:\n[[Izgu'bio sam pa'soš.]] — Я потерял паспорт.\n[[U'kraden mi je no'včanik.]] — У меня украли кошелёк (буквально «украден мне кошелёк»).\n[[De'silo se ju'če u'veče.]] — Это случилось вчера вечером.",
+     "refId": "perfekat",
+     "phrases": [
+      {
+       "sr": "Hte'o bih da pri'javim kra'đu.",
+       "ru": "Я хотел бы заявить о краже.",
+       "lit": "",
+       "note": "",
+       "id": "t2l4p01"
+      },
+      {
+       "sr": "U'kraden mi je novča'nik.",
+       "ru": "У меня украли кошелёк.",
+       "lit": "Украден мне есть кошелёк.",
+       "note": "",
+       "id": "t2l4p02"
+      },
+      {
+       "sr": "Izgu'bio sam pa'soš.",
+       "ru": "Я потерял паспорт.",
+       "lit": "",
+       "note": "",
+       "id": "t2l4p03"
+      },
+      {
+       "sr": "De'sila se saobra'ćajna ne'zgoda.",
+       "ru": "Произошло ДТП.",
+       "lit": "Случилась дорожная неприятность.",
+       "note": "",
+       "id": "t2l4p04"
+      },
+      {
+       "sr": "Ni'ko ni'je po'vređen.",
+       "ru": "Никто не пострадал.",
+       "lit": "",
+       "note": "",
+       "id": "t2l4p05"
+      },
+      {
+       "sr": "Va'šu vo'začku do'zvolu, mo'lim.",
+       "ru": "Ваше водительское удостоверение, пожалуйста.",
+       "lit": "",
+       "note": "",
+       "id": "t2l4p06"
+      },
+      {
+       "sr": "Ni'sam zna'o da je to za'branjeno.",
+       "ru": "Я не знал, что это запрещено.",
+       "lit": "",
+       "note": "",
+       "id": "t2l4p07"
+      },
+      {
+       "sr": "Ko'liko je ka'zna?",
+       "ru": "Какой штраф?",
+       "lit": "",
+       "note": "",
+       "id": "t2l4p08"
+      },
+      {
+       "sr": "Tre'ba mi prevo'dilac.",
+       "ru": "Мне нужен переводчик.",
+       "lit": "",
+       "note": "",
+       "id": "t2l4p09"
+      },
+      {
+       "sr": "Že'lim da po'zovem svo'ju ambasa'du.",
+       "ru": "Я хочу позвонить в своё посольство.",
+       "lit": "",
+       "note": "",
+       "id": "t2l4p10"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Izgu'bio ___ pa'soš.",
+       "options": [
+        "sam",
+        "ću",
+        "bih"
+       ],
+       "answer": "sam",
+       "ru": "Я потерял паспорт.",
+       "tag": "Прошедшее время",
+       "why": "Прошедшее: izgubio sam."
+      },
+      {
+       "q": "Ni'sam ___ da je to za'branjeno.",
+       "options": [
+        "zna'o",
+        "znam",
+        "zna'ti"
+       ],
+       "answer": "zna'o",
+       "ru": "Я не знал, что это запрещено.",
+       "tag": "Прошедшее время",
+       "why": "Не знал — nisam znao."
+      }
+     ],
+     "reading": null
+    },
+    {
+     "id": "t2l5",
+     "title": "Постоянный вид и ответы чиновника",
+     "grammarTitle": "Хотел бы / мог бы",
+     "grammar": "**bih** — частица «бы» для «я»: [[Hte'o bih]] — хотел бы, [[Mo'gao bih]] — мог бы.\nЭто самый вежливый способ просить в учреждении:\n[[Mo'gao bih da do'nesem i i'zvod iz ba'nke.]] — Я мог бы принести и выписку из банка.",
+     "refId": "modal",
+     "phrases": [
+      {
+       "sr": "Ka'da mo'gu da pre'dam za'htev za sta'lni bo'ravak?",
+       "ru": "Когда я могу подать на постоянное проживание?",
+       "lit": "",
+       "note": "",
+       "id": "t2l5p01"
+      },
+      {
+       "sr": "Po'sle pet go'dina pri'vremenog bo'ravka.",
+       "ru": "После пяти лет временного проживания.",
+       "lit": "",
+       "note": "",
+       "id": "t2l5p02"
+      },
+      {
+       "sr": "Da li mi tre'ba po'tvrda o pri'hodima?",
+       "ru": "Мне нужна справка о доходах?",
+       "lit": "",
+       "note": "",
+       "id": "t2l5p03"
+      },
+      {
+       "sr": "Mo'gao bih da do'nesem i i'zvod iz ba'nke.",
+       "ru": "Я мог бы принести и выписку из банка.",
+       "lit": "",
+       "note": "",
+       "id": "t2l5p04"
+      },
+      {
+       "sr": "Za'htev je o'dbijen. Za'što?",
+       "ru": "Заявление отклонено. Почему?",
+       "lit": "",
+       "note": "",
+       "id": "t2l5p05"
+      },
+      {
+       "sr": "Ka'ko mo'gu da se ža'lim?",
+       "ru": "Как я могу подать жалобу?",
+       "lit": "",
+       "note": "",
+       "id": "t2l5p06"
+      },
+      {
+       "sr": "Vaš za'htev je odo'bren.",
+       "ru": "Ваше заявление одобрено.",
+       "lit": "",
+       "note": "",
+       "id": "t2l5p07"
+      },
+      {
+       "sr": "Po'punite o'vaj o'brazac.",
+       "ru": "Заполните этот бланк.",
+       "lit": "",
+       "note": "",
+       "id": "t2l5p08"
+      },
+      {
+       "sr": "Po'tpišite o'vde i o'vde.",
+       "ru": "Подпишите здесь и здесь.",
+       "lit": "",
+       "note": "",
+       "id": "t2l5p09"
+      },
+      {
+       "sr": "Hva'la vam na str'pljenju.",
+       "ru": "Спасибо Вам за терпение.",
+       "lit": "",
+       "note": "",
+       "id": "t2l5p10"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Mo'gao ___ da do'nesem i'zvod.",
+       "options": [
+        "bih",
+        "sam",
+        "ću"
+       ],
+       "answer": "bih",
+       "ru": "Я мог бы принести выписку.",
+       "tag": "Вежливое «bih» (хотел бы)",
+       "why": "Мог бы — mogao bih."
+      },
+      {
+       "q": "___ o'vaj o'brazac.",
+       "options": [
+        "Po'punite",
+        "Po'puniti",
+        "Po'punim"
+       ],
+       "answer": "Po'punite",
+       "ru": "Заполните этот бланк.",
+       "tag": "Повелительное наклонение",
+       "why": "Вежливая команда: -te."
+      }
+     ],
+     "reading": {
+      "title": "Na ša'lteru",
+      "sr": "Slu'žbenica: I'zvolite. Vlad: Do'bar dan. Do'šao sam da pre'uzmem ka'rticu za pri'vremeni bo'ravak. Slu'žbenica: Vaš pa'soš, mo'lim. Po'tpišite o'vde. Ka'rtica va'ži go'dinu da'na. Vlad: Hva'la vam mno'go!",
+      "ru": "Служащая: Слушаю. Влад: Добрый день. Я пришёл забрать карточку временного проживания. Служащая: Ваш паспорт, пожалуйста. Подпишите здесь. Карточка действует один год. Влад: Большое Вам спасибо!",
+      "questions": [
+       {
+        "q": "Зачем пришёл Влад?",
+        "options": [
+         "Подать заявление",
+         "Забрать карточку",
+         "Заплатить штраф"
+        ],
+        "answer": 1
+       },
+       {
+        "q": "Сколько действует карточка?",
+        "options": [
+         "Год",
+         "Пять лет",
+         "Месяц"
+        ],
+        "answer": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "title": "Сленг и живая речь",
+   "subtitle": "как говорят на самом деле",
+   "kind": "track",
+   "icon": "slang",
+   "lessons": [
+    {
+     "id": "t3l1",
+     "title": "Приветствия и реакции",
+     "grammarTitle": "Частица bre",
+     "grammar": "**bre** — самая сербская частица. Она усиливает фразу, как русские «же», «ну», «блин»:\n[[A'jde, bre!]] — Ну давай же!\n[[Šta je, bre?]] — Ну что такое?\nДружески, но с незнакомыми и в учреждениях лучше не использовать.",
+     "refId": "slang",
+     "phrases": [
+      {
+       "sr": "Ća'o, bra'te! Šta i'ma?",
+       "ru": "Привет, брат! Как жизнь?",
+       "lit": "Привет, брат! Что есть?",
+       "note": "",
+       "id": "t3l1p01"
+      },
+      {
+       "sr": "Ni'šta po'sebno, sve po sta'rom.",
+       "ru": "Ничего особенного, всё по-старому.",
+       "lit": "",
+       "note": "",
+       "id": "t3l1p02"
+      },
+      {
+       "sr": "A'jde, bre!",
+       "ru": "Ну давай же!",
+       "lit": "",
+       "note": "",
+       "id": "t3l1p03"
+      },
+      {
+       "sr": "Va'ži!",
+       "ru": "Договорились! / Окей!",
+       "lit": "Действует!",
+       "note": "",
+       "id": "t3l1p04"
+      },
+      {
+       "sr": "Ne'ma ve'ze.",
+       "ru": "Неважно. / Ничего страшного.",
+       "lit": "Нет связи.",
+       "note": "",
+       "id": "t3l1p05"
+      },
+      {
+       "sr": "Ne'ma fr'ke.",
+       "ru": "Без проблем, не парься.",
+       "lit": "",
+       "note": "",
+       "id": "t3l1p06"
+      },
+      {
+       "sr": "O'pušteno.",
+       "ru": "Расслабься, всё спокойно.",
+       "lit": "",
+       "note": "",
+       "id": "t3l1p07"
+      },
+      {
+       "sr": "Sva'ka čast!",
+       "ru": "Молодец! / Респект!",
+       "lit": "Всякая честь!",
+       "note": "",
+       "id": "t3l1p08"
+      },
+      {
+       "sr": "Ma daj!",
+       "ru": "Да ну! / Да брось!",
+       "lit": "",
+       "note": "",
+       "id": "t3l1p09"
+      },
+      {
+       "sr": "Baš kul!",
+       "ru": "Очень круто!",
+       "lit": "",
+       "note": "",
+       "id": "t3l1p10"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Ne'ma ___.",
+       "options": [
+        "ve'ze",
+        "ve'za",
+        "ve'zu"
+       ],
+       "answer": "ve'ze",
+       "ru": "Неважно.",
+       "tag": "Генитив (родительный)",
+       "why": "Nema + генитив: veza → veze."
+      },
+      {
+       "q": "Ne'ma ___.",
+       "options": [
+        "fr'ke",
+        "fr'ka",
+        "fr'ku"
+       ],
+       "answer": "fr'ke",
+       "ru": "Без проблем.",
+       "tag": "Генитив (родительный)",
+       "why": "Nema + генитив: frka → frke."
+      }
+     ],
+     "reading": null
+    },
+    {
+     "id": "t3l2",
+     "title": "В кафане с друзьями",
+     "grammarTitle": "Nema + генитив",
+     "grammar": "«Нет чего-то» — **nema** + генитив: [[Ne'ma lo've.]] — Нет денег. [[Ne'ma pro'blema.]] — Нет проблем.\nЭто то же правило, что в русском: «нет денег», «нет проблем».",
+     "refId": "genitiv",
+     "phrases": [
+      {
+       "sr": "I'demo na pi'vo po'sle po'sla?",
+       "ru": "Пойдём на пиво после работы?",
+       "lit": "",
+       "note": "",
+       "id": "t3l2p01"
+      },
+      {
+       "sr": "Ja ča'stim o'vu tu'ru.",
+       "ru": "Я угощаю этот круг.",
+       "lit": "",
+       "note": "",
+       "id": "t3l2p02"
+      },
+      {
+       "sr": "Žive'li!",
+       "ru": "Будем здоровы!",
+       "lit": "Живите!",
+       "note": "Главный сербский тост.",
+       "id": "t3l2p03"
+      },
+      {
+       "sr": "Pu'kao sam ve'čeras.",
+       "ru": "Я сегодня вымотался.",
+       "lit": "Лопнул я сегодня вечером.",
+       "note": "",
+       "id": "t3l2p04"
+      },
+      {
+       "sr": "Smo'ren sam.",
+       "ru": "Мне скучно / я устал.",
+       "lit": "",
+       "note": "",
+       "id": "t3l2p05"
+      },
+      {
+       "sr": "Ka'kva gu'žva!",
+       "ru": "Какая толпа / пробка!",
+       "lit": "",
+       "note": "",
+       "id": "t3l2p06"
+      },
+      {
+       "sr": "Klo'pa je baš do'bra.",
+       "ru": "Жратва очень хорошая.",
+       "lit": "",
+       "note": "Klopa — разговорное «еда».",
+       "id": "t3l2p07"
+      },
+      {
+       "sr": "Ne'ma lo've do pla'te.",
+       "ru": "Нет денег до зарплаты.",
+       "lit": "",
+       "note": "Lova — разговорное «деньги».",
+       "id": "t3l2p08"
+      },
+      {
+       "sr": "Bo'lje ne pi'taj.",
+       "ru": "Лучше не спрашивай.",
+       "lit": "",
+       "note": "",
+       "id": "t3l2p09"
+      },
+      {
+       "sr": "Ma'tori, sva'ka čast!",
+       "ru": "Старик, уважаю!",
+       "lit": "",
+       "note": "Matori — дружеское «старик», даже к ровеснику.",
+       "id": "t3l2p10"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Ne'ma ___ do pla'te.",
+       "options": [
+        "lo've",
+        "lo'va",
+        "lo'vu"
+       ],
+       "answer": "lo've",
+       "ru": "Нет денег до зарплаты.",
+       "tag": "Генитив (родительный)",
+       "why": "Nema + генитив: lova → love."
+      },
+      {
+       "q": "Ja ča'stim o'vu ___.",
+       "options": [
+        "tu'ru",
+        "tu'ra",
+        "tu're"
+       ],
+       "answer": "tu'ru",
+       "ru": "Я угощаю этот круг.",
+       "tag": "Акузатив (винительный)",
+       "why": "Угощаю что? — tura → turu."
+      }
+     ],
+     "reading": null
+    },
+    {
+     "id": "t3l3",
+     "title": "Живая речь на работе",
+     "grammarTitle": "Разговорные сокращения",
+     "grammar": "В живой речи многое сокращают:\n**ajde** = hajde (давай), **šta** = что, **kol'ko** = koliko, **'ajmo** = hajdemo (пошли).\nПисьменно в курсе используем полные формы, но на слух узнавай и короткие.",
+     "refId": "slang",
+     "phrases": [
+      {
+       "sr": "Šta se ra'di?",
+       "ru": "Что делаем? / Что происходит?",
+       "lit": "",
+       "note": "",
+       "id": "t3l3p01"
+      },
+      {
+       "sr": "A'jde, i'demo!",
+       "ru": "Давай, пошли!",
+       "lit": "",
+       "note": "",
+       "id": "t3l3p02"
+      },
+      {
+       "sr": "Sre'đeno!",
+       "ru": "Готово! / Решено!",
+       "lit": "",
+       "note": "",
+       "id": "t3l3p03"
+      },
+      {
+       "sr": "Ka'ko god.",
+       "ru": "Как хочешь. / Без разницы.",
+       "lit": "",
+       "note": "",
+       "id": "t3l3p04"
+      },
+      {
+       "sr": "Ne se'kiraj se.",
+       "ru": "Не переживай.",
+       "lit": "",
+       "note": "",
+       "id": "t3l3p05"
+      },
+      {
+       "sr": "Ze'zaš me?",
+       "ru": "Ты меня разыгрываешь?",
+       "lit": "Дразнишь меня?",
+       "note": "",
+       "id": "t3l3p06"
+      },
+      {
+       "sr": "Do'bro je, bi'će bo'lje.",
+       "ru": "Нормально, будет лучше.",
+       "lit": "",
+       "note": "",
+       "id": "t3l3p07"
+      },
+      {
+       "sr": "Ba'ci po'gled na o'vo.",
+       "ru": "Глянь на это.",
+       "lit": "Брось взгляд на это.",
+       "note": "",
+       "id": "t3l3p08"
+      },
+      {
+       "sr": "Ne'ma še'me.",
+       "ru": "Без вариантов. / Никак.",
+       "lit": "",
+       "note": "Šema — схема, план.",
+       "id": "t3l3p09"
+      },
+      {
+       "sr": "Gu'ra se.",
+       "ru": "Помаленьку. / Держимся.",
+       "lit": "Толкается.",
+       "note": "Ответ на «Kako si?» — «Gura se» = потихоньку.",
+       "id": "t3l3p10"
+      }
+     ],
+     "drills": [
+      {
+       "q": "Ne ___ se.",
+       "options": [
+        "se'kiraj",
+        "se'kiram",
+        "se'kirati"
+       ],
+       "answer": "se'kiraj",
+       "ru": "Не переживай.",
+       "tag": "Повелительное наклонение",
+       "why": "Повелительное: sekiram → sekiraj."
+      },
+      {
+       "q": "Ba'ci po'gled na ___.",
+       "options": [
+        "o'vo",
+        "o'va",
+        "o'vaj"
+       ],
+       "answer": "o'vo",
+       "ru": "Глянь на это.",
+       "tag": "Акузатив (винительный)",
+       "why": "На что? — ovo (средний род не меняется)."
+      }
+     ],
+     "reading": {
+      "title": "Po'ruka od ko'lege",
+      "sr": "Ća'o, ma'tori! Šta i'ma? Su'tra ne ra'dimo, šef je re'kao da je ki'ša. I'demo u ka'fanu u o'sam? Ja ča'stim, do'bio sam pla'tu. A'jde, ne'ma fr'ke!",
+      "ru": "Привет, старик! Как жизнь? Завтра не работаем, шеф сказал, что будет дождь. Пойдём в кафану в восемь? Я угощаю, получил зарплату. Давай, не парься!",
+      "questions": [
+       {
+        "q": "Почему завтра не работают?",
+        "options": [
+         "Праздник",
+         "Дождь",
+         "Шеф заболел"
+        ],
+        "answer": 1
+       },
+       {
+        "q": "Кто угощает?",
+        "options": [
+         "Шеф",
+         "Автор сообщения",
+         "Влад"
+        ],
+        "answer": 1
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

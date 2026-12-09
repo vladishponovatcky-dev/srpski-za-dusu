@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Srpski" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+    </style>
+    <color name="bg">#1C201D</color>
+    <color name="surface">#282D29</color>
+    <color name="terracotta">#A65A44</color>
+    <color name="cream">#F4EEE3</color>
+</resources>

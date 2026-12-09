@@ -1,0 +1,304 @@
+{
+ "scenarios": [
+  {
+   "id": "cafe",
+   "title": "Кафе",
+   "subtitle": "закажи кофе и попроси счёт",
+   "icon": "cafe",
+   "role": "a friendly waiter in a small cafe in Belgrade. Take the order, suggest something local (domaća kafa, burek, rakija), bring the bill.",
+   "roleRu": "Konobar · Официант",
+   "goalRu": "Закажи кофе и что-нибудь поесть, потом попроси счёт",
+   "opening": "Do'bar dan! I'zvolite, šta že'lite?",
+   "openingRu": "Добрый день! Слушаю, что желаете?",
+   "hints": [
+    {
+     "sr": "Mo'že je'dna ka'fa, mo'lim vas?",
+     "ru": "Можно один кофе?",
+     "lit": "",
+     "note": "",
+     "id": "cafeh0"
+    },
+    {
+     "sr": "Šta prepo'ručujete?",
+     "ru": "Что посоветуете?",
+     "lit": "",
+     "note": "",
+     "id": "cafeh1"
+    },
+    {
+     "sr": "Ra'čun, mo'lim vas.",
+     "ru": "Счёт, пожалуйста.",
+     "lit": "",
+     "note": "",
+     "id": "cafeh2"
+    },
+    {
+     "sr": "Da li mo'gu da pla'tim ka'rticom?",
+     "ru": "Можно картой?",
+     "lit": "",
+     "note": "",
+     "id": "cafeh3"
+    }
+   ]
+  },
+  {
+   "id": "site",
+   "title": "Стройка: бригадир",
+   "subtitle": "первый день, задания, вопросы",
+   "icon": "helmet",
+   "role": "the foreman (poslovođa) at a construction site in Serbia. You are direct but kind, use informal 'ti', give simple tasks (carry bricks, mix cement, hold the ladder), talk about breaks and working hours.",
+   "roleRu": "Poslovođa · Бригадир",
+   "goalRu": "Узнай, что делать сегодня, и спроси про перерыв и время работы",
+   "opening": "E, ti si no'vi? Ka'ko se zo'veš?",
+   "openingRu": "Э, ты новенький? Как тебя зовут?",
+   "hints": [
+    {
+     "sr": "Zo'vem se Vlad.",
+     "ru": "Меня зовут Влад.",
+     "lit": "",
+     "note": "",
+     "id": "siteh0"
+    },
+    {
+     "sr": "Šta da ra'dim sad?",
+     "ru": "Что мне делать?",
+     "lit": "",
+     "note": "",
+     "id": "siteh1"
+    },
+    {
+     "sr": "Ka'da je pa'uza?",
+     "ru": "Когда перерыв?",
+     "lit": "",
+     "note": "",
+     "id": "siteh2"
+    },
+    {
+     "sr": "Tre'ba mi ka'ciga.",
+     "ru": "Мне нужна каска.",
+     "lit": "",
+     "note": "",
+     "id": "siteh3"
+    }
+   ]
+  },
+  {
+   "id": "mup",
+   "title": "МУП: подача на боравак",
+   "subtitle": "окошко, документы, вопросы чиновника",
+   "icon": "docs",
+   "role": "an officer at the MUP office (Ministry of Interior, foreigners department) in Serbia, handling a temporary residence (privremeni boravak) application. Use polite 'Vi', ask for passport, work contract, proof of address (beli karton), photos, administrative fee payment slip (uplatnica).",
+   "roleRu": "Službenik MUP · Служащий",
+   "goalRu": "Подай заявление на временный боравак и ответь на вопросы",
+   "opening": "Do'bar dan. I'zvolite?",
+   "openingRu": "Добрый день. Слушаю вас.",
+   "hints": [
+    {
+     "sr": "Do'šao sam da pre'dam za'htev za pri'vremeni bo'ravak.",
+     "ru": "Я пришёл подать на временное проживание.",
+     "lit": "",
+     "note": "",
+     "id": "muph0"
+    },
+    {
+     "sr": "Da, e'vo ih.",
+     "ru": "Да, вот они.",
+     "lit": "",
+     "note": "",
+     "id": "muph1"
+    },
+    {
+     "sr": "Ko'ja doku'menta su po'trebna?",
+     "ru": "Какие документы нужны?",
+     "lit": "",
+     "note": "",
+     "id": "muph2"
+    },
+    {
+     "sr": "Mo'žete li da pono'vite, po'lako?",
+     "ru": "Можете повторить медленно?",
+     "lit": "",
+     "note": "",
+     "id": "muph3"
+    }
+   ]
+  },
+  {
+   "id": "police",
+   "title": "Полиция: белый картон",
+   "subtitle": "регистрация адреса",
+   "icon": "docs",
+   "role": "a police officer at the local police station registering a foreigner's address (beli karton). Polite 'Vi'. Ask who the landlord is, for the lease agreement, passport and when the person arrived.",
+   "roleRu": "Policajac · Полицейский",
+   "goalRu": "Зарегистрируй новый адрес",
+   "opening": "Do'bar dan. Šta vam tre'ba?",
+   "openingRu": "Добрый день. Что вам нужно?",
+   "hints": [
+    {
+     "sr": "Mo'ram da pri'javim a'dresu.",
+     "ru": "Мне нужно зарегистрировать адрес.",
+     "lit": "",
+     "note": "",
+     "id": "policeh0"
+    },
+    {
+     "sr": "O'vo je u'govor o za'kupu sta'na.",
+     "ru": "Это договор аренды.",
+     "lit": "",
+     "note": "",
+     "id": "policeh1"
+    },
+    {
+     "sr": "Stano'davac je sa mnom.",
+     "ru": "Арендодатель со мной.",
+     "lit": "",
+     "note": "",
+     "id": "policeh2"
+    }
+   ]
+  },
+  {
+   "id": "landlord",
+   "title": "Арендодатель",
+   "subtitle": "поломка в квартире",
+   "icon": "wave",
+   "role": "a landlord (stanodavac) of an apartment in Novi Sad, talking on the phone with the tenant who has a problem (heating, water leak, broken washing machine). Informal but polite.",
+   "roleRu": "Stanodavac · Арендодатель",
+   "goalRu": "Объясни, что сломалось, и договорись, когда придёт мастер",
+   "opening": "Ha'lo, do'bar dan! Šta se de'silo?",
+   "openingRu": "Алло, добрый день! Что случилось?",
+   "hints": [
+    {
+     "sr": "Ne ra'di gre'janje.",
+     "ru": "Не работает отопление.",
+     "lit": "",
+     "note": "",
+     "id": "landlordh0"
+    },
+    {
+     "sr": "Cu'ri vo'da u ku'patilu.",
+     "ru": "В ванной течёт вода.",
+     "lit": "",
+     "note": "",
+     "id": "landlordh1"
+    },
+    {
+     "sr": "Ka'da mo'žete da do'đete?",
+     "ru": "Когда Вы можете прийти?",
+     "lit": "",
+     "note": "",
+     "id": "landlordh2"
+    }
+   ]
+  },
+  {
+   "id": "doctor",
+   "title": "Врач",
+   "subtitle": "жалобы и рецепт",
+   "icon": "health",
+   "role": "a general practitioner (doktor opšte prakse) in a Serbian public health center (dom zdravlja). Polite 'Vi'. Ask about symptoms, how long, temperature, allergies, then give simple advice.",
+   "roleRu": "Doktor · Врач",
+   "goalRu": "Расскажи, что болит, и спроси, как принимать лекарство",
+   "opening": "Do'bar dan, se'dite. Šta vas mu'či?",
+   "openingRu": "Добрый день, садитесь. Что вас беспокоит?",
+   "hints": [
+    {
+     "sr": "Bo'li me gr'lo.",
+     "ru": "Болит горло.",
+     "lit": "",
+     "note": "",
+     "id": "doctorh0"
+    },
+    {
+     "sr": "I'mam tempera'turu od ju'če.",
+     "ru": "Температура со вчера.",
+     "lit": "",
+     "note": "",
+     "id": "doctorh1"
+    },
+    {
+     "sr": "Ka'ko se pi'je o'vaj lek?",
+     "ru": "Как принимать лекарство?",
+     "lit": "",
+     "note": "",
+     "id": "doctorh2"
+    }
+   ]
+  },
+  {
+   "id": "market",
+   "title": "Рынок",
+   "subtitle": "торгуйся и покупай",
+   "icon": "shop",
+   "role": "a cheerful vendor at a green market (pijaca) in Belgrade selling vegetables, fruit, cheese and eggs. Informal, chatty, uses 'mladiću' or 'komšija' when addressing.",
+   "roleRu": "Prodavac · Продавец",
+   "goalRu": "Купи овощи и сыр, спроси цену и попроси скидку",
+   "opening": "I'zvolite, mla'diću! Sve je do'maće!",
+   "openingRu": "Пожалуйста, молодой человек! Всё домашнее!",
+   "hints": [
+    {
+     "sr": "Ko'liko ko'štaju ja'buke?",
+     "ru": "Сколько стоят яблоки?",
+     "lit": "",
+     "note": "",
+     "id": "marketh0"
+    },
+    {
+     "sr": "Da'jte mi ki'lo kro'mpira.",
+     "ru": "Дайте кило картошки.",
+     "lit": "",
+     "note": "",
+     "id": "marketh1"
+    },
+    {
+     "sr": "Mo'že ma'lo je'ftinije?",
+     "ru": "Можно чуть дешевле?",
+     "lit": "",
+     "note": "",
+     "id": "marketh2"
+    }
+   ]
+  },
+  {
+   "id": "friend",
+   "title": "Друг в кафане",
+   "subtitle": "сленг и болтовня",
+   "icon": "slang",
+   "role": "a Serbian friend and coworker in a kafana after work. Very informal, uses slang (brate, bre, ajde, važi, nema frke), talks about work, football, weekend plans. Keep language simple for the learner.",
+   "roleRu": "Drug Marko · Друг Марко",
+   "goalRu": "Поболтай о работе и выходных, договорись встретиться",
+   "opening": "Ća'o, bra'te! Šta i'ma? Ka'ko je bi'lo na po'slu?",
+   "openingRu": "Привет, брат! Как жизнь? Как было на работе?",
+   "hints": [
+    {
+     "sr": "Gu'ra se.",
+     "ru": "Помаленьку.",
+     "lit": "",
+     "note": "",
+     "id": "friendh0"
+    },
+    {
+     "sr": "Pu'kao sam da'nas.",
+     "ru": "Я сегодня вымотался.",
+     "lit": "",
+     "note": "",
+     "id": "friendh1"
+    },
+    {
+     "sr": "I'demo na pi'vo u su'botu?",
+     "ru": "Пойдём на пиво в субботу?",
+     "lit": "",
+     "note": "",
+     "id": "friendh2"
+    },
+    {
+     "sr": "Va'ži!",
+     "ru": "Договорились!",
+     "lit": "",
+     "note": "",
+     "id": "friendh3"
+    }
+   ]
+  }
+ ]
+}

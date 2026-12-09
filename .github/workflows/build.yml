@@ -1,0 +1,58 @@
+name: Сборка APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Android SDK 36
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.14.3
+
+      - name: Шрифт Nunito
+        run: |
+          mkdir -p app/src/main/res/font
+          curl -fsSL --retry 3 -o app/src/main/res/font/nunito.ttf "https://github.com/google/fonts/raw/main/ofl/nunito/Nunito%5Bwght%5D.ttf"
+          ls -la app/src/main/res/font
+
+      - name: Сборка
+        run: gradle :app:assembleDebug --stacktrace --no-daemon
+
+      - name: Переименовать APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk srpski-za-dusu.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: srpski-za-dusu-apk
+          path: srpski-za-dusu.apk
+
+      - name: Выпуск для скачивания на телефон
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Сборка ${{ github.run_number }}
+          body: Скачай файл srpski-za-dusu.apk на телефон и установи поверх прошлой версии.
+          files: srpski-za-dusu.apk
+          make_latest: true
