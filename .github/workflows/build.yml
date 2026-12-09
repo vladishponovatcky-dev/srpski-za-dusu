@@ -86,3 +86,11 @@ jobs:
         with:
           name: screenshots
           path: screens/
+      - name: Скриншоты в ветку screens
+        if: always()
+        run: |
+          cd screens
+          git init -q -b screens
+          git config user.name "ci"; git config user.email "ci@users.noreply.github.com"
+          git add -A && git commit -q -m "Скриншоты сборки ${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" screens
