@@ -234,7 +234,7 @@ private fun ChatBody(scenario: Scenario, a: SrpskiApp) {
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 14.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 scenario.hints.forEach { h ->
                     Column(
-                        Modifier.clip(RoundedCornerShape(14.dp)).background(C.TerraSoft).border(1.5.dp, Color(0xFFC4856A), RoundedCornerShape(14.dp))
+                        Modifier.clip(RoundedCornerShape(14.dp)).background(C.TerraSoft).border(1.5.dp, C.Terra, RoundedCornerShape(14.dp))
                             .clickable { input = h.latin }.padding(horizontal = 12.dp, vertical = 8.dp).widthIn(max = 240.dp)
                     ) {
                         Text(h.latin, style = MaterialTheme.typography.titleMedium.copy(fontSize = 14.sp))
@@ -257,7 +257,7 @@ private fun ChatBody(scenario: Scenario, a: SrpskiApp) {
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(24.dp),
                     maxLines = 4,
-                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = C.Sage, unfocusedBorderColor = C.Line, cursorColor = C.Sage),
+                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = C.Sage, unfocusedBorderColor = C.Line, cursorColor = C.Sage, focusedLabelColor = C.Ink, unfocusedLabelColor = C.Muted, focusedPlaceholderColor = C.Muted, unfocusedPlaceholderColor = C.Muted, focusedTextColor = C.Ink, unfocusedTextColor = C.Ink),
                 )
                 if (input.isNotBlank()) {
                     IconButton(onClick = { send() }, enabled = !busy, modifier = Modifier.size(56.dp).clip(RoundedCornerShape(28.dp)).background(C.Moss)) {
@@ -367,7 +367,7 @@ fun TranslatorScreen(openSettings: () -> Unit) {
                 modifier = Modifier.weight(1f),
                 textStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold),
                 shape = RoundedCornerShape(20.dp), minLines = 2, maxLines = 6,
-                colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = C.Sage, unfocusedBorderColor = C.Line, cursorColor = C.Sage),
+                colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = C.Sage, unfocusedBorderColor = C.Line, cursorColor = C.Sage, focusedLabelColor = C.Ink, unfocusedLabelColor = C.Muted, focusedPlaceholderColor = C.Muted, unfocusedPlaceholderColor = C.Muted, focusedTextColor = C.Ink, unfocusedTextColor = C.Ink),
             )
             MicButton(listener.recording, listener.busy, trigger, size = 52)
         }

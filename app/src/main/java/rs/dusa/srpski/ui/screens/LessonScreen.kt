@@ -31,6 +31,7 @@ import rs.dusa.srpski.data.Phrase
 import rs.dusa.srpski.data.ProgressStore
 import rs.dusa.srpski.ui.components.Panel
 import rs.dusa.srpski.ui.components.PrimaryButton
+import rs.dusa.srpski.ui.components.SecondaryButton
 import rs.dusa.srpski.ui.components.StepTopBar
 import rs.dusa.srpski.ui.components.TrackStudyTime
 import rs.dusa.srpski.ui.components.UnitIcon
@@ -38,8 +39,18 @@ import rs.dusa.srpski.ui.theme.C
 import kotlin.random.Random
 
 object StepBuilder {
-    private fun pieces(p: Phrase): List<String> =
-        p.latin.split(" ").filter { it.isNotBlank() }.shuffled()
+    /**
+     * Слова для «Собери фразу»: без знаков препинания и без заглавной буквы в начале
+     * предложения, чтобы порядок нельзя было угадать по оформлению.
+     */
+    fun pieces(p: Phrase): List<String> {
+        val words = p.latin.split(" ").filter { it.isNotBlank() }
+        return words.mapIndexed { i, w ->
+            val core = w.trim { !it.isLetterOrDigit() }
+            val sentenceStart = i == 0 || words[i - 1].trimEnd().lastOrNull()?.let { it in ".!?" } == true
+            if (sentenceStart) core.lowercase() else core
+        }.filter { it.isNotEmpty() }.shuffled()
+    }
 
     private fun ruOptions(p: Phrase, pool: List<Phrase>): List<String> =
         (pool.filter { it.id != p.id && it.ru != p.ru }.shuffled().take(3).map { it.ru } + p.ru).shuffled()
@@ -95,7 +106,7 @@ class StepRunner(initial: List<Step>) {
     var firstTryRight by mutableIntStateOf(0)
     var firstTryTotal by mutableIntStateOf(0)
     private val retried = HashSet<Int>()
-    private val originalCount = initial.size
+    private var originalCount = initial.size
 
     val finished get() = index >= steps.size
     val score get() = if (firstTryTotal == 0) 100 else firstTryRight * 100 / firstTryTotal
@@ -118,6 +129,21 @@ class StepRunner(initial: List<Step>) {
         }
         index++
     }
+
+    /** «Уже знаю»: убираем все следующие шаги с этой фразой и идём дальше. */
+    fun skipPhrase(id: String) {
+        val cur = index
+        var removedBeforeOriginalEnd = 0
+        val keep = ArrayList<Step>()
+        steps.forEachIndexed { i, s ->
+            if (i > cur && s.anyPhraseId == id) {
+                if (i < originalCount) removedBeforeOriginalEnd++
+            } else keep += s
+        }
+        originalCount -= removedBeforeOriginalEnd
+        steps.clear(); steps.addAll(keep)
+        index = cur + 1
+    }
 }
 
 @Composable
@@ -127,7 +153,11 @@ fun LessonScreen(lessonId: String, onClose: () -> Unit, openReference: (String) 
     if (lesson == null) { LaunchedEffect(Unit) { onClose() }; return }
     val unit = remember(lessonId) { a.content.unitOf(lessonId) }
     val pool = remember(lessonId) { unit?.lessons?.flatMap { it.phrases } ?: lesson.phrases }
-    val runner = remember(lessonId) { StepRunner(StepBuilder.lesson(lesson, pool)) }
+    val runner = remember(lessonId) {
+        val known = a.progress.data.known
+        val fresh = lesson.phrases.filter { it.id !in known }.ifEmpty { lesson.phrases }
+        StepRunner(StepBuilder.lesson(lesson.copy(phrases = fresh), pool))
+    }
     LaunchedEffect(lessonId) { a.progress.setLastLesson(lessonId) }
     TrackStudyTime()
 
@@ -154,7 +184,8 @@ fun LessonScreen(lessonId: String, onClose: () -> Unit, openReference: (String) 
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         StepTopBar(runner.index.toFloat() / runner.steps.size, "${runner.index + 1} / ${runner.steps.size}", onClose)
-        StepView(runner.steps[runner.index], { r -> runner.answer(r, a.progress) }, openReference)
+        StepView(runner.steps[runner.index], { r -> runner.answer(r, a.progress) }, openReference,
+            onKnown = { id -> a.progress.markKnown(id); runner.skipPhrase(id) })
         Spacer(Modifier.height(24.dp))
     }
 }
@@ -212,6 +243,10 @@ fun ReviewScreen(mode: String, onClose: () -> Unit, openReference: (String) -> U
         StepView(runner.steps[runner.index], { r ->
             runner.answer(r, a.progress) { id, ok -> if (mode != "weak" || !ok) a.progress.review(id, ok) }
         }, openReference)
+        val current = runner.steps.getOrNull(runner.index)
+        current?.anyPhraseId?.let { id ->
+            SecondaryButton("Уже знаю — убрать из повторения", { a.progress.markKnown(id); runner.skipPhrase(id) }, Modifier.fillMaxWidth())
+        }
         Spacer(Modifier.height(24.dp))
     }
 }

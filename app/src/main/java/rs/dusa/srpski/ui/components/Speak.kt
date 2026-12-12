@@ -68,8 +68,8 @@ fun MicButton(recording: Boolean, busy: Boolean, onClick: () -> Unit, size: Int 
             enabled = !busy,
             modifier = Modifier.size(size.dp).clip(CircleShape).background(if (recording) C.TerraLight else C.Terra),
         ) {
-            if (busy) CircularProgressIndicator(color = Color.White, strokeWidth = 3.dp, modifier = Modifier.size(32.dp))
-            else Icon(if (recording) Icons.Filled.Stop else Icons.Filled.Mic, if (recording) "Остановить запись" else "Сказать вслух", tint = Color.White, modifier = Modifier.size((size / 2.4).dp))
+            if (busy) CircularProgressIndicator(color = C.OnTerra, strokeWidth = 3.dp, modifier = Modifier.size(32.dp))
+            else Icon(if (recording) Icons.Filled.Stop else Icons.Filled.Mic, if (recording) "Остановить запись" else "Сказать вслух", tint = C.OnTerra, modifier = Modifier.size((size / 2.4).dp))
         }
     }
 }
@@ -189,7 +189,7 @@ fun PronunciationResult(r: CheckResult, heard: String, target: String) {
                     w.expected,
                     fontSize = 22.sp,
                     fontWeight = FontWeight.ExtraBold,
-                    color = if (ok) C.SageLight else C.TerraLight,
+                    color = if (ok) C.SageLight else C.TerraText,
                     textDecoration = if (ok) null else TextDecoration.Underline,
                 )
             }

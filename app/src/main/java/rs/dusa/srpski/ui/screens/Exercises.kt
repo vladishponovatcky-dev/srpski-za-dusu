@@ -90,6 +90,9 @@ sealed interface Step {
     }
 
     val graded: Boolean get() = this !is Intro && this !is Grammar
+
+    /** Фраза, к которой относится шаг (включая знакомство с ней). */
+    val anyPhraseId: String? get() = if (this is Intro) p.id else phraseId
 }
 
 /** Названия навыков для экрана прогресса. */
@@ -108,9 +111,9 @@ val skillNames = mapOf(
  * true/false — для заданий с проверкой, null — для объяснений и пропуска.
  */
 @Composable
-fun StepView(step: Step, onDone: (Boolean?) -> Unit, openReference: (String) -> Unit) {
+fun StepView(step: Step, onDone: (Boolean?) -> Unit, openReference: (String) -> Unit, onKnown: ((String) -> Unit)? = null) {
     when (step) {
-        is Step.Intro -> IntroStep(step.p, onDone)
+        is Step.Intro -> IntroStep(step.p, onDone, onKnown)
         is Step.Grammar -> GrammarStep(step, onDone, openReference)
         is Step.ListenChoose -> ListenChooseStep(step, onDone)
         is Step.ChooseSr -> ChooseSrStep(step, onDone)
@@ -125,7 +128,7 @@ fun StepView(step: Step, onDone: (Boolean?) -> Unit, openReference: (String) -> 
 // ---------- Объяснение / знакомство ----------
 
 @Composable
-private fun IntroStep(p: Phrase, onDone: (Boolean?) -> Unit) {
+private fun IntroStep(p: Phrase, onDone: (Boolean?) -> Unit, onKnown: ((String) -> Unit)?) {
     val tts = app().tts
     LaunchedEffect(p.id) { tts.speak(p.sr) }
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -141,7 +144,14 @@ private fun IntroStep(p: Phrase, onDone: (Boolean?) -> Unit) {
             }
         }
         SpeakPanel(p.sr)
-        PrimaryButton("Дальше", { onDone(null) }, Modifier.fillMaxWidth())
+        if (onKnown != null) {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                SecondaryButton("Уже знаю", { onKnown(p.id) }, Modifier.weight(1f))
+                PrimaryButton("Дальше", { onDone(null) }, Modifier.weight(1f))
+            }
+        } else {
+            PrimaryButton("Дальше", { onDone(null) }, Modifier.fillMaxWidth())
+        }
     }
 }
 
@@ -197,9 +207,9 @@ private fun bold(line: String) = androidx.compose.ui.text.buildAnnotatedString {
 @Composable
 fun Feedback(correct: Boolean, p: Phrase?, extra: String = "", onContinue: () -> Unit, title: String? = null) {
     val seed = remember { kotlin.random.Random.nextInt() }
-    Panel(Modifier.fillMaxWidth(), color = if (correct) C.Tint else C.TerraSoft) {
+    Panel(Modifier.fillMaxWidth(), color = if (correct) C.Tint else C.Wrong) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Box(Modifier.size(32.dp).clip(RoundedCornerShape(16.dp)).background(if (correct) C.Moss else C.Terra), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(32.dp).clip(RoundedCornerShape(16.dp)).background(if (correct) C.Moss else C.WrongStrong), contentAlignment = Alignment.Center) {
                 Icon(Icons.Filled.Check, null, tint = Color.White, modifier = Modifier.size(20.dp))
             }
             Text(
@@ -222,10 +232,10 @@ fun Feedback(correct: Boolean, p: Phrase?, extra: String = "", onContinue: () ->
 @Composable
 private fun OptionCard(text: String, state: Int, onClick: () -> Unit, cyr: String? = null) {
     // state: 0 — обычный, 1 — выбран верно, 2 — выбран неверно, 3 — правильный (подсветка после ошибки)
-    val border = when (state) { 1, 3 -> C.Sage; 2 -> C.TerraLight; else -> C.Line }
+    val border = when (state) { 1, 3 -> C.Sage; 2 -> C.TerraText; else -> C.Line }
     Column(
         Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(18.dp))
-            .background(if (state == 2) C.TerraSoft else if (state == 1 || state == 3) C.Tint else C.Surface)
+            .background(if (state == 2) C.Wrong else if (state == 1 || state == 3) C.Tint else C.Surface)
             .border(2.dp, border, RoundedCornerShape(18.dp))
             .clickable(enabled = state == 0, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp),
@@ -363,7 +373,7 @@ private fun TypeStep(s: Step.Type, onDone: (Boolean?) -> Unit) {
             textStyle = MaterialTheme.typography.titleLarge,
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, autoCorrectEnabled = false),
             shape = RoundedCornerShape(18.dp),
-            colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = C.Sage, unfocusedBorderColor = C.Line, cursorColor = C.Sage),
+            colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = C.Sage, unfocusedBorderColor = C.Line, cursorColor = C.Sage, focusedLabelColor = C.Ink, unfocusedLabelColor = C.Muted, focusedPlaceholderColor = C.Muted, unfocusedPlaceholderColor = C.Muted, focusedTextColor = C.Ink, unfocusedTextColor = C.Ink),
         )
         val r = result
         if (r == null) {

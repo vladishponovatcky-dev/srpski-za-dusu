@@ -57,6 +57,8 @@ data class ProgressData(
     val stats: Map<String, Stat> = emptyMap(),
     val settings: Settings = Settings(),
     val lastLessonId: String = "",
+    /** Фразы, отмеченные «Уже знаю»: их не учим и не повторяем. */
+    val known: Set<String> = emptySet(),
 )
 
 object Srs {
@@ -110,7 +112,7 @@ class ProgressStore(context: Context) {
     fun completeLesson(lessonId: String, score: Int, phraseIds: List<String>) = _state.update { d ->
         val t = Srs.today()
         val cards = d.cards.toMutableMap()
-        for (id in phraseIds) if (id !in cards) cards[id] = Card(stage = 0, dueDay = t + 1)
+        for (id in phraseIds) if (id !in cards && id !in d.known) cards[id] = Card(stage = 0, dueDay = t + 1)
         val best = maxOf(score, d.lessonScores[lessonId] ?: 0)
         d.copy(
             completedLessons = d.completedLessons + lessonId,
@@ -118,6 +120,11 @@ class ProgressStore(context: Context) {
             cards = cards,
             lastLessonId = lessonId,
         )
+    }
+
+    /** «Уже знаю эту фразу»: убираем из повторений и больше не показываем в уроках. */
+    fun markKnown(phraseId: String) = _state.update { d ->
+        d.copy(known = d.known + phraseId, cards = d.cards - phraseId)
     }
 
     fun setLastLesson(lessonId: String) = _state.update { it.copy(lastLessonId = lessonId) }
@@ -153,7 +160,7 @@ class ProgressStore(context: Context) {
 
     fun todaySeconds(): Int = data.daily[LocalDate.now().toString()] ?: 0
 
-    fun learnedCount(): Int = data.cards.count { it.value.stage >= Srs.LEARNED_STAGE }
+    fun learnedCount(): Int = data.cards.count { it.value.stage >= Srs.LEARNED_STAGE } + data.known.size
 
     fun inProgressCount(): Int = data.cards.count { it.value.stage < Srs.LEARNED_STAGE }
 

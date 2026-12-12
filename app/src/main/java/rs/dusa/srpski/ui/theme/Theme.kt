@@ -12,24 +12,33 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import rs.dusa.srpski.R
 
-/** Палитра «тёмная земля»: шалфей, песок, терракота. */
+/**
+ * Палитра «Ночной Белград»: тёмно-синий и золото.
+ * Имена ролей остались прежними: Terra — главный акцент (золото), Moss — второй (синий),
+ * Sage — светлые синие линии и подписи, Wrong — мягкий коралл для ошибок.
+ */
 object C {
-    val Bg = Color(0xFF1C201D)
-    val Surface = Color(0xFF282D29)
-    val Surface2 = Color(0xFF323832)
-    val Line = Color(0xFF3A403B)
-    val Ink = Color(0xFFECE5D9)
-    val Muted = Color(0xFFB3AA9D)
-    val Muted2 = Color(0xFFA69D90)
-    val Terra = Color(0xFFA65A44)
-    val TerraLight = Color(0xFFE0A081)
-    val TerraSoft = Color(0xFF3A2E28)
-    val TerraText = Color(0xFFE8A88C)
-    val Moss = Color(0xFF4E5B44)
-    val Sage = Color(0xFF9DB08A)
-    val SageLight = Color(0xFFB7C7A6)
-    val SageText = Color(0xFFCFDCC0)
-    val Tint = Color(0xFF34402F)
+    val Bg = Color(0xFF121826)
+    val Surface = Color(0xFF1C2433)
+    val Surface2 = Color(0xFF242E40)
+    val Line = Color(0xFF2E3A50)
+    val Ink = Color(0xFFEDE8DE)
+    val Muted = Color(0xFFA7B0C0)
+    val Muted2 = Color(0xFF8E98AA)
+    val Terra = Color(0xFFD9A441)
+    /** Текст и значки на золотом фоне. */
+    val OnTerra = Color(0xFF1F1606)
+    val TerraLight = Color(0xFFF0C46A)
+    val TerraSoft = Color(0xFF3A3424)
+    /** Ошибки и исправления — мягкий коралл, чтобы не путать с золотыми акцентами. */
+    val TerraText = Color(0xFFF2A48F)
+    val Wrong = Color(0xFF3A2630)
+    val WrongStrong = Color(0xFFC0584E)
+    val Moss = Color(0xFF2F4A6E)
+    val Sage = Color(0xFF9FB7D9)
+    val SageLight = Color(0xFFB9CBE6)
+    val SageText = Color(0xFFCFDCF0)
+    val Tint = Color(0xFF26334A)
     val Cream = Color(0xFFF4EEE3)
     val Highlight = Color(0xFFF4C9A8)
 }
@@ -61,7 +70,7 @@ fun SrpskiTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = darkColorScheme(
             primary = C.Terra,
-            onPrimary = Color.White,
+            onPrimary = C.OnTerra,
             secondary = C.Moss,
             onSecondary = Color.White,
             background = C.Bg,

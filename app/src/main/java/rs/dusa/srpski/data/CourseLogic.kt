@@ -46,7 +46,7 @@ class CourseLogic(private val course: Course, private val progress: ProgressData
 
     /** Сколько разных слов человек уже встречал в фразах, которые учит. */
     fun knownWords(content: ContentRepository): Int =
-        progress.cards.keys.mapNotNull { content.phrase(it) }
+        (progress.cards.keys + progress.known).mapNotNull { content.phrase(it) }
             .flatMap { Checker.tokens(it.sr) }
             .map { Translit.fold(it) }
             .toSet().size

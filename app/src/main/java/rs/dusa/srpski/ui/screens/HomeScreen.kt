@@ -126,14 +126,14 @@ fun HomeScreen(
             ) {
                 Box(Modifier.align(Alignment.BottomEnd)) { UnitIcon(unit.icon, size = 96) }
                 Column(Modifier.padding(end = 90.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(if (data.completedLessons.isEmpty()) "НАЧАТЬ" else "ПРОДОЛЖИТЬ", style = MaterialTheme.typography.labelMedium.copy(color = Color.White.copy(alpha = 0.9f)))
-                    Text(unit.title, style = MaterialTheme.typography.headlineMedium.copy(color = Color.White, fontSize = 21.sp))
-                    Text("Урок $num из ${unit.lessons.size} · ${lesson.title}", style = MaterialTheme.typography.bodyMedium.copy(color = Color.White.copy(alpha = 0.92f)))
+                    Text(if (data.completedLessons.isEmpty()) "НАЧАТЬ" else "ПРОДОЛЖИТЬ", style = MaterialTheme.typography.labelMedium.copy(color = C.OnTerra.copy(alpha = 0.85f)))
+                    Text(unit.title, style = MaterialTheme.typography.headlineMedium.copy(color = C.OnTerra, fontSize = 21.sp))
+                    Text("Урок $num из ${unit.lessons.size} · ${lesson.title}", style = MaterialTheme.typography.bodyMedium.copy(color = C.OnTerra.copy(alpha = 0.85f)))
                     Spacer(Modifier.height(6.dp))
                     Text(
                         "Продолжить урок",
-                        style = MaterialTheme.typography.labelLarge.copy(color = Color(0xFF7E3F2D)),
-                        modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(C.Cream).padding(horizontal = 18.dp, vertical = 10.dp),
+                        style = MaterialTheme.typography.labelLarge.copy(color = C.TerraLight),
+                        modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(C.Surface).padding(horizontal = 18.dp, vertical = 10.dp),
                     )
                 }
             }

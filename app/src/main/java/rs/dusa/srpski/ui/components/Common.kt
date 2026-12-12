@@ -34,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -109,7 +110,7 @@ fun PrimaryButton(
         enabled = enabled,
         modifier = modifier.height(56.dp),
         shape = RoundedCornerShape(18.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = color, contentColor = Color.White, disabledContainerColor = C.Surface2, disabledContentColor = C.Muted2),
+        colors = ButtonDefaults.buttonColors(containerColor = color, contentColor = if (color.luminance() > 0.4f) C.OnTerra else Color.White, disabledContainerColor = C.Surface2, disabledContentColor = C.Muted2),
     ) {
         if (icon != null) { Icon(icon, null, Modifier.size(20.dp)); Spacer(Modifier.width(8.dp)) }
         Text(text, style = MaterialTheme.typography.labelLarge.copy(fontSize = 16.sp))

@@ -5,8 +5,8 @@
         <item name="android:statusBarColor">@color/bg</item>
         <item name="android:navigationBarColor">@color/surface</item>
     </style>
-    <color name="bg">#1C201D</color>
-    <color name="surface">#282D29</color>
-    <color name="terracotta">#A65A44</color>
+    <color name="bg">#121826</color>
+    <color name="surface">#1C2433</color>
+    <color name="terracotta">#D9A441</color>
     <color name="cream">#F4EEE3</color>
 </resources>

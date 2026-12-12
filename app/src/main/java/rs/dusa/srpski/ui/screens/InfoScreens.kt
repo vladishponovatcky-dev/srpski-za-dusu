@@ -123,7 +123,7 @@ fun ProgressScreen(onBack: () -> Unit, openWeak: () -> Unit) {
             weak.forEach { (tag, st) ->
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Row { Text(skillNames[tag] ?: tag, style = MaterialTheme.typography.titleMedium.copy(fontSize = 14.sp), modifier = Modifier.weight(1f)); Text("${st.percent}%", style = MaterialTheme.typography.bodyMedium) }
-                    Track(st.percent / 100f, Modifier.fillMaxWidth(), color = Color(0xFFC4856A))
+                    Track(st.percent / 100f, Modifier.fillMaxWidth(), color = C.Terra)
                 }
             }
         }
