@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -105,7 +106,8 @@ class StepRunner(initial: List<Step>) {
     var index by mutableIntStateOf(0)
     var firstTryRight by mutableIntStateOf(0)
     var firstTryTotal by mutableIntStateOf(0)
-    private val retried = HashSet<Int>()
+    /** Каждое задание повторяем после ошибки только один раз. */
+    private val retried = HashSet<Step>()
     private var originalCount = initial.size
 
     val finished get() = index >= steps.size
@@ -122,8 +124,8 @@ class StepRunner(initial: List<Step>) {
                 step.phraseId?.let { id -> onPhrase?.invoke(id, result) }
             }
             // Ошибку повторяем один раз в конце — без наказания, просто ещё попытка.
-            if (!result && index !in retried) {
-                retried += index
+            if (!result && step !in retried) {
+                retried += step
                 steps += step
             }
         }
@@ -184,8 +186,11 @@ fun LessonScreen(lessonId: String, onClose: () -> Unit, openReference: (String) 
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         StepTopBar(runner.index.toFloat() / runner.steps.size, "${runner.index + 1} / ${runner.steps.size}", onClose)
-        StepView(runner.steps[runner.index], { r -> runner.answer(r, a.progress) }, openReference,
-            onKnown = { id -> a.progress.markKnown(id); runner.skipPhrase(id) })
+        // key: у каждого шага своё состояние, даже если то же задание пришло повторно.
+        key(runner.index) {
+            StepView(runner.steps[runner.index], { r -> runner.answer(r, a.progress) }, openReference,
+                onKnown = { id -> a.progress.markKnown(id); runner.skipPhrase(id) })
+        }
         Spacer(Modifier.height(24.dp))
     }
 }
@@ -240,9 +245,11 @@ fun ReviewScreen(mode: String, onClose: () -> Unit, openReference: (String) -> U
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         StepTopBar(runner.index.toFloat() / runner.steps.size, "${runner.index + 1} / ${runner.steps.size}", onClose)
-        StepView(runner.steps[runner.index], { r ->
-            runner.answer(r, a.progress) { id, ok -> if (mode != "weak" || !ok) a.progress.review(id, ok) }
-        }, openReference)
+        key(runner.index) {
+            StepView(runner.steps[runner.index], { r ->
+                runner.answer(r, a.progress) { id, ok -> if (mode != "weak" || !ok) a.progress.review(id, ok) }
+            }, openReference)
+        }
         val current = runner.steps.getOrNull(runner.index)
         current?.anyPhraseId?.let { id ->
             SecondaryButton("Уже знаю — убрать из повторения", { a.progress.markKnown(id); runner.skipPhrase(id) }, Modifier.fillMaxWidth())

@@ -16,7 +16,11 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
@@ -359,7 +363,18 @@ private fun TypeStep(s: Step.Type, onDone: (Boolean?) -> Unit) {
     val a = app()
     var text by remember(s) { mutableStateOf("") }
     var result by remember(s) { mutableStateOf<rs.dusa.srpski.data.CheckResult?>(null) }
+    val focus = LocalFocusManager.current
+    val keyboard = LocalSoftwareKeyboardController.current
     LaunchedEffect(s) { a.tts.speak(s.p.sr) }
+    fun check() {
+        if (result != null || text.isBlank()) return
+        // После проверки поле закрыто: убираем фокус и клавиатуру, чтобы ничего не «висело».
+        focus.clearFocus(force = true)
+        keyboard?.hide()
+        val res = Checker.check(s.p.sr, text)
+        result = res
+        a.progress.record("diacritics", res.letterHints.isEmpty())
+    }
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Text("Послушай и напиши, что услышал", style = MaterialTheme.typography.headlineMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -367,21 +382,21 @@ private fun TypeStep(s: Step.Type, onDone: (Boolean?) -> Unit) {
             SecondaryButton("Медленнее", { a.tts.speak(s.p.sr, slow = true) })
         }
         OutlinedTextField(
-            value = text, onValueChange = { if (result == null) text = it },
+            value = text, onValueChange = { text = it },
+            readOnly = result != null,
+            enabled = result == null,
+            singleLine = true,
             label = { Text("Твой ответ (латиницей или кириллицей)") },
             modifier = Modifier.fillMaxWidth(),
             textStyle = MaterialTheme.typography.titleLarge,
-            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, autoCorrectEnabled = false),
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, autoCorrectEnabled = false, imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(onDone = { check() }),
             shape = RoundedCornerShape(18.dp),
-            colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = C.Sage, unfocusedBorderColor = C.Line, cursorColor = C.Sage, focusedLabelColor = C.Ink, unfocusedLabelColor = C.Muted, focusedPlaceholderColor = C.Muted, unfocusedPlaceholderColor = C.Muted, focusedTextColor = C.Ink, unfocusedTextColor = C.Ink),
+            colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = C.Sage, unfocusedBorderColor = C.Line, cursorColor = C.Sage, focusedLabelColor = C.Ink, unfocusedLabelColor = C.Muted, focusedPlaceholderColor = C.Muted, unfocusedPlaceholderColor = C.Muted, focusedTextColor = C.Ink, unfocusedTextColor = C.Ink, disabledTextColor = C.Ink, disabledBorderColor = C.Line, disabledLabelColor = C.Muted),
         )
         val r = result
         if (r == null) {
-            PrimaryButton("Проверить", {
-                val res = Checker.check(s.p.sr, text)
-                result = res
-                a.progress.record("diacritics", res.letterHints.isEmpty())
-            }, Modifier.fillMaxWidth(), enabled = text.isNotBlank())
+            PrimaryButton("Проверить", { check() }, Modifier.fillMaxWidth(), enabled = text.isNotBlank())
         } else {
             val extra = buildString {
                 if (r.letterHints.isNotEmpty()) append("Буквы: ${r.letterHints.joinToString(", ")}. Звучат похоже, но пишутся по-разному. ")

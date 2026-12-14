@@ -319,10 +319,12 @@ fun TranslatorScreen(openSettings: () -> Unit) {
     val history = remember { mutableStateListOf<String>() }
     val modelState by a.model.state.collectAsState()
     val (listener, trigger) = rememberSpeechInput(russian = fromRu) { text -> input = text }
+    val focus = androidx.compose.ui.platform.LocalFocusManager.current
 
     fun translate() {
         val text = input.trim()
         if (text.isEmpty() || busy) return
+        focus.clearFocus(force = true)
         busy = true; error = null; practise = false
         scope.launch {
             try {
