@@ -25,6 +25,50 @@ object Translit {
     /** Слова, где lj / nj / dž — это две отдельные буквы, а не одна. */
     private val splitDigraphs = listOf("injekc", "konjunk", "konjug", "nadživ", "odžal", "podžanr", "tanjug")
 
+    private const val VOWELS = "aeiouAEIOU"
+
+    /** Латиница с чёрточкой над ударной гласной: Mo'že → Móže. */
+    fun latinAccented(marked: String): String = marked.replace(MARK, ACUTE)
+
+    /**
+     * Приводит ударения из ответа модели к нашему виду: апостроф после ударной гласной.
+     * Понимает и á/é/…, и комбинируемые знаки. Лишнее убирает: не больше одной метки на слово,
+     * только после гласной или r, без меток в односложных словах.
+     */
+    fun normalizeStress(text: String): String {
+        val accented = mapOf('á' to "a'", 'à' to "a'", 'é' to "e'", 'è' to "e'", 'í' to "i'", 'ì' to "i'",
+            'ó' to "o'", 'ò' to "o'", 'ú' to "u'", 'ù' to "u'", 'ŕ' to "r'",
+            'Á' to "A'", 'À' to "A'", 'É' to "E'", 'È' to "E'", 'Í' to "I'", 'Ì' to "I'",
+            'Ó' to "O'", 'Ò' to "O'", 'Ú' to "U'", 'Ù' to "U'")
+        val sb = StringBuilder()
+        for (ch in text) {
+            when {
+                ch in accented -> sb.append(accented[ch])
+                ch == '\u0301' || ch == '\u0300' || ch == '\u030F' || ch == '\u0311' || ch == '’' || ch == '`' || ch == '´' -> sb.append(MARK)
+                ch == '\u0304' -> {}
+                else -> sb.append(ch)
+            }
+        }
+        // Чистим по словам.
+        return Regex("[\\p{L}']+").replace(sb.toString()) { m -> cleanWord(m.value) }
+    }
+
+    private fun cleanWord(w: String): String {
+        val plainWord = w.replace(MARK.toString(), "")
+        val syllables = plainWord.count { it in VOWELS }
+        if (syllables <= 1 && !Regex("(?i)^[^aeiou]*r[^aeiou]").containsMatchIn(plainWord)) return plainWord
+        val out = StringBuilder()
+        var marked = false
+        for (i in w.indices) {
+            val c = w[i]
+            if (c == MARK) {
+                val prev = out.lastOrNull()
+                if (!marked && prev != null && (prev in VOWELS || prev == 'r' || prev == 'R')) { out.append(MARK); marked = true }
+            } else out.append(c)
+        }
+        return out.toString()
+    }
+
     /** Латиница без пометок ударения. */
     fun plain(marked: String): String = marked.replace(MARK.toString(), "")
 
@@ -151,4 +195,29 @@ class StressDictionary(markedPhrases: List<String>) {
     }
 
     fun cyrillic(plainText: String): String = Translit.toCyrillic(mark(plainText))
+
+    /** Слово известно курсу (ударение проверено)? */
+    fun knows(word: String) = map.containsKey(Translit.plain(word).lowercase())
+
+    /**
+     * Объединяет ударения: где слово есть в курсе — берём проверенное ударение,
+     * где нет — оставляем то, что поставила модель. Возвращает текст и признак «всё проверено».
+     */
+    fun merge(modelMarked: String): Pair<String, Boolean> {
+        val norm = Translit.normalizeStress(modelMarked)
+        var allKnown = true
+        val out = Regex("[\\p{L}']+").replace(norm) { m ->
+            val w = m.value
+            val plain = Translit.plain(w)
+            val known = map[plain.lowercase()]
+            when {
+                known != null -> restoreCase(plain, known)
+                else -> {
+                    if (plain.count { it in "aeiouAEIOU" } >= 2) allKnown = false
+                    w
+                }
+            }
+        }
+        return out to allKnown
+    }
 }

@@ -188,6 +188,30 @@ class ModelManager(private val context: Context, private val useGpu: () -> Boole
         }
     }
 
+    /** Один вопрос — ответ по мере генерации (переводчик показывает результат сразу). */
+    fun stream(system: String, user: String, temperature: Double = 0.2): Flow<String> = flow {
+        if (!ensureLoaded()) error("Модель не готова")
+        useLock.withLock {
+            conversation(system, temperature).use { c ->
+                val sb = StringBuilder()
+                c.sendMessageAsync(user).collect { m ->
+                    sb.append(m.toString())
+                    emit(sb.toString())
+                }
+            }
+        }
+    }.flowOn(Dispatchers.Default)
+
+    /** Загружаем модель заранее и «прогреваем» видеоускоритель коротким запросом. */
+    fun warmUp() {
+        if (!isComplete()) return
+        scope.launch {
+            if (ensureLoaded()) runCatching { complete("Reply with one word.", "Hi", 0.1) }
+        }
+    }
+
+    val backendName: String get() = (state.value as? ModelState.Ready)?.backend ?: ""
+
     /** Живой диалог: держит историю внутри себя. */
     inner class Chat(private val system: String) {
         private var conv: Conversation? = null

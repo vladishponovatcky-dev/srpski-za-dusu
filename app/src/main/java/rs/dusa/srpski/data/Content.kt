@@ -117,6 +117,22 @@ class ContentRepository(context: Context) {
     )
 
     fun phrase(id: String) = phraseById[id]
+
+    private fun normRu(s: String) = s.lowercase().replace('ё', 'е')
+        .replace(Regex("\\([^)]*\\)"), " ").replace(Regex("[^\\p{L}\\p{N}]+"), " ").trim()
+
+    /** Мгновенный ответ без модели: фраза из курса с проверенным ударением. */
+    fun findByRu(text: String): Phrase? {
+        val t = normRu(text)
+        if (t.isEmpty()) return null
+        return allPhrases.firstOrNull { p -> p.ru.split("/").any { normRu(it) == t } }
+    }
+
+    fun findBySr(text: String): Phrase? {
+        val t = Checker.tokens(text).joinToString(" ") { Translit.fold(it) }
+        if (t.isEmpty()) return null
+        return allPhrases.firstOrNull { p -> Checker.tokens(p.sr).joinToString(" ") { Translit.fold(it) } == t }
+    }
     fun lesson(id: String) = lessonById[id]
     fun unitOf(lessonId: String) = unitByLesson[lessonId]
     fun article(id: String) = reference.articles.firstOrNull { it.id == id }

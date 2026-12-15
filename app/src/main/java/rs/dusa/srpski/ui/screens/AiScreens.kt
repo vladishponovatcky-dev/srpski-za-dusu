@@ -304,7 +304,20 @@ private fun Bubble(m: Msg, showCyr: Boolean, showRu: Boolean, a: SrpskiApp) {
 
 // ------------------------- Переводчик -------------------------
 
-private data class TrResult(val sr: String, val ru: String, val lit: String, val note: String, val fromRu: Boolean)
+/**
+ * Результат перевода. [sr] — сербский с пометками ударения ('), [lit] — дословно по-русски,
+ * [ru] — обычный русский перевод (для направления SR → RU).
+ */
+private data class TrResult(
+    val sr: String,
+    val lit: String,
+    val ru: String,
+    val fromRu: Boolean,
+    val fromCourse: Boolean = false,
+    val allStressChecked: Boolean = true,
+    val seconds: Double = 0.0,
+    val done: Boolean = true,
+)
 
 @Composable
 fun TranslatorScreen(openSettings: () -> Unit) {
@@ -317,27 +330,52 @@ fun TranslatorScreen(openSettings: () -> Unit) {
     var error by remember { mutableStateOf<String?>(null) }
     var practise by remember { mutableStateOf(false) }
     val history = remember { mutableStateListOf<String>() }
+    val cache = remember { HashMap<String, TrResult>() }
     val modelState by a.model.state.collectAsState()
     val (listener, trigger) = rememberSpeechInput(russian = fromRu) { text -> input = text }
     val focus = androidx.compose.ui.platform.LocalFocusManager.current
+
+    fun addHistory(text: String) {
+        history.remove(text); history.add(0, text); if (history.size > 6) history.removeAt(history.size - 1)
+    }
+
+    fun build(raw: String, ru: Boolean, seconds: Double, done: Boolean, original: String): TrResult {
+        val keys = if (ru) listOf("SR", "LIT") else listOf("SR", "LIT", "RU")
+        val f = Prompts.parse(raw, keys)
+        val srRaw = f["SR"] ?: if (ru) "" else Translit.cyrToLat(original)
+        val (marked, checked) = a.content.stress.merge(srRaw)
+        return TrResult(marked, f["LIT"] ?: "", f["RU"] ?: "", ru, false, checked, seconds, done)
+    }
 
     fun translate() {
         val text = input.trim()
         if (text.isEmpty() || busy) return
         focus.clearFocus(force = true)
-        busy = true; error = null; practise = false
+        error = null; practise = false
+        val cacheKey = (if (fromRu) "ru:" else "sr:") + text.lowercase()
+        cache[cacheKey]?.let { result = it; addHistory(text); return }
+        // 1. Фраза есть в курсе — отвечаем мгновенно, ударение проверено.
+        val known = if (fromRu) a.content.findByRu(text) else a.content.findBySr(text)
+        if (known != null) {
+            val r = TrResult(known.sr, known.lit.ifBlank { known.ru }, known.ru, fromRu, fromCourse = true)
+            result = r; cache[cacheKey] = r; addHistory(text)
+            return
+        }
+        // 2. Иначе — модель, ответ показываем по мере генерации.
+        busy = true
+        val ru = fromRu
         scope.launch {
+            val t0 = System.nanoTime()
+            var last = ""
             try {
-                if (fromRu) {
-                    val out = a.model.complete(Prompts.TRANSLATE_RU_SR, text)
-                    val f = Prompts.parse(out, listOf("SR", "LIT", "NOTE"))
-                    result = TrResult(f["SR"] ?: out.trim(), text, f["LIT"] ?: "", f["NOTE"] ?: "", true)
-                } else {
-                    val out = a.model.complete(Prompts.TRANSLATE_SR_RU, text)
-                    val f = Prompts.parse(out, listOf("RU", "LIT", "NOTE"))
-                    result = TrResult(Translit.cyrToLat(text), f["RU"] ?: out.trim(), f["LIT"] ?: "", f["NOTE"] ?: "", false)
+                a.model.stream(if (ru) Prompts.TRANSLATE_RU_SR else Prompts.TRANSLATE_SR_RU, text).collect { partial ->
+                    last = partial
+                    result = build(partial, ru, 0.0, false, text)
                 }
-                history.remove(text); history.add(0, text); if (history.size > 6) history.removeAt(history.size - 1)
+                val r = build(last, ru, (System.nanoTime() - t0) / 1e9, true, text)
+                result = r
+                if (r.sr.isNotBlank()) cache[cacheKey] = r
+                addHistory(text)
             } catch (t: Throwable) {
                 error = "Не получилось перевести: ${t.message ?: "ошибка"}"
             } finally { busy = false }
@@ -379,26 +417,44 @@ fun TranslatorScreen(openSettings: () -> Unit) {
 
         result?.let { r ->
             Panel(Modifier.fillMaxWidth()) {
-                SectionLabel(if (r.fromRu) "1 · Как сказать по-сербски" else "1 · По-сербски")
+                SectionLabel("1 · По-сербски, с ударением")
                 Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(r.sr, style = MaterialTheme.typography.headlineMedium.copy(fontSize = 21.sp), modifier = Modifier.weight(1f))
-                    RoundIconButton(Icons.AutoMirrored.Filled.VolumeUp, "Прослушать", { a.tts.speak(r.sr) }, color = C.Moss, tint = Color.White)
+                    Text(
+                        Translit.latinAccented(r.sr).ifBlank { "…" },
+                        fontFamily = CyrFont, fontWeight = FontWeight.Bold, fontSize = 22.sp, lineHeight = 30.sp, color = C.Ink,
+                        modifier = Modifier.weight(1f),
+                    )
+                    if (r.done && r.sr.isNotBlank()) RoundIconButton(Icons.AutoMirrored.Filled.VolumeUp, "Прослушать", { a.tts.speak(r.sr) }, color = C.Moss, tint = Color.White)
                 }
                 Box(Modifier.fillMaxWidth().height(1.dp).background(C.Line))
-                SectionLabel("2 · Кириллица с ударениями")
-                Text(a.content.stress.cyrillic(r.sr), fontFamily = CyrFont, fontSize = 19.sp, lineHeight = 27.sp, color = C.SageLight)
-                Text("Чёрточка стоит там, где ударение известно по курсу.", style = MaterialTheme.typography.bodyMedium.copy(fontSize = 11.sp))
+                SectionLabel("2 · Кириллица с ударением")
+                Text(Translit.toCyrillic(r.sr).ifBlank { "…" }, fontFamily = CyrFont, fontSize = 20.sp, lineHeight = 28.sp, color = C.SageLight)
                 Box(Modifier.fillMaxWidth().height(1.dp).background(C.Line))
-                SectionLabel(if (r.fromRu) "3 · Дословно" else "3 · Перевод")
-                if (!r.fromRu) Text(r.ru, style = MaterialTheme.typography.titleMedium)
-                if (r.lit.isNotBlank()) Text(if (r.fromRu) r.lit else "Дословно: ${r.lit}", style = MaterialTheme.typography.bodyLarge.copy(color = C.Muted))
-                if (r.note.isNotBlank()) Text(r.note, style = MaterialTheme.typography.bodyMedium.copy(color = C.SageText))
+                SectionLabel("3 · Дословно по-русски")
+                Text(r.lit.ifBlank { "…" }, style = MaterialTheme.typography.bodyLarge.copy(color = C.Muted))
+                if (!r.fromRu && r.ru.isNotBlank()) {
+                    Box(Modifier.fillMaxWidth().height(1.dp).background(C.Line))
+                    SectionLabel("Перевод")
+                    Text(r.ru, style = MaterialTheme.typography.titleMedium)
+                }
+                if (r.done) {
+                    Text(
+                        when {
+                            r.fromCourse -> "Фраза из курса — ударения проверены."
+                            r.allStressChecked -> "Перевёл ИИ за ${"%.1f".format(r.seconds)} с. Ударения сверены со словарём курса."
+                            else -> "Перевёл ИИ за ${"%.1f".format(r.seconds)} с. Ударения в новых словах ставит ИИ — они могут быть неточными."
+                        },
+                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp),
+                    )
+                }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                PrimaryButton("Сказать самому", { practise = !practise }, Modifier.weight(1f), color = C.Moss)
-                SecondaryButton("Медленно", { a.tts.speak(r.sr, slow = true) }, Modifier.weight(1f))
+            if (r.done && r.sr.isNotBlank()) {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    PrimaryButton("Сказать самому", { practise = !practise }, Modifier.weight(1f), color = C.Moss)
+                    SecondaryButton("Медленно", { a.tts.speak(r.sr, slow = true) }, Modifier.weight(1f))
+                }
+                if (practise) SpeakPanel(r.sr)
             }
-            if (practise) SpeakPanel(r.sr)
         }
         if (history.isNotEmpty()) {
             Text("Недавние: " + history.joinToString(" · ") { "«$it»" }, style = MaterialTheme.typography.bodyMedium,

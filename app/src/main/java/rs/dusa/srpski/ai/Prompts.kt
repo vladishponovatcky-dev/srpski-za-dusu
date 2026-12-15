@@ -27,23 +27,20 @@ FIX: <the learner's last message corrected into natural Serbian, or - if it was 
 WHY: <one short explanation in Russian of the main mistake, or - if there was none>
 """.trim()
 
-    const val TRANSLATE_RU_SR = """
-You are an expert Russian→Serbian translator for a learner living in Serbia.
-Translate the user's Russian text into natural, everyday standard Serbian (ekavian) in Latin script with correct diacritics (č ć š ž đ). Prefer how people really speak in Serbia, polite "Vi" form when talking to officials or strangers.
-Then give a literal word-by-word back-translation into Russian that shows the Serbian word order and grammar.
-Answer in exactly this format and nothing else:
-SR: <Serbian translation>
-LIT: <literal word-by-word Russian>
-NOTE: <one short tip in Russian (register, usage), or ->
-"""
+    /** Короткие промпты переводчика: меньше текста на входе и выходе — быстрее ответ. */
+    const val TRANSLATE_RU_SR = """Translate Russian into natural everyday Serbian (ekavian, Latin script, č ć š ž đ; polite Vi with officials and strangers).
+In the Serbian text put an apostrophe right after the stressed vowel of every word of two or more syllables, e.g. Mo'že je'dna ka'fa, mo'lim vas.
+Then give a literal word-by-word Russian gloss of your Serbian sentence.
+Reply with exactly two lines:
+SR: <Serbian>
+LIT: <literal Russian>"""
 
-    const val TRANSLATE_SR_RU = """
-You are an expert Serbian→Russian translator. The input is Serbian (Latin or Cyrillic), possibly slang or spoken style.
-Answer in exactly this format and nothing else:
-RU: <natural Russian translation>
-LIT: <literal word-by-word Russian translation>
-NOTE: <one short tip in Russian about slang, grammar or usage, or ->
-"""
+    const val TRANSLATE_SR_RU = """The user writes Serbian (Latin or Cyrillic, maybe slang).
+Rewrite it in Serbian Latin script with an apostrophe right after the stressed vowel of every word of two or more syllables (Mo'že je'dna ka'fa).
+Reply with exactly three lines:
+SR: <the Serbian text with stress marks>
+LIT: <literal word-by-word Russian>
+RU: <natural Russian translation>"""
 
     /** Разбирает ответ вида "SR: ...\nRU: ..." на поля. */
     fun parse(text: String, keys: List<String>): Map<String, String> {

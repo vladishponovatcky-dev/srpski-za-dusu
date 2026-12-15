@@ -28,6 +28,8 @@ class SrpskiApp : Application() {
         }
         model = ModelManager(this) { progress.data.settings.useGpu }
         stt = SystemStt(this)
+        // Если модель уже скачана — загружаем её в фоне, чтобы переводчик и собеседник отвечали сразу.
+        model.warmUp()
     }
 }
 
