@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.ChatBubbleOutline
 import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Translate
@@ -70,6 +71,7 @@ fun HomeScreen(
     openTranslator: () -> Unit,
     openProgress: () -> Unit,
     openSettings: () -> Unit,
+    openPronunciation: () -> Unit,
 ) {
     val a = app()
     val data by a.progress.state.collectAsState()
@@ -147,6 +149,8 @@ fun HomeScreen(
         ActionRow(Icons.Filled.Replay, "Повторение фраз",
             if (due > 0) "$due ${plural(due, "фраза ждёт", "фразы ждут", "фраз ждут")} сегодня · ~${(due * 20 / 60).coerceAtLeast(1)} мин" else "На сегодня всё повторено",
             onClick = openReview)
+
+        ActionRow(Icons.Filled.Mic, "Тренировка произношения", "трудные звуки, ударение, твои фразы", onClick = openPronunciation, tint = C.TerraLight)
 
         if (modelState is ModelState.NotDownloaded || modelState is ModelState.Failed || modelState is ModelState.Downloading) {
             val sub = when (val s = modelState) {

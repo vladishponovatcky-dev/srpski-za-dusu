@@ -7,6 +7,8 @@ from base import UNITS
 from tracks import TRACKS
 from reference import ARTICLES
 from scenarios import SCENARIOS
+from pronunciation import SETS
+from library import SECTIONS
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "app", "src", "main", "assets", "content")
 VOW = set("aeiouAEIOU")
@@ -74,6 +76,14 @@ def dump(name, obj):
 dump("course.json", dict(units=course_units))
 dump("reference.json", dict(articles=ARTICLES))
 dump("scenarios.json", dict(scenarios=SCENARIOS))
+for st in SETS:
+    st["items"] = [dict(it, id=f"pron-{st['id']}-{i}") for i, it in enumerate(st["items"])]
+    for it in st["items"]: check_marked(it["sr"], it["id"])
+dump("pronunciation.json", dict(sets=SETS))
+for sec in SECTIONS:
+    for it in sec["items"]:
+        if not it["url"].startswith("https://"): err.append("плохая ссылка: " + it["title"])
+dump("library.json", dict(sections=SECTIONS))
 print(f"Фраз: {total}, тем: {len(course_units)}, уроков: {sum(len(u['lessons']) for u in course_units)}, статей: {len(ARTICLES)}, ситуаций: {len(SCENARIOS)}")
 print("ОШИБКИ:", *err, sep="\n  ") if err else print("Ошибок нет")
 print(f"Предупреждений: {len(warn)}"); print(*warn[:80], sep="\n  ")

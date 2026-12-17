@@ -98,12 +98,37 @@ data class Scenario(
 @Serializable
 data class Scenarios(val scenarios: List<Scenario>)
 
+/** Набор для тренировки произношения. */
+@Serializable
+data class PronSet(
+    val id: String,
+    val title: String,
+    val subtitle: String,
+    val icon: String,
+    val explain: String,
+    val items: List<Phrase>,
+)
+
+@Serializable
+data class PronData(val sets: List<PronSet>)
+
+@Serializable
+data class LibraryItem(val title: String, val desc: String, val url: String, val kind: String)
+
+@Serializable
+data class LibrarySection(val title: String, val subtitle: String, val items: List<LibraryItem>)
+
+@Serializable
+data class Library(val sections: List<LibrarySection>)
+
 class ContentRepository(context: Context) {
     private val json = Json { ignoreUnknownKeys = true }
 
     val course: Course = json.decodeFromString(read(context, "content/course.json"))
     val reference: Reference = json.decodeFromString(read(context, "content/reference.json"))
     val scenarios: Scenarios = json.decodeFromString(read(context, "content/scenarios.json"))
+    val pronunciation: PronData = json.decodeFromString(read(context, "content/pronunciation.json"))
+    val library: Library = json.decodeFromString(read(context, "content/library.json"))
 
     val allPhrases: List<Phrase> = course.units.flatMap { u -> u.lessons.flatMap { it.phrases } }
     private val phraseById = allPhrases.associateBy { it.id }
@@ -113,7 +138,8 @@ class ContentRepository(context: Context) {
     val stress = StressDictionary(
         allPhrases.map { it.sr } +
             scenarios.scenarios.flatMap { s -> listOf(s.opening) + s.hints.map { it.sr } } +
-            reference.articles.flatMap { a -> a.blocks.filter { it.t == "ex" }.map { it.text } }
+            reference.articles.flatMap { a -> a.blocks.filter { it.t == "ex" }.map { it.text } } +
+            pronunciation.sets.flatMap { s -> s.items.map { it.sr } }
     )
 
     fun phrase(id: String) = phraseById[id]

@@ -1,0 +1,154 @@
+{
+ "sections": [
+  {
+   "title": "Уроки по темам",
+   "subtitle": "грамматика и произношение с объяснениями",
+   "items": [
+    {
+     "title": "Падежи (padeži)",
+     "desc": "Объяснения падежей на примерах — дополняют справочник.",
+     "url": "https://www.youtube.com/results?search_query=Serbian+grammatical+cases+pade%C5%BEi+lesson",
+     "kind": "Поиск"
+    },
+    {
+     "title": "Прошедшее время",
+     "desc": "Perfekat: radio sam, bila sam — как и когда.",
+     "url": "https://www.youtube.com/results?search_query=Serbian+past+tense+perfekat+lesson",
+     "kind": "Поиск"
+    },
+    {
+     "title": "Будущее время",
+     "desc": "Futur I: radiću, ići ću.",
+     "url": "https://www.youtube.com/results?search_query=Serbian+future+tense+lesson+futur",
+     "kind": "Поиск"
+    },
+    {
+     "title": "Произношение и ударение",
+     "desc": "Звуки č/ć, dž/đ и сербские ударения.",
+     "url": "https://www.youtube.com/results?search_query=Serbian+pronunciation+accent+lesson",
+     "kind": "Поиск"
+    },
+    {
+     "title": "Кириллица",
+     "desc": "Как читается сербская кириллица.",
+     "url": "https://www.youtube.com/results?search_query=How+to+pronounce+Serbian+Cyrillic+script",
+     "kind": "Поиск"
+    },
+    {
+     "title": "Learn Serbian — Lepi Iv",
+     "desc": "Короткие уроки: глаголы, падежи, время, фразы. Есть курс A2.",
+     "url": "https://www.youtube.com/results?search_query=Learn+Serbian+Lepi+Iv",
+     "kind": "Канал"
+    },
+    {
+     "title": "TalkIn' Serbian",
+     "desc": "Подкаст и видео для начинающих и среднего уровня: разговорные темы, визит к врачу.",
+     "url": "https://www.youtube.com/results?search_query=TalkIn+Serbian+beginner",
+     "kind": "Канал"
+    },
+    {
+     "title": "Unlock your Serbian",
+     "desc": "Две преподавательницы говорят о жизни в Сербии и языке.",
+     "url": "https://www.youtube.com/results?search_query=Unlock+your+Serbian",
+     "kind": "Канал"
+    }
+   ]
+  },
+  {
+   "title": "Живая речь",
+   "subtitle": "влоги и разговоры, как говорят на улице",
+   "items": [
+    {
+     "title": "Liz Learns Serbian",
+     "desc": "Австралийка, которая выучила сербский: влоги о языке и людях.",
+     "url": "https://www.youtube.com/results?search_query=Liz+Learns+Serbian",
+     "kind": "Канал"
+    },
+    {
+     "title": "Eloi Francuz u Srbiji",
+     "desc": "Француз в Сербии — живой разговорный сербский.",
+     "url": "https://www.youtube.com/results?search_query=Eloi+Francuz+u+Srbiji",
+     "kind": "Канал"
+    },
+    {
+     "title": "Уличные опросы в Белграде",
+     "desc": "Короткие ответы прохожих — тренировка на слух.",
+     "url": "https://www.youtube.com/results?search_query=anketa+na+ulici+Beograd",
+     "kind": "Поиск"
+    },
+    {
+     "title": "Мультфильмы на сербском",
+     "desc": "Знакомые мультики проще понимать — хорошая тренировка слуха.",
+     "url": "https://www.youtube.com/results?search_query=crtani+filmovi+na+srpskom",
+     "kind": "Поиск"
+    }
+   ]
+  },
+  {
+   "title": "Фильмы и сериалы",
+   "subtitle": "официально и бесплатно на YouTube",
+   "items": [
+    {
+     "title": "Filmski centar Srbije",
+     "desc": "Официальный канал Киноцентра Сербии: короткометражные, документальные и анимационные фильмы бесплатно.",
+     "url": "https://www.youtube.com/results?search_query=Filmski+centar+Srbije+film",
+     "kind": "Канал"
+    },
+    {
+     "title": "«Smrt majke Jugovića»",
+     "desc": "Анимация 14 минут по сербской эпической песне (канал Киноцентра).",
+     "url": "https://www.youtube.com/watch?v=tHJp4UdxV_k",
+     "kind": "Видео"
+    },
+    {
+     "title": "«Ko to tamo peva» (1980)",
+     "desc": "Культовая комедия целиком, официально от Centar film, с английскими субтитрами.",
+     "url": "https://www.youtube.com/results?search_query=Centar+film+Ko+to+tamo+peva+ceo+film",
+     "kind": "Фильм"
+    },
+    {
+     "title": "«Maratonci trče počasni krug» (1982)",
+     "desc": "Ещё одна классика Шияна и Ковачевича от Centar film.",
+     "url": "https://www.youtube.com/results?search_query=Centar+film+Maratonci+tr%C4%8De+po%C4%8Dasni+krug+ceo+film",
+     "kind": "Фильм"
+    },
+    {
+     "title": "Сериалы RTS — на RTS Planeta",
+     "desc": "Новые сериалы RTS («Južni vetar», «Radio Mileva», «Branilac») официально смотрят на сайте RTS Planeta, а не на YouTube.",
+     "url": "https://rtsplaneta.rs/",
+     "kind": "Сайт"
+    }
+   ]
+  },
+  {
+   "title": "По темам курса",
+   "subtitle": "подборки под твои направления",
+   "items": [
+    {
+     "title": "У врача",
+     "desc": "Фразы и диалоги на приёме.",
+     "url": "https://www.youtube.com/results?search_query=Serbian+phrases+at+the+doctor",
+     "kind": "Поиск"
+    },
+    {
+     "title": "В кафе и ресторане",
+     "desc": "Заказ, счёт, разговор с официантом.",
+     "url": "https://www.youtube.com/results?search_query=Serbian+phrases+restaurant+cafe",
+     "kind": "Поиск"
+    },
+    {
+     "title": "Боравак и МУП для иностранцев",
+     "desc": "Как проходит оформление временного пребывания (по-сербски).",
+     "url": "https://www.youtube.com/results?search_query=privremeni+boravak+stranci+MUP+kako",
+     "kind": "Поиск"
+    },
+    {
+     "title": "Сербский сленг",
+     "desc": "Bre, brate, ajde — разговорные слова и выражения.",
+     "url": "https://www.youtube.com/results?search_query=Serbian+slang+words+explained",
+     "kind": "Поиск"
+    }
+   ]
+  }
+ ]
+}

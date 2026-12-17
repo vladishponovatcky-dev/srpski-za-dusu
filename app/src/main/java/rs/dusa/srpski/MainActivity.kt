@@ -15,6 +15,7 @@ import androidx.compose.material.icons.outlined.ChatBubbleOutline
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Translate
+import androidx.compose.material.icons.outlined.VideoLibrary
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -27,6 +28,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -38,6 +40,9 @@ import rs.dusa.srpski.ui.screens.ChatScreen
 import rs.dusa.srpski.ui.screens.CourseScreen
 import rs.dusa.srpski.ui.screens.HomeScreen
 import rs.dusa.srpski.ui.screens.LessonScreen
+import rs.dusa.srpski.ui.screens.LibraryScreen
+import rs.dusa.srpski.ui.screens.PronListScreen
+import rs.dusa.srpski.ui.screens.PronPracticeScreen
 import rs.dusa.srpski.ui.screens.ProgressScreen
 import rs.dusa.srpski.ui.screens.ReferenceScreen
 import rs.dusa.srpski.ui.screens.ReviewScreen
@@ -69,6 +74,7 @@ private val tabs = listOf(
     Tab("chat", "Разговор", Icons.Outlined.ChatBubbleOutline),
     Tab("translator", "Перевод", Icons.Outlined.Translate),
     Tab("reference", "Справочник", Icons.AutoMirrored.Outlined.MenuBook),
+    Tab("library", "Видео", Icons.Outlined.VideoLibrary),
 )
 
 @Composable
@@ -92,6 +98,7 @@ private fun AppNav(startScreen: String?) {
                         openChat = { nav.switchTab("chat") },
                         openTranslator = { nav.switchTab("translator") },
                         openProgress = { nav.navigate("progress") },
+                        openPronunciation = { nav.navigate("pron") },
                         openSettings = { nav.navigate("settings") },
                     )
                 }
@@ -99,6 +106,9 @@ private fun AppNav(startScreen: String?) {
                 composable("chat") { ScenarioListScreen(openScenario = { nav.navigate("chat/$it") }) }
                 composable("translator") { TranslatorScreen(openSettings = { nav.navigate("settings") }) }
                 composable("reference") { ReferenceScreen(openArticle = { nav.navigate("article/$it") }) }
+                composable("library") { LibraryScreen(openPronunciation = { nav.navigate("pron") }) }
+                composable("pron") { PronListScreen(onBack = { nav.popBackStack() }, openSet = { nav.navigate("pron/$it") }) }
+                composable("pron/{id}") { e -> PronPracticeScreen(e.arguments?.getString("id") ?: "", onClose = { nav.popBackStack() }) }
                 composable("lesson/{id}") { e ->
                     LessonScreen(e.arguments?.getString("id") ?: "", onClose = { nav.popBackStack() }, openReference = { nav.navigate("article/$it") })
                 }
@@ -133,7 +143,7 @@ private fun BottomBar(nav: NavHostController, current: String?) {
                 selected = selected,
                 onClick = { nav.switchTab(t.route) },
                 icon = { Icon(t.icon, null) },
-                label = { Text(t.label, fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.SemiBold) },
+                label = { Text(t.label, fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.SemiBold, fontSize = 10.sp, maxLines = 1, softWrap = false) },
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = C.TerraLight, selectedTextColor = C.TerraLight,
                     unselectedIconColor = C.Muted, unselectedTextColor = C.Muted,

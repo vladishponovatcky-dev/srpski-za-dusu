@@ -21,6 +21,9 @@ shot 08-reference --es screen reference
 shot 09-article --es screen article/cases
 shot 10-progress --es screen progress
 shot 11-settings --es screen settings
+shot 13-library --es screen library
+shot 14-pron-list --es screen pron
+shot 15-pron-set --es screen pron/stress
 # Урок: пролистываем несколько шагов
 adb shell am force-stop rs.dusa.srpski
 adb shell am start -n rs.dusa.srpski/.MainActivity --es screen lesson/u1l1
