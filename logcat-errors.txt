@@ -1,0 +1,73 @@
+--------- beginning of main
+12-17 18:14:03.454  1710  1710 E A       : Task 255 failed or timed out. Client 7522457065089792 disconnecting from SearchService!
+12-17 18:14:03.454  1710  1710 E A       : java.util.concurrent.CancellationException: Task was cancelled.
+12-17 18:14:03.454  1710  1710 E A       : 	at com.google.common.util.concurrent.d.s(PG:3)
+12-17 18:14:03.454  1710  1710 E A       : 	at com.google.common.util.concurrent.d.get(PG:4)
+12-17 18:14:03.454  1710  1710 E A       : 	at com.google.common.util.concurrent.eb.a(PG:1)
+12-17 18:14:03.454  1710  1710 E A       : 	at com.google.common.util.concurrent.ci.r(PG:2)
+12-17 18:14:03.454  1710  1710 E A       : 	at com.google.common.util.concurrent.cb.run(PG:4)
+12-17 18:14:03.454  1710  1710 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(PG:1)
+12-17 18:14:03.454  1710  1710 E A       : 	at android.os.Handler.handleCallback(Handler.java:958)
+12-17 18:14:03.454  1710  1710 E A       : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-17 18:14:03.454  1710  1710 E A       : 	at android.os.Looper.loopOnce(Looper.java:205)
+12-17 18:14:03.454  1710  1710 E A       : 	at android.os.Looper.loop(Looper.java:294)
+12-17 18:14:03.454  1710  1710 E A       : 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-17 18:14:03.454  1710  1710 E A       : 	at java.lang.reflect.Method.invoke(Native Method)
+12-17 18:14:03.454  1710  1710 E A       : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-17 18:14:03.454  1710  1710 E A       : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-17 18:14:03.487  1710  1710 E A       : Task 255 failed or timed out. Client 7522457065089800 disconnecting from SearchService!
+12-17 18:14:03.487  1710  1710 E A       : java.util.concurrent.CancellationException: Task was cancelled.
+12-17 18:14:03.487  1710  1710 E A       : 	at com.google.common.util.concurrent.d.s(PG:3)
+12-17 18:14:03.487  1710  1710 E A       : 	at com.google.common.util.concurrent.d.get(PG:4)
+12-17 18:14:03.487  1710  1710 E A       : 	at com.google.common.util.concurrent.eb.a(PG:1)
+12-17 18:14:03.487  1710  1710 E A       : 	at com.google.common.util.concurrent.ci.r(PG:2)
+12-17 18:14:03.487  1710  1710 E A       : 	at com.google.common.util.concurrent.cb.run(PG:4)
+12-17 18:14:03.487  1710  1710 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(PG:1)
+12-17 18:14:03.487  1710  1710 E A       : 	at android.os.Handler.handleCallback(Handler.java:958)
+12-17 18:14:03.487  1710  1710 E A       : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-17 18:14:03.487  1710  1710 E A       : 	at android.os.Looper.loopOnce(Looper.java:205)
+12-17 18:14:03.487  1710  1710 E A       : 	at android.os.Looper.loop(Looper.java:294)
+12-17 18:14:03.487  1710  1710 E A       : 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-17 18:14:03.487  1710  1710 E A       : 	at java.lang.reflect.Method.invoke(Native Method)
+12-17 18:14:03.487  1710  1710 E A       : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-17 18:14:03.487  1710  1710 E A       : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-17 18:14:03.503  1710  6186 E BgTaskExecutorImpl: PERIODIC background task MDD_CELLULAR_CHARGING_TASK was cancelled.
+12-17 18:14:03.503  1710  6186 E BgTaskExecutorImpl: java.util.concurrent.CancellationException: Task was cancelled.
+12-17 18:14:03.503  1710  6186 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.d.s(PG:3)
+12-17 18:14:03.503  1710  6186 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.d.get(PG:4)
+12-17 18:14:03.503  1710  6186 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.eb.a(PG:1)
+12-17 18:14:03.503  1710  6186 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.ci.r(PG:2)
+12-17 18:14:03.503  1710  6186 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.cb.run(PG:4)
+12-17 18:14:03.503  1710  6186 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-17 18:14:03.503  1710  6186 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-17 18:14:03.503  1710  6186 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-17 18:14:03.503  1710  6186 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-17 18:14:03.503  1710  6186 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-17 18:14:03.503  1710  6186 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.i.run(PG:2)
+12-17 18:14:03.503  1710  6186 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.p.run(PG:4)
+12-17 18:14:03.503  1710  6186 E BgTaskExecutorImpl: 	at java.lang.Thread.run(Thread.java:1012)
+12-17 18:14:03.533  1710  6190 E BgTaskExecutorImpl: PERIODIC background task MDD_WIFI_CHARGING_TASK was cancelled.
+12-17 18:14:03.533  1710  6190 E BgTaskExecutorImpl: java.util.concurrent.CancellationException: Task was cancelled.
+12-17 18:14:03.533  1710  6190 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.d.s(PG:3)
+12-17 18:14:03.533  1710  6190 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.d.get(PG:4)
+12-17 18:14:03.533  1710  6190 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.eb.a(PG:1)
+12-17 18:14:03.533  1710  6190 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.ci.r(PG:2)
+12-17 18:14:03.533  1710  6190 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.cb.run(PG:4)
+12-17 18:14:03.533  1710  6190 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-17 18:14:03.533  1710  6190 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-17 18:14:03.533  1710  6190 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-17 18:14:03.533  1710  6190 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-17 18:14:03.533  1710  6190 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-17 18:14:03.533  1710  6190 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.i.run(PG:2)
+12-17 18:14:03.533  1710  6190 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.p.run(PG:4)
+12-17 18:14:03.533  1710  6190 E BgTaskExecutorImpl: 	at java.lang.Thread.run(Thread.java:1012)
+12-17 18:14:03.573   401   401 E BpTransactionCompletedListener: Failed to transact (-32)
+12-17 18:14:04.176  1710  6193 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797531117250
+12-17 18:14:04.259  1710  2434 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797531117251
+12-17 18:14:04.259  1710  6190 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797531117256
+12-17 18:14:04.473  1710  6193 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797531117252
+12-17 18:14:04.894  1710  2434 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797531117253
+12-17 18:14:05.260  1710  6190 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797531117254
+12-17 18:14:05.458  1710  6193 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797531117255
+--------- beginning of system
+12-17 18:14:07.321   522  3332 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
