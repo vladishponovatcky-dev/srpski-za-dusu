@@ -34,6 +34,10 @@ sealed interface ModelState {
         val fraction: Float get() = if (total > 0) done.toFloat() / total else 0f
     }
     data object Downloaded : ModelState
+    /** Файл есть, но скачан не до конца — можно докачать с того же места. */
+    data class Incomplete(val have: Long, val expected: Long) : ModelState
+    /** Копируем файл модели, выбранный на телефоне. */
+    data class Importing(val done: Long, val total: Long) : ModelState
     data object Loading : ModelState
     data class Ready(val backend: String) : ModelState
     data class Failed(val message: String) : ModelState
@@ -63,13 +67,48 @@ class ModelManager(private val context: Context, private val useGpu: () -> Boole
         when {
             id >= 0 -> poll(id)
             isComplete() -> _state.value = ModelState.Downloaded
+            file.exists() && file.length() > 0 -> _state.value = ModelState.Incomplete(file.length(), expectedBytes())
         }
     }
 
-    private fun isComplete() = file.exists() && file.length() >= MIN_BYTES
+    /** Точный размер файла, если он известен (запоминаем после скачивания или узнаём у сервера). */
+    private fun expectedBytes(): Long = prefs.getLong(KEY_SIZE, 0L)
+
+    /**
+     * Файл целый? Если точный размер известен — сравниваем байт в байт,
+     * иначе хотя бы проверяем, что он не меньше 3 ГБ.
+     */
+    private fun isComplete(): Boolean {
+        if (!file.exists()) return false
+        val exp = expectedBytes()
+        return if (exp > 0) file.length() == exp else file.length() >= MIN_BYTES
+    }
+
+    /** Кэш LiteRT держим в своей папке: системная очистка кэша его не испортит. */
+    private val litertCache: File get() = File(context.filesDir, "litert_cache").apply { mkdirs() }
+
+    private fun clearLitertCache() {
+        runCatching { File(context.filesDir, "litert_cache").deleteRecursively() }
+        // Старый кэш прошлых версий лежал в системном cacheDir.
+        runCatching { context.cacheDir.listFiles()?.filter { it.name.contains("litertlm") || it.name.contains("xnnpack") || it.name.contains("gemma") }?.forEach { it.deleteRecursively() } }
+    }
+
+    /** Узнаём точный размер файла на сервере (нужен интернет). */
+    private suspend fun fetchExpectedBytes(): Long = withContext(Dispatchers.IO) {
+        runCatching {
+            val c = (java.net.URL(MODEL_URL).openConnection() as java.net.HttpURLConnection).apply {
+                requestMethod = "HEAD"; instanceFollowRedirects = true; connectTimeout = 10000; readTimeout = 10000
+            }
+            val len = c.getHeaderField("x-linked-size")?.toLongOrNull() ?: c.contentLengthLong
+            c.disconnect()
+            if (len > MIN_BYTES) { prefs.edit().putLong(KEY_SIZE, len).apply(); len } else 0L
+        }.getOrDefault(0L)
+    }
 
     fun startDownload() {
         if (isComplete()) { _state.value = ModelState.Downloaded; return }
+        // Есть недокачанный файл — продолжаем с того же места, а не качаем заново.
+        if (file.exists() && file.length() > 0) { resumeDownload(); return }
         file.delete()
         val req = DownloadManager.Request(Uri.parse(MODEL_URL))
             .setTitle("Сербский для души: ИИ-модель")
@@ -119,6 +158,7 @@ class ModelManager(private val context: Context, private val useGpu: () -> Boole
                 when (status) {
                     DownloadManager.STATUS_SUCCESSFUL -> {
                         prefs.edit().remove(KEY_ID).apply()
+                        if (total > MIN_BYTES) prefs.edit().putLong(KEY_SIZE, total).apply()
                         _state.value = if (isComplete()) ModelState.Downloaded
                         else ModelState.Failed("Файл скачался не полностью. Попробуй ещё раз.")
                         return@launch
@@ -136,21 +176,99 @@ class ModelManager(private val context: Context, private val useGpu: () -> Boole
         }
     }
 
+    /** Докачка с места обрыва (HTTP Range). Приложение должно оставаться открытым. */
+    fun resumeDownload() {
+        pollJob?.cancel()
+        pollJob = scope.launch {
+            var expected = expectedBytes().takeIf { it > 0 } ?: fetchExpectedBytes()
+            try {
+                var have = if (file.exists()) file.length() else 0L
+                val conn = (java.net.URL(MODEL_URL).openConnection() as java.net.HttpURLConnection).apply {
+                    instanceFollowRedirects = true; connectTimeout = 15000; readTimeout = 30000
+                    if (have > 0) setRequestProperty("Range", "bytes=$have-")
+                }
+                val code = conn.responseCode
+                if (code == 200) have = 0L // сервер не поддержал докачку — пишем с нуля
+                else if (code != 206) error("сервер ответил $code")
+                if (expected <= 0) expected = have + conn.contentLengthLong
+                java.io.RandomAccessFile(file, "rw").use { raf ->
+                    raf.setLength(have); raf.seek(have)
+                    conn.inputStream.use { input ->
+                        val buf = ByteArray(1 shl 16)
+                        var lastUi = 0L
+                        while (isActive) {
+                            val n = input.read(buf)
+                            if (n < 0) break
+                            raf.write(buf, 0, n); have += n
+                            if (have - lastUi > 8_000_000) { lastUi = have; _state.value = ModelState.Downloading(have, expected) }
+                        }
+                    }
+                }
+                conn.disconnect()
+                if (expected > 0) prefs.edit().putLong(KEY_SIZE, expected).apply()
+                _state.value = if (isComplete()) ModelState.Downloaded else ModelState.Incomplete(file.length(), expected)
+            } catch (t: Throwable) {
+                _state.value = ModelState.Incomplete(file.length(), expected)
+            }
+        }
+    }
+
+    /** Берём уже скачанный файл модели с телефона (например, из «Загрузок»), без интернета. */
+    fun importFrom(uri: Uri) {
+        pollJob?.cancel()
+        pollJob = scope.launch {
+            try {
+                engineLock.withLock { engine?.close(); engine = null }
+                val total = context.contentResolver.openAssetFileDescriptor(uri, "r")?.use { it.length } ?: -1L
+                val tmp = File(file.parentFile, "$MODEL_FILE.import")
+                var done = 0L
+                context.contentResolver.openInputStream(uri)!!.use { input ->
+                    tmp.outputStream().use { out ->
+                        val buf = ByteArray(1 shl 16)
+                        var lastUi = 0L
+                        while (true) {
+                            val n = input.read(buf); if (n < 0) break
+                            out.write(buf, 0, n); done += n
+                            if (done - lastUi > 16_000_000) { lastUi = done; _state.value = ModelState.Importing(done, total) }
+                        }
+                    }
+                }
+                if (done < MIN_BYTES) { tmp.delete(); error("это не файл модели (слишком маленький)") }
+                file.delete(); tmp.renameTo(file)
+                prefs.edit().putLong(KEY_SIZE, done).apply()
+                clearLitertCache()
+                _state.value = ModelState.Downloaded
+            } catch (t: Throwable) {
+                _state.value = ModelState.Failed("Не удалось взять файл: ${t.message ?: "ошибка"}")
+            }
+        }
+    }
+
     /** Загружает модель в память (≈10–30 с при первом запуске). */
     suspend fun ensureLoaded(): Boolean = engineLock.withLock {
         if (engine != null) return@withLock true
-        if (!isComplete()) return@withLock false
+        if (!isComplete()) {
+            if (file.exists() && file.length() > 0) _state.value = ModelState.Incomplete(file.length(), expectedBytes())
+            return@withLock false
+        }
         _state.value = ModelState.Loading
         withContext(Dispatchers.Default) {
-            val attempts = if (useGpu()) listOf("GPU", "CPU") else listOf("CPU")
+            // Порядок попыток: как обычно → с очищенным кэшем → на процессоре.
+            val gpu = useGpu()
+            val attempts = buildList {
+                add((if (gpu) "GPU" else "CPU") to false)
+                add((if (gpu) "GPU" else "CPU") to true)
+                if (gpu) add("CPU" to true)
+            }
             var lastError: Throwable? = null
-            for (b in attempts) {
+            for ((b, clean) in attempts) {
                 try {
+                    if (clean) clearLitertCache()
                     val cfg = EngineConfig(
                         modelPath = file.absolutePath,
                         backend = if (b == "GPU") Backend.GPU() else Backend.CPU(),
                         audioBackend = Backend.CPU(),
-                        cacheDir = context.cacheDir.path,
+                        cacheDir = litertCache.path,
                     )
                     val e = Engine(cfg)
                     e.initialize()
@@ -161,7 +279,10 @@ class ModelManager(private val context: Context, private val useGpu: () -> Boole
                     lastError = t
                 }
             }
-            _state.value = ModelState.Failed("Не удалось запустить модель: ${lastError?.message ?: "неизвестная ошибка"}")
+            // Может, файл обрезан? Сверяем размер с сервером (если есть интернет).
+            val exp = expectedBytes().takeIf { it > 0 } ?: fetchExpectedBytes()
+            _state.value = if (exp > 0 && file.length() < exp) ModelState.Incomplete(file.length(), exp)
+            else ModelState.Failed("Не удалось запустить модель. Кэш очищен, процессор тоже не помог.\n" + (lastError?.message ?: "").take(300))
             false
         }
     }
@@ -254,5 +375,6 @@ class ModelManager(private val context: Context, private val useGpu: () -> Boole
         const val APPROX_BYTES = 3_660_000_000L
         const val MIN_BYTES = 3_000_000_000L
         private const val KEY_ID = "download_id"
+        private const val KEY_SIZE = "model_bytes"
     }
 }

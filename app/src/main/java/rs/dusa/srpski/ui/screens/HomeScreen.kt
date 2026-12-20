@@ -152,9 +152,10 @@ fun HomeScreen(
 
         ActionRow(Icons.Filled.Mic, "Тренировка произношения", "трудные звуки, ударение, твои фразы", onClick = openPronunciation, tint = C.TerraLight)
 
-        if (modelState is ModelState.NotDownloaded || modelState is ModelState.Failed || modelState is ModelState.Downloading) {
+        if (modelState is ModelState.NotDownloaded || modelState is ModelState.Failed || modelState is ModelState.Downloading || modelState is ModelState.Incomplete) {
             val sub = when (val s = modelState) {
                 is ModelState.Downloading -> "Загрузка: ${(s.fraction * 100).toInt()}%"
+                is ModelState.Incomplete -> "Файл скачан не до конца — нажми, чтобы докачать"
                 is ModelState.Failed -> "Загрузка не удалась — нажми, чтобы повторить"
                 else -> "Один раз скачать 3,7 ГБ по Wi‑Fi — потом всё работает без интернета"
             }

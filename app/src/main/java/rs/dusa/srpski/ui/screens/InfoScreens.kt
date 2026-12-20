@@ -234,6 +234,9 @@ fun SettingsScreen(onBack: () -> Unit) {
     val s = data.settings
     val model by a.model.state.collectAsState()
     val tts by a.tts.status.collectAsState()
+    val pickModel = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.OpenDocument()
+    ) { uri -> if (uri != null) a.model.importFrom(uri) }
 
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 16.dp),
@@ -259,7 +262,21 @@ fun SettingsScreen(onBack: () -> Unit) {
                     Text("Скачана. Загрузится в память при первом разговоре (10–30 секунд).", style = MaterialTheme.typography.bodyMedium)
                     PrimaryButton("Загрузить сейчас", { scope.launch { a.model.ensureLoaded() } }, Modifier.fillMaxWidth(), color = C.Moss)
                 }
-                ModelState.Loading -> Text("Загружаю в память…", style = MaterialTheme.typography.bodyMedium)
+                ModelState.Loading -> Text("Загружаю в память… Если что-то не так с кэшем, я сам его очищу и попробую ещё раз.", style = MaterialTheme.typography.bodyMedium)
+                is ModelState.Incomplete -> {
+                    val gb = { b: Long -> "%.2f".format(b / 1e9) }
+                    Text(
+                        if (m.expected > 0) "Файл модели скачан не до конца: ${gb(m.have)} из ${gb(m.expected)} ГБ. Докачаю только недостающее — заново качать не нужно."
+                        else "Файл модели скачан не до конца (${gb(m.have)} ГБ). Докачаю только недостающее.",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    PrimaryButton("Докачать", { a.model.resumeDownload() }, Modifier.fillMaxWidth())
+                    Text("Пока идёт докачка, держи приложение открытым.", style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp))
+                }
+                is ModelState.Importing -> {
+                    Text("Копирую файл модели: ${m.done / 1_000_000} МБ" + (if (m.total > 0) " из ${m.total / 1_000_000} МБ" else ""), style = MaterialTheme.typography.bodyMedium)
+                    LinearProgressIndicator(progress = { if (m.total > 0) m.done.toFloat() / m.total else 0f }, modifier = Modifier.fillMaxWidth(), color = C.Sage, trackColor = C.Line)
+                }
                 is ModelState.Ready -> Text("Готова к работе · ${if (m.backend == "GPU") "видеоускоритель" else "процессор"}", style = MaterialTheme.typography.bodyMedium.copy(color = C.SageText))
                 is ModelState.Failed -> {
                     Text(m.message, style = MaterialTheme.typography.bodyMedium.copy(color = C.TerraText))
@@ -269,7 +286,12 @@ fun SettingsScreen(onBack: () -> Unit) {
                 }
             }
             if (model is ModelState.Downloaded || model is ModelState.Ready) {
+                Text("Файл хранится в памяти приложения и не удаляется при обновлениях — качать его заново не нужно.", style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp))
                 SecondaryButton("Удалить модель (освободить 3,7 ГБ)", { a.model.deleteModel() }, Modifier.fillMaxWidth())
+            }
+            if (model is ModelState.NotDownloaded || model is ModelState.Failed || model is ModelState.Incomplete) {
+                SecondaryButton("Взять файл модели с телефона", { pickModel.launch(arrayOf("*/*")) }, Modifier.fillMaxWidth())
+                Text("Если файл gemma-4-E4B-it.litertlm уже лежит на телефоне (например, в «Загрузках»), его можно подключить без интернета.", style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp))
             }
             ToggleRow("Использовать видеоускоритель (быстрее)", s.useGpu) { v -> a.progress.updateSettings { it.copy(useGpu = v) } }
         }

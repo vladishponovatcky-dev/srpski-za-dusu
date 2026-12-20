@@ -95,6 +95,8 @@ fun ModelGate(openSettings: () -> Unit, content: @Composable () -> Unit) {
                     when (val s = state) {
                         is ModelState.Downloading -> "Модель скачивается: ${(s.fraction * 100).toInt()}%. Когда загрузка закончится, здесь можно будет разговаривать."
                         is ModelState.Failed -> s.message
+                        is ModelState.Incomplete -> "Файл модели скачан не до конца. В настройках можно докачать недостающее — заново качать не нужно."
+                        is ModelState.Importing -> "Копирую файл модели…"
                         else -> "Собеседник и переводчик работают на модели Gemma 4 прямо в телефоне. Её нужно один раз скачать (около 3,7 ГБ)."
                     },
                     style = MaterialTheme.typography.bodyMedium,
