@@ -59,6 +59,14 @@ jobs:
           path: shots/srpski-za-dusu.apk
           retention-days: 1
 
+      # Готовый файл: не отладочный и подписан тем же ключом, иначе он не встанет поверх старой версии.
+      - name: Проверка готового APK
+        run: |
+          B=$(ls -d $ANDROID_HOME/build-tools/*/ | tail -1)
+          if "$B"aapt2 dump badging srpski-za-dusu.apk | grep application-debuggable; then echo "Отладочная сборка"; exit 1; fi
+          "$B"apksigner verify --print-certs srpski-za-dusu.apk | tee certs.txt
+          grep -q 92abc62f76bace83131ef587d51488d957e0e02311275b87550fe05800a305a1 certs.txt
+
       - uses: actions/upload-artifact@v4
         with:
           name: srpski-za-dusu-apk
