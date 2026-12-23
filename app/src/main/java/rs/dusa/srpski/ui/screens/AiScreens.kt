@@ -97,6 +97,7 @@ fun ModelGate(openSettings: () -> Unit, content: @Composable () -> Unit) {
                         is ModelState.Failed -> s.message
                         is ModelState.Incomplete -> "Файл модели скачан не до конца. В настройках можно докачать недостающее — заново качать не нужно."
                         is ModelState.Importing -> "Копирую файл модели…"
+                        is ModelState.Checking -> "Сверяю файл модели с официальным. Это несколько секунд."
                         else -> "Собеседник и переводчик работают на модели Gemma 4 прямо в телефоне. Её нужно один раз скачать (около 3,7 ГБ)."
                     },
                     style = MaterialTheme.typography.bodyMedium,
@@ -254,7 +255,7 @@ private fun ChatBody(scenario: Scenario, a: SrpskiApp) {
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
-                    value = input, onValueChange = { input = it },
+                    value = input, onValueChange = { input = it.take(Prompts.MAX_INPUT) },
                     placeholder = { Text("Ответь по-сербски…") },
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(24.dp),
@@ -404,7 +405,7 @@ fun TranslatorScreen(openSettings: () -> Unit) {
         }
         Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             OutlinedTextField(
-                value = input, onValueChange = { input = it },
+                value = input, onValueChange = { input = it.take(Prompts.MAX_INPUT) },
                 placeholder = { Text(if (fromRu) "Напиши или скажи по-русски…" else "Napiši ili reci na srpskom…") },
                 modifier = Modifier.weight(1f),
                 textStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold),

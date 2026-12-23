@@ -15,6 +15,7 @@ android {
         targetSdk = 36
         versionCode = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
         versionName = "0.1." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
+        buildConfigField("boolean", "TEST_ENTRY", "false")
     }
 
     signingConfigs {
@@ -35,6 +36,13 @@ android {
             isMinifyEnabled = false
             signingConfig = signingConfigs.getByName("dusa")
         }
+        // Только для скриншотов на эмуляторе: такая же сборка, но со служебным входом. Людям не выдаётся.
+        create("shots") {
+            initWith(getByName("release"))
+            matchingFallbacks += "release"
+            applicationIdSuffix = ".shots"
+            buildConfigField("boolean", "TEST_ENTRY", "true")
+        }
     }
 
     compileOptions {
@@ -43,6 +51,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     packaging {
         jniLibs { useLegacyPackaging = true }
@@ -69,4 +78,5 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
     implementation("com.google.ai.edge.litertlm:litertlm-android:0.18.1")
+    testImplementation("junit:junit:4.13.2")
 }

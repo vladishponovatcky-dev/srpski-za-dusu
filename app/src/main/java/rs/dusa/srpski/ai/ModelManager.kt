@@ -38,6 +38,8 @@ sealed interface ModelState {
     data class Incomplete(val have: Long, val expected: Long) : ModelState
     /** Копируем файл модели, выбранный на телефоне. */
     data class Importing(val done: Long, val total: Long) : ModelState
+    /** Сверяем файл с официальным перед первым запуском. */
+    data class Checking(val done: Long, val total: Long) : ModelState
     data object Loading : ModelState
     data class Ready(val backend: String) : ModelState
     data class Failed(val message: String) : ModelState
@@ -66,6 +68,10 @@ class ModelManager(private val context: Context, private val useGpu: () -> Boole
         val id = prefs.getLong(KEY_ID, -1)
         when {
             id >= 0 -> poll(id)
+            isComplete() && prefs.getBoolean(KEY_CHECK, false) -> {
+                _state.value = ModelState.Checking(0, file.length())
+                pollJob = scope.launch { check() }
+            }
             isComplete() -> _state.value = ModelState.Downloaded
             file.exists() && file.length() > 0 -> _state.value = ModelState.Incomplete(file.length(), expectedBytes())
         }
@@ -105,8 +111,43 @@ class ModelManager(private val context: Context, private val useGpu: () -> Boole
         }.getOrDefault(0L)
     }
 
+    /** Отпечаток официального файла. Сервер называет его в первом ответе, ещё до перехода к хранилищу. */
+    private suspend fun fetchOfficialSha(): String? = withContext(Dispatchers.IO) {
+        runCatching {
+            val c = (java.net.URL(MODEL_URL).openConnection() as java.net.HttpURLConnection).apply {
+                requestMethod = "HEAD"; instanceFollowRedirects = false; connectTimeout = 10000; readTimeout = 10000
+            }
+            try { Integrity.fromHeader(c.getHeaderField("X-Linked-ETag")) } finally { c.disconnect() }
+        }.getOrNull()
+    }
+
+    /** Скачанный файл сверяем с официальным. Подменённый или битый удаляем и не запускаем. */
+    private suspend fun check() {
+        val total = file.length()
+        _state.value = ModelState.Checking(0, total)
+        val verdict = runCatching {
+            var shown = 0L
+            val sha = file.inputStream().use { input ->
+                Integrity.sha256(input) { done -> if (done - shown > 32_000_000) { shown = done; _state.value = ModelState.Checking(done, total) } }
+            }
+            Integrity.verdict(sha, if (sha.equals(Integrity.KNOWN, ignoreCase = true)) null else fetchOfficialSha())
+        }.getOrDefault(Integrity.Verdict.UNKNOWN)
+        if (verdict == Integrity.Verdict.CHANGED) {
+            file.delete()
+            prefs.edit().remove(KEY_CHECK).remove(KEY_SIZE).apply()
+            _state.value = ModelState.Failed("Файл модели отличается от официального: он повредился или его подменили. Файл удалён, скачай модель ещё раз.")
+            return
+        }
+        // Сервер не назвал отпечаток: файл пришёл с него же по защищённому соединению, сверим при следующем запуске.
+        if (verdict == Integrity.Verdict.OK) prefs.edit().remove(KEY_CHECK).apply()
+        _state.value = ModelState.Downloaded
+    }
+
     fun startDownload() {
-        if (isComplete()) { _state.value = ModelState.Downloaded; return }
+        if (isComplete()) {
+            if (prefs.getBoolean(KEY_CHECK, false)) { pollJob?.cancel(); pollJob = scope.launch { check() } } else _state.value = ModelState.Downloaded
+            return
+        }
         // Есть недокачанный файл — продолжаем с того же места, а не качаем заново.
         if (file.exists() && file.length() > 0) { resumeDownload(); return }
         file.delete()
@@ -118,7 +159,7 @@ class ModelManager(private val context: Context, private val useGpu: () -> Boole
             .setAllowedOverMetered(true)
             .setAllowedOverRoaming(false)
         val id = dm.enqueue(req)
-        prefs.edit().putLong(KEY_ID, id).apply()
+        prefs.edit().putLong(KEY_ID, id).putBoolean(KEY_CHECK, true).apply()
         poll(id)
     }
 
@@ -147,7 +188,9 @@ class ModelManager(private val context: Context, private val useGpu: () -> Boole
                 if (c == null || !c.moveToFirst()) {
                     c?.close()
                     prefs.edit().remove(KEY_ID).apply()
-                    _state.value = if (isComplete()) ModelState.Downloaded else ModelState.NotDownloaded
+                    if (!isComplete()) _state.value = ModelState.NotDownloaded
+                    else if (prefs.getBoolean(KEY_CHECK, false)) check()
+                    else _state.value = ModelState.Downloaded
                     return@launch
                 }
                 val status = c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS))
@@ -159,8 +202,8 @@ class ModelManager(private val context: Context, private val useGpu: () -> Boole
                     DownloadManager.STATUS_SUCCESSFUL -> {
                         prefs.edit().remove(KEY_ID).apply()
                         if (total > MIN_BYTES) prefs.edit().putLong(KEY_SIZE, total).apply()
-                        _state.value = if (isComplete()) ModelState.Downloaded
-                        else ModelState.Failed("Файл скачался не полностью. Попробуй ещё раз.")
+                        if (isComplete()) check()
+                        else _state.value = ModelState.Failed("Файл скачался не полностью. Попробуй ещё раз.")
                         return@launch
                     }
                     DownloadManager.STATUS_FAILED -> {
@@ -179,6 +222,7 @@ class ModelManager(private val context: Context, private val useGpu: () -> Boole
     /** Докачка с места обрыва (HTTP Range). Приложение должно оставаться открытым. */
     fun resumeDownload() {
         pollJob?.cancel()
+        prefs.edit().putBoolean(KEY_CHECK, true).apply()
         pollJob = scope.launch {
             var expected = expectedBytes().takeIf { it > 0 } ?: fetchExpectedBytes()
             try {
@@ -206,21 +250,25 @@ class ModelManager(private val context: Context, private val useGpu: () -> Boole
                 }
                 conn.disconnect()
                 if (expected > 0) prefs.edit().putLong(KEY_SIZE, expected).apply()
-                _state.value = if (isComplete()) ModelState.Downloaded else ModelState.Incomplete(file.length(), expected)
+                if (isComplete()) check() else _state.value = ModelState.Incomplete(file.length(), expected)
             } catch (t: Throwable) {
                 _state.value = ModelState.Incomplete(file.length(), expected)
             }
         }
     }
 
-    /** Берём уже скачанный файл модели с телефона (например, из «Загрузок»), без интернета. */
+    /**
+     * Берём уже скачанный файл модели с телефона (например, из «Загрузок»).
+     * Откуда он взялся, неизвестно, поэтому принимаем только точную копию официального.
+     */
     fun importFrom(uri: Uri) {
         pollJob?.cancel()
         pollJob = scope.launch {
+            val tmp = File(file.parentFile, "$MODEL_FILE.import")
             try {
                 engineLock.withLock { engine?.close(); engine = null }
                 val total = context.contentResolver.openAssetFileDescriptor(uri, "r")?.use { it.length } ?: -1L
-                val tmp = File(file.parentFile, "$MODEL_FILE.import")
+                val digest = java.security.MessageDigest.getInstance("SHA-256")
                 var done = 0L
                 context.contentResolver.openInputStream(uri)!!.use { input ->
                     tmp.outputStream().use { out ->
@@ -228,17 +276,25 @@ class ModelManager(private val context: Context, private val useGpu: () -> Boole
                         var lastUi = 0L
                         while (true) {
                             val n = input.read(buf); if (n < 0) break
-                            out.write(buf, 0, n); done += n
+                            out.write(buf, 0, n); digest.update(buf, 0, n); done += n
+                            if (done > MAX_BYTES) error("это не файл модели (слишком большой)")
                             if (done - lastUi > 16_000_000) { lastUi = done; _state.value = ModelState.Importing(done, total) }
                         }
                     }
                 }
-                if (done < MIN_BYTES) { tmp.delete(); error("это не файл модели (слишком маленький)") }
+                if (done < MIN_BYTES) error("это не файл модели (слишком маленький)")
+                val sha = Integrity.hex(digest)
+                when (Integrity.verdict(sha, if (sha.equals(Integrity.KNOWN, ignoreCase = true)) null else fetchOfficialSha())) {
+                    Integrity.Verdict.CHANGED -> error("он отличается от официального gemma-4-E4B-it.litertlm. Скачай модель кнопкой в приложении")
+                    Integrity.Verdict.UNKNOWN -> error("эту версию файла нужно сверить с официальной. Включи интернет и выбери файл ещё раз")
+                    Integrity.Verdict.OK -> Unit
+                }
                 file.delete(); tmp.renameTo(file)
-                prefs.edit().putLong(KEY_SIZE, done).apply()
+                prefs.edit().putLong(KEY_SIZE, done).remove(KEY_CHECK).apply()
                 clearLitertCache()
                 _state.value = ModelState.Downloaded
             } catch (t: Throwable) {
+                tmp.delete()
                 _state.value = ModelState.Failed("Не удалось взять файл: ${t.message ?: "ошибка"}")
             }
         }
@@ -247,6 +303,8 @@ class ModelManager(private val context: Context, private val useGpu: () -> Boole
     /** Загружает модель в память (≈10–30 с при первом запуске). */
     suspend fun ensureLoaded(): Boolean = engineLock.withLock {
         if (engine != null) return@withLock true
+        // Пока файл не сверен с официальным, в память его не берём.
+        if (_state.value is ModelState.Checking) return@withLock false
         if (!isComplete()) {
             if (file.exists() && file.length() > 0) _state.value = ModelState.Incomplete(file.length(), expectedBytes())
             return@withLock false
@@ -304,7 +362,7 @@ class ModelManager(private val context: Context, private val useGpu: () -> Boole
         if (!ensureLoaded()) error("Модель не готова")
         return useLock.withLock {
             withContext(Dispatchers.Default) {
-                conversation(system, temperature).use { it.sendMessage(user).toString() }
+                conversation(system, temperature).use { it.sendMessage(Prompts.clean(user)).toString() }
             }
         }
     }
@@ -315,7 +373,7 @@ class ModelManager(private val context: Context, private val useGpu: () -> Boole
         useLock.withLock {
             conversation(system, temperature).use { c ->
                 val sb = StringBuilder()
-                c.sendMessageAsync(user).collect { m ->
+                c.sendMessageAsync(Prompts.clean(user)).collect { m ->
                     sb.append(m.toString())
                     emit(sb.toString())
                 }
@@ -342,7 +400,7 @@ class ModelManager(private val context: Context, private val useGpu: () -> Boole
             useLock.withLock {
                 val c = conv ?: conversation(system, 0.7).also { conv = it }
                 val sb = StringBuilder()
-                c.sendMessageAsync(text).collect { m ->
+                c.sendMessageAsync(Prompts.clean(text)).collect { m ->
                     sb.append(m.toString())
                     emit(sb.toString())
                 }
@@ -374,7 +432,9 @@ class ModelManager(private val context: Context, private val useGpu: () -> Boole
         const val MODEL_URL = "https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm/resolve/main/gemma-4-E4B-it.litertlm"
         const val APPROX_BYTES = 3_660_000_000L
         const val MIN_BYTES = 3_000_000_000L
+        private const val MAX_BYTES = 6_000_000_000L
         private const val KEY_ID = "download_id"
         private const val KEY_SIZE = "model_bytes"
+        private const val KEY_CHECK = "model_unchecked"
     }
 }

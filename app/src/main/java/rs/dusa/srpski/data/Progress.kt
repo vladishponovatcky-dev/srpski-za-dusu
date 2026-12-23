@@ -61,6 +61,25 @@ data class ProgressData(
     val known: Set<String> = emptySet(),
 )
 
+/** Сохранённый файл мог повредиться или прийти из чужой копии: числа вне разумных границ возвращаем в них. */
+fun ProgressData.checked(): ProgressData = copy(
+    lessonScores = lessonScores.mapValues { it.value.coerceIn(0, 100) },
+    cards = cards.mapValues { (_, c) ->
+        c.copy(
+            stage = c.stage.coerceIn(0, Srs.intervals.size),
+            dueDay = c.dueDay.coerceIn(0L, Srs.today() + Srs.intervals.last()),
+            lapses = c.lapses.coerceAtLeast(0), reviews = c.reviews.coerceAtLeast(0),
+        )
+    },
+    daily = daily.mapValues { it.value.coerceIn(0, 86_400) },
+    stats = stats.mapValues { (_, s) -> Stat(s.right.coerceIn(0, 1_000_000), s.wrong.coerceIn(0, 1_000_000)) },
+    settings = settings.copy(
+        goalMinutes = settings.goalMinutes.coerceIn(1, 600),
+        speechRate = settings.speechRate.coerceIn(0.3f, 2f), slowRate = settings.slowRate.coerceIn(0.2f, 2f),
+        asr = if (settings.asr == "system") "system" else "ai",
+    ),
+)
+
 object Srs {
     /** Интервалы в днях после 1-го, 2-го, ... успешного повтора (схема в духе SM-2/Anki). */
     val intervals = intArrayOf(1, 3, 7, 16, 35, 80, 180, 365)
@@ -104,7 +123,7 @@ class ProgressStore(context: Context) {
     }
 
     private fun load(): ProgressData = runCatching {
-        if (file.exists()) json.decodeFromString(ProgressData.serializer(), file.readText()) else ProgressData()
+        if (file.exists()) json.decodeFromString(ProgressData.serializer(), file.readText()).checked() else ProgressData()
     }.getOrDefault(ProgressData())
 
     val data: ProgressData get() = _state.value
@@ -145,7 +164,7 @@ class ProgressStore(context: Context) {
 
     fun addStudySeconds(sec: Int) = _state.update { d ->
         val key = LocalDate.now().toString()
-        d.copy(daily = d.daily + (key to (d.daily[key] ?: 0) + sec))
+        d.copy(daily = d.daily + (key to ((d.daily[key] ?: 0) + sec).coerceIn(0, 86_400)))
     }
 
     fun updateSettings(f: (Settings) -> Settings) = _state.update { it.copy(settings = f(it.settings)) }

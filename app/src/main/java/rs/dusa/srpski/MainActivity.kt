@@ -56,8 +56,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        // Для облачных скриншотов: adb shell am start ... --es screen course
-        val startScreen = intent?.getStringExtra("screen")
+        // Служебный вход для облачных скриншотов: adb shell am start ... --es screen course
+        // В обычной сборке он вырезан: иначе любое приложение на телефоне могло бы открыть нужный экран или уронить это.
+        val startScreen = if (BuildConfig.TEST_ENTRY) intent?.getStringExtra("screen") else null
         setContent {
             SrpskiTheme {
                 Box(Modifier.fillMaxSize().background(C.Bg)) { AppNav(startScreen) }
@@ -80,7 +81,7 @@ private val tabs = listOf(
 @Composable
 private fun AppNav(startScreen: String?) {
     val nav = rememberNavController()
-    LaunchedEffect(startScreen) { if (!startScreen.isNullOrBlank()) nav.navigate(startScreen) }
+    LaunchedEffect(startScreen) { if (!startScreen.isNullOrBlank()) runCatching { nav.navigate(startScreen) } }
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route
     val showBar = route in tabs.map { it.route }

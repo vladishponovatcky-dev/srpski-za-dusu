@@ -5,3 +5,12 @@ local.properties
 .idea/
 *.iml
 app/src/main/res/font/*.ttf
+__pycache__/
+
+# секреты в код не попадают
+.env
+.env.*
+*.pem
+*.p12
+*.pfx
+google-services.json

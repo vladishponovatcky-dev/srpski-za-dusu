@@ -277,6 +277,10 @@ fun SettingsScreen(onBack: () -> Unit) {
                     Text("Копирую файл модели: ${m.done / 1_000_000} МБ" + (if (m.total > 0) " из ${m.total / 1_000_000} МБ" else ""), style = MaterialTheme.typography.bodyMedium)
                     LinearProgressIndicator(progress = { if (m.total > 0) m.done.toFloat() / m.total else 0f }, modifier = Modifier.fillMaxWidth(), color = C.Sage, trackColor = C.Line)
                 }
+                is ModelState.Checking -> {
+                    Text("Сверяю файл с официальным: ${if (m.total > 0) m.done * 100 / m.total else 0}%", style = MaterialTheme.typography.bodyMedium)
+                    LinearProgressIndicator(progress = { if (m.total > 0) m.done.toFloat() / m.total else 0f }, modifier = Modifier.fillMaxWidth(), color = C.Sage, trackColor = C.Line)
+                }
                 is ModelState.Ready -> Text("Готова к работе · ${if (m.backend == "GPU") "видеоускоритель" else "процессор"}", style = MaterialTheme.typography.bodyMedium.copy(color = C.SageText))
                 is ModelState.Failed -> {
                     Text(m.message, style = MaterialTheme.typography.bodyMedium.copy(color = C.TerraText))
