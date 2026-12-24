@@ -3,10 +3,10 @@ package rs.dusa.srpski
 import java.io.ByteArrayInputStream
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import rs.dusa.srpski.ai.Integrity
+import rs.dusa.srpski.ai.ModelManager
 import rs.dusa.srpski.ai.Prompts
 import rs.dusa.srpski.data.Card
 import rs.dusa.srpski.data.ProgressData
@@ -31,13 +31,15 @@ class ProtectionTest {
     @Test fun onlyOfficialModelIsAccepted() {
         val sha = Integrity.sha256(ByteArrayInputStream("abc".toByteArray()))
         assertEquals("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", sha)
-        assertEquals(Integrity.Verdict.OK, Integrity.verdict(sha, sha.uppercase()))
-        assertEquals(Integrity.Verdict.CHANGED, Integrity.verdict(sha, Integrity.KNOWN))
-        assertEquals(Integrity.Verdict.UNKNOWN, Integrity.verdict(sha, null))
-        assertEquals(Integrity.Verdict.OK, Integrity.verdict(Integrity.KNOWN, null))
-        assertEquals(sha, Integrity.fromHeader("\"$sha\""))
-        assertNull(Integrity.fromHeader("\"d41d8cd98f00b204e9800998ecf8427e-12\""))
-        assertNull(Integrity.fromHeader(null))
+        assertFalse(Integrity.official(sha))
+        assertTrue(Integrity.official(Integrity.SHA) && Integrity.official(Integrity.SHA.uppercase()) && Integrity.official(Integrity.OLD_SHA))
+        assertTrue(Integrity.fullSize(Integrity.BYTES) && Integrity.fullSize(Integrity.OLD_BYTES))
+        assertFalse(Integrity.fullSize(Integrity.BYTES - 1) || Integrity.fullSize(0))
+    }
+
+    @Test fun modelVersionIsPinned() {
+        assertTrue(ModelManager.MODEL_URL.contains("/resolve/${Integrity.REVISION}/"))
+        assertFalse(ModelManager.MODEL_URL.contains("/main/"))
     }
 
     @Test fun brokenProgressIsRepaired() {

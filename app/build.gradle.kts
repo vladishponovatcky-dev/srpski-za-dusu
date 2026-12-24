@@ -5,6 +5,9 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization")
 }
 
+/** Движок ИИ. Менять только вместе с файлом модели в ai/Integrity.kt и после «Проверка ИИ-модели» в Actions. */
+val engine = "0.20.1"
+
 android {
     namespace = "rs.dusa.srpski"
     compileSdk = 36
@@ -16,6 +19,7 @@ android {
         versionCode = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
         versionName = "0.1." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
         buildConfigField("boolean", "TEST_ENTRY", "false")
+        buildConfigField("String", "ENGINE", "\"$engine\"")
     }
 
     signingConfigs {
@@ -77,6 +81,6 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.1")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
-    implementation("com.google.ai.edge.litertlm:litertlm-android:0.18.1")
+    implementation("com.google.ai.edge.litertlm:litertlm-android:$engine")
     testImplementation("junit:junit:4.13.2")
 }

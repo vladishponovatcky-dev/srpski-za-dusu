@@ -249,7 +249,7 @@ fun SettingsScreen(onBack: () -> Unit) {
             Text("Gemma 4 E4B · офлайн", style = MaterialTheme.typography.titleMedium)
             when (val m = model) {
                 ModelState.NotDownloaded -> {
-                    Text("Модель весит около 3,7 ГБ. Скачай её один раз по Wi‑Fi — после этого собеседник, переводчик и проверка произношения работают без интернета.", style = MaterialTheme.typography.bodyMedium)
+                    Text("Модель весит около 3,5 ГБ. Скачай её один раз по Wi‑Fi — после этого собеседник, переводчик и проверка произношения работают без интернета.", style = MaterialTheme.typography.bodyMedium)
                     PrimaryButton("Скачать модель", { a.model.startDownload() }, Modifier.fillMaxWidth())
                 }
                 is ModelState.Downloading -> {
@@ -291,7 +291,7 @@ fun SettingsScreen(onBack: () -> Unit) {
             }
             if (model is ModelState.Downloaded || model is ModelState.Ready) {
                 Text("Файл хранится в памяти приложения и не удаляется при обновлениях — качать его заново не нужно.", style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp))
-                SecondaryButton("Удалить модель (освободить 3,7 ГБ)", { a.model.deleteModel() }, Modifier.fillMaxWidth())
+                SecondaryButton("Удалить модель (освободить 3,5 ГБ)", { a.model.deleteModel() }, Modifier.fillMaxWidth())
             }
             if (model is ModelState.NotDownloaded || model is ModelState.Failed || model is ModelState.Incomplete) {
                 SecondaryButton("Взять файл модели с телефона", { pickModel.launch(arrayOf("*/*")) }, Modifier.fillMaxWidth())

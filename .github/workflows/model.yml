@@ -1,0 +1,91 @@
+name: Проверка ИИ-модели
+
+# Скачивает настоящий файл модели и проверяет, что движок из приложения его открывает.
+# Запускать перед каждым обновлением движка или файла модели.
+on:
+  push:
+    branches: [model-check]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  REPO: litert-community/gemma-4-E4B-it-litert-lm
+  FILE: gemma-4-E4B-it.litertlm
+
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Место на диске
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL; df -h /
+      - name: Скачать модель, которую качает приложение
+        run: |
+          K=app/src/main/java/rs/dusa/srpski/ai/Integrity.kt
+          REV=$(grep -oP 'REVISION = "\K\w+' $K); SHA=$(grep -oP ' SHA = "\K\w+' $K); BYTES=$(grep -oP ' BYTES = \K[0-9_]+' $K | tr -d _)
+          curl -fL --retry 3 -sS -o model.litertlm "https://huggingface.co/$REPO/resolve/$REV/$FILE"
+          test "$(stat -c %s model.litertlm)" = "$BYTES" && echo "$SHA  model.litertlm" | sha256sum -c
+          curl -fL --retry 3 -sS -o old.litertlm "https://huggingface.co/$REPO/resolve/f254b5ba6e36f7d89cc7892e268e9877bc20f0a0/$FILE"; ls -l *.litertlm
+      - name: Сербская речь для проверки
+        run: sudo apt-get install -y -q espeak-ng sox > /dev/null && espeak-ng -v sr -s 130 -w t.wav "Dobar dan, gde je autobuska stanica?" && sox t.wav -r 16000 -c 1 speech.wav
+      - name: Движок из приложения и файл модели
+        run: |
+          V=$(grep -oP 'val engine = "\K[^"]+' app/build.gradle.kts)
+          python3 -m venv b && b/bin/pip -q install "litert-lm-api==$V"
+          timeout 1500 b/bin/python tools/ci/model/run.py model.litertlm speech.wav new 2>&1 | tail -40; exit ${PIPESTATUS[0]}
+      - name: Прошлая версия файла тоже открывается
+        run: timeout 1500 b/bin/python tools/ci/model/run.py old.litertlm speech.wav prev 2>&1 | tail -40; exit ${PIPESTATUS[0]}
+
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Место на диске
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /; free -g
+      - name: Android SDK 36
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.14.3 }
+      - name: Шрифт Nunito
+        run: |
+          mkdir -p app/src/main/res/font
+          curl -fsSL --retry 3 -o /tmp/nunito-var.ttf "https://github.com/google/fonts/raw/main/ofl/nunito/Nunito%5Bwght%5D.ttf"
+          pip install --quiet fonttools
+          for w in 400:regular 600:semibold 700:bold 800:extrabold; do
+            fonttools varLib.instancer /tmp/nunito-var.ttf wght=${w%%:*} -o app/src/main/res/font/nunito_${w##*:}.ttf
+          done
+      - name: Сборка
+        run: gradle :app:testReleaseUnitTest :app:assembleShots --stacktrace && cp app/build/outputs/apk/shots/app-shots.apk shots.apk && gradle --stop && unzip -l shots.apk | grep "\.so"
+      - name: Скачать модель
+        run: |
+          REV=$(grep -oP 'REVISION = "\K\w+' app/src/main/java/rs/dusa/srpski/ai/Integrity.kt)
+          curl -fL --retry 3 -sS -o model.litertlm "https://huggingface.co/$REPO/resolve/$REV/$FILE" && ls -l model.litertlm; df -h /
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Приложение с моделью на эмуляторе
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 4
+          ram-size: 10240M
+          disk-size: 14G
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash tools/ci/model/app.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: model-screens
+          path: screens/

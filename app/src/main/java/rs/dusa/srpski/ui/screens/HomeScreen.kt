@@ -156,8 +156,8 @@ fun HomeScreen(
             val sub = when (val s = modelState) {
                 is ModelState.Downloading -> "Загрузка: ${(s.fraction * 100).toInt()}%"
                 is ModelState.Incomplete -> "Файл скачан не до конца — нажми, чтобы докачать"
-                is ModelState.Failed -> "Загрузка не удалась — нажми, чтобы повторить"
-                else -> "Один раз скачать 3,7 ГБ по Wi‑Fi — потом всё работает без интернета"
+                is ModelState.Failed -> "Модель не запустилась — нажми, посмотрим, в чём дело"
+                else -> "Один раз скачать 3,5 ГБ по Wi‑Fi — потом всё работает без интернета"
             }
             ActionRow(Icons.Filled.CloudDownload, "ИИ-собеседник и переводчик", sub, onClick = openSettings, tint = C.TerraLight)
         }

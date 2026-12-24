@@ -8,22 +8,23 @@ import java.security.MessageDigest
  * поэтому подменённый или битый до запуска не доходит.
  */
 object Integrity {
-    /** SHA-256 официального gemma-4-E4B-it.litertlm (Hugging Face, litert-community, ноябрь 2026). Позволяет сверить файл без интернета. */
-    const val KNOWN = "0b2a8980ce155fd97673d8e820b4d29d9c7d99b8fa6806f425d969b145bd52e0"
+    /**
+     * Файл, с которым проверен движок в app/build.gradle.kts (LiteRT-LM 0.20.1), и прошлая версия того же файла.
+     * Авторы модели 14 декабря 2026 заменили файл по той же ссылке, старый движок 0.18.1 его не открывал.
+     * Поэтому ссылка, размер, отпечаток и версия движка меняются только вместе, после «Проверка ИИ-модели» в Actions.
+     */
+    const val REVISION = "80a37bb066c198b9464c839124b8541c33d5463f"
+    const val BYTES = 3_486_040_064L
+    const val SHA = "5fe10535721076d52470ace26f54952b1648fbbaf5e56f707e5432a74dc5bd1d"
 
-    enum class Verdict { OK, CHANGED, UNKNOWN }
+    const val OLD_BYTES = 3_659_530_240L
+    const val OLD_SHA = "0b2a8980ce155fd97673d8e820b4d29d9c7d99b8fa6806f425d969b145bd52e0"
 
-    /** [official] — отпечаток, который назвал сам сервер Hugging Face, или null, если до него не достучались. */
-    fun verdict(actual: String, official: String?): Verdict = when {
-        actual.equals(KNOWN, ignoreCase = true) -> Verdict.OK
-        official == null -> Verdict.UNKNOWN
-        actual.equals(official, ignoreCase = true) -> Verdict.OK
-        else -> Verdict.CHANGED
-    }
+    /** Подходит ли файл по размеру: недокачанный или чужой отсеиваем сразу, без долгой сверки. */
+    fun fullSize(length: Long): Boolean = length == BYTES || length == OLD_BYTES
 
-    /** Достаёт SHA-256 из заголовка X-Linked-ETag. Всё, что не похоже на отпечаток, — null. */
-    fun fromHeader(value: String?): String? =
-        value?.trim()?.removePrefix("W/")?.trim('"')?.lowercase()?.takeIf { it.length == 64 && it.all { c -> c in '0'..'9' || c in 'a'..'f' } }
+    /** Официальный ли это файл. */
+    fun official(sha: String): Boolean = sha.equals(SHA, ignoreCase = true) || sha.equals(OLD_SHA, ignoreCase = true)
 
     fun hex(d: MessageDigest): String = d.digest().joinToString("") { "%02x".format(it) }
 

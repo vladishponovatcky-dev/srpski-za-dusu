@@ -98,7 +98,7 @@ fun ModelGate(openSettings: () -> Unit, content: @Composable () -> Unit) {
                         is ModelState.Incomplete -> "Файл модели скачан не до конца. В настройках можно докачать недостающее — заново качать не нужно."
                         is ModelState.Importing -> "Копирую файл модели…"
                         is ModelState.Checking -> "Сверяю файл модели с официальным. Это несколько секунд."
-                        else -> "Собеседник и переводчик работают на модели Gemma 4 прямо в телефоне. Её нужно один раз скачать (около 3,7 ГБ)."
+                        else -> "Собеседник и переводчик работают на модели Gemma 4 прямо в телефоне. Её нужно один раз скачать (около 3,5 ГБ)."
                     },
                     style = MaterialTheme.typography.bodyMedium,
                 )
