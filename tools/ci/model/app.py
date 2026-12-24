@@ -8,11 +8,17 @@ def adb(*a, timeout=120):
 
 def shot(name):
     with open(f"screens/{name}.png", "wb") as f:
-        f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
+        f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=60).stdout)
 
 def ui():
-    adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
-    return adb("shell", "cat", "/sdcard/ui.xml")
+    for _ in range(3):
+        adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
+        x = adb("shell", "cat", "/sdcard/ui.xml")
+        # Медленный эмулятор показывает окно «… isn't responding» про чужой лаунчер. Про наше приложение не закрываем.
+        m = re.search(r'text="([^"]*) isn(?:\'|&apos;|&#39;)t responding"', x)
+        if not m or "Launcher" not in m.group(1): return x
+        print(f"Закрыл окно системы: {m.group(1)}", flush=True); tap(x, 'text="Wait"')
+    return x
 
 def texts(x):
     return [t for t in re.findall(r'(?:text|content-desc)="([^"]+)"', x)]
