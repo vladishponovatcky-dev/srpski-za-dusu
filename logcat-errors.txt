@@ -1,0 +1,13 @@
+--------- beginning of main
+12-24 20:13:41.742  1687  6101 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798143105017
+12-24 20:13:41.769  1687  6114 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798143105016
+12-24 20:13:41.792  1687  6109 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798143105015
+12-24 20:13:41.832  1687  6101 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798143105011
+12-24 20:13:41.987  1687  6114 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798143105012
+12-24 20:13:42.296  1687  6109 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798143105013
+12-24 20:13:42.418  1687  6101 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798143105014
+--------- beginning of system
+12-24 20:13:44.338   519  3307 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-24 20:13:49.755  6700  6700 E sa.srpski.shots: Not starting debugger since process cannot load the jdwp agent.
+12-24 20:13:49.845   399   399 E BpTransactionCompletedListener: Failed to transact (-32)
+12-24 20:13:53.632   519  3307 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
