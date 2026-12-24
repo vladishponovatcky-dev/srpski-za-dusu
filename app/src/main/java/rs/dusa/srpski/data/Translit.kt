@@ -57,16 +57,19 @@ object Translit {
         val plainWord = w.replace(MARK.toString(), "")
         val syllables = plainWord.count { it in VOWELS }
         if (syllables <= 1 && !Regex("(?i)^[^aeiou]*r[^aeiou]").containsMatchIn(plainWord)) return plainWord
-        val out = StringBuilder()
-        var marked = false
-        for (i in w.indices) {
-            val c = w[i]
-            if (c == MARK) {
-                val prev = out.lastOrNull()
-                if (!marked && prev != null && (prev in VOWELS || prev == 'r' || prev == 'R')) { out.append(MARK); marked = true }
-            } else out.append(c)
+        // Слог держит гласная или r без гласных рядом (Srbija, brzo). В kartu ударение на r невозможно.
+        fun nucleus(i: Int): Boolean = plainWord[i] in VOWELS || (plainWord[i] in "rR" &&
+            plainWord.getOrNull(i - 1)?.let { it in VOWELS } != true && plainWord.getOrNull(i + 1)?.let { it in VOWELS } != true)
+        var at = 0
+        for (c in w) {
+            if (c != MARK) { at++; continue }
+            // Модель иногда ставит метку после согласной (kar'tu) — относим её к гласной того же слога.
+            val i = (at - 1 downTo 0).firstOrNull { nucleus(it) } ?: continue
+            // На последнем слоге сербского ударения не бывает: лучше без метки, чем с неверной.
+            if ((i + 1 until plainWord.length).none { nucleus(it) }) continue
+            return plainWord.substring(0, i + 1) + MARK + plainWord.substring(i + 1)
         }
-        return out.toString()
+        return plainWord
     }
 
     /** Латиница без пометок ударения. */

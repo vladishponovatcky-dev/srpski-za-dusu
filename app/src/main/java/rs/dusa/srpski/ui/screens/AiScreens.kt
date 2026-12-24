@@ -347,7 +347,9 @@ fun TranslatorScreen(openSettings: () -> Unit) {
         val f = Prompts.parse(raw, keys)
         val srRaw = f["SR"] ?: if (ru) "" else Translit.cyrToLat(original)
         val (marked, checked) = a.content.stress.merge(srRaw)
-        return TrResult(marked, f["LIT"] ?: "", f["RU"] ?: "", ru, false, checked, seconds, done)
+        // Метки ударения нужны только в сербской строке, модель иногда ставит их и в русскую.
+        fun russian(key: String) = f[key].orEmpty().replace(Regex("(?<=\\p{L})['’\u0301]"), "")
+        return TrResult(marked, russian("LIT"), russian("RU"), ru, false, checked, seconds, done)
     }
 
     fun translate() {
